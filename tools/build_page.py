@@ -168,12 +168,12 @@ s = s.replace(' h+=row("饰品",items(b.c,0));\n',
               ' h+=row("扩展装备",items((STAGE_EXPANSION[idx]||{})[type]||[],0));\n', 1)
 s = s.replace('"饰品："+b.c.join(" / "),',
               '"饰品："+b.c.join(" / "),'
-              '"法狗/联动饰品："+((STAGE_FARGO[idx]||{}).spam||[]).join(" / "),'
+              '"法狗饰品："+((STAGE_FARGO[idx]||{}).spam||[]).join(" / "),'
               '"扩展装备："+((STAGE_EXPANSION[idx]||{}).spam||[]).join(" / "),', 1)
 # stageText is called for a specific type: replace the spam-specific lines with the right type
-s = s.replace('"法狗/联动饰品："+((STAGE_FARGO[idx]||{}).spam||[]).join(" / "),'
+s = s.replace('"法狗饰品："+((STAGE_FARGO[idx]||{}).spam||[]).join(" / "),'
               '"扩展装备："+((STAGE_EXPANSION[idx]||{}).spam||[]).join(" / "),',
-              '"法狗/联动饰品："+((STAGE_FARGO[idx]||{})[type]||[]).join(" / "),'
+              '"法狗饰品："+((STAGE_FARGO[idx]||{})[type]||[]).join(" / "),'
               '"扩展装备："+((STAGE_EXPANSION[idx]||{})[type]||[]).join(" / "),', 1)
 s = s.replace('html+=buildHTML(s.spam,"spam");', 'html+=buildHTML(s.spam,"spam",i);', 1)
 s = s.replace('html+=buildHTML(s.stealth,"stealth");', 'html+=buildHTML(s.stealth,"stealth",i);', 1)

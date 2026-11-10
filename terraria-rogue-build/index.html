@@ -803,7 +803,7 @@ function buildHTML(b,type,idx){
 }
 function stageText(s,idx,type){
  var b=s[type];
- return ["阶段 "+(idx+1)+" "+s.title+"（"+s.trigger+"）",type==="spam"?"【普攻贼】":"【潜伏贼】","套装："+b.a,"武器："+b.w.join(" / "),"饰品："+b.c.join(" / "),"法狗/联动饰品："+((STAGE_FARGO[idx]||{})[type]||[]).join(" / "),"扩展装备："+((STAGE_EXPANSION[idx]||{})[type]||[]).join(" / "),"词缀："+b.r,"药水："+b.b,"打法："+b.t].join("\n");
+ return ["阶段 "+(idx+1)+" "+s.title+"（"+s.trigger+"）",type==="spam"?"【普攻贼】":"【潜伏贼】","套装："+b.a,"武器："+b.w.join(" / "),"饰品："+b.c.join(" / "),"法狗饰品："+((STAGE_FARGO[idx]||{})[type]||[]).join(" / "),"扩展装备："+((STAGE_EXPANSION[idx]||{})[type]||[]).join(" / "),"词缀："+b.r,"药水："+b.b,"打法："+b.t].join("\n");
 }
 
 function stageMods(i){
