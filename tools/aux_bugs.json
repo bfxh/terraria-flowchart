@@ -1,0 +1,159 @@
+{
+  "env": {
+    "game": "Terraria 1.4.4.9",
+    "platform": "tModLoader 2026.09.3.1 (stable, build 4f072c7a)",
+    "profile": "Documents/My Games/Terraria/tModLoader/Mods/enabled.json",
+    "mods": 34,
+    "generated": "2026-11-10",
+    "note": "所有版本号直接读自本机 .tmod 文件头与 tModLoader-Logs/client.log，不是 Wiki 抄的。"
+  },
+  "auxGroups": [
+    {
+      "id": "num",
+      "title": "会改变数值 / 能触发机制利用",
+      "tone": "warn",
+      "desc": "这几件才是「装了之后伤害会变高」的重点：它们改词缀、改使用时间、解除 buff 栏上限或直接提供额外增益来源。",
+      "items": [
+        {"id": "AutoReroll", "cn": "自动重铸", "v": "2024.8.31", "why": "批量刷幸运 / 寂静前缀与化境 / 神级武器修饰语；也是把武器 usetime 调成 17 倍数以卡二连潜伏的前提。"},
+        {"id": "ImproveGame", "cn": "更好的游戏体验", "v": "1.8.2", "why": "显示攻速 / 使用时间（usetime）。二连潜伏必须靠它确认 17 / 34 / 51 这类阈值，肉眼猜不出来。"},
+        {"id": "LansUnlimitedBuffSlots", "cn": "无限 Buff 栏", "v": "2023.8.1.1", "why": "解除原版 buff 栏上限，让药剂增益可以全开不互相顶掉 —— 机制叠加而非 bug，但确实把两流派的伤害基线整体抬高。"},
+        {"id": "AlchemistNPCLite", "cn": "炼金术士 NPC", "v": "1.9.8", "why": "直接买齐全阶段药水，配合无限 Buff 栏实现全增益常驻。"},
+        {"id": "MaxStackExtra", "cn": "堆叠上限扩展", "v": "1.4.0.3", "why": "投掷物 / 材料堆叠，普攻贼长时间连投不会断手。"},
+        {"id": "miningcracks_take_on_luiafk", "cn": "LUIAFK 重制版", "v": "1.2.5", "why": "大量便利物品与无限增益站，降低高增益状态的维持成本。"}
+      ]
+    },
+    {
+      "id": "observe",
+      "title": "只观测，不改数值",
+      "tone": "info",
+      "desc": "用于验证 bug 是否真的生效、核对阶段与配方。它们不改变伤害，但决定了你能不能把结论写准。",
+      "items": [
+        {"id": "DPSExtreme", "cn": "DPS 计量", "v": "0.5", "why": "同一武器实测普攻流 / 潜伏流，是登记任何高伤害 bug 的测量工具。"},
+        {"id": "BossChecklist", "cn": "Boss 清单", "v": "2.2.4", "why": "核对 18 阶段 Boss 顺序，避免跨期漏打导致阶段判定错。"},
+        {"id": "RecipeBrowser", "cn": "配方浏览器", "v": "0.9.9", "why": "2.2.4 配方变动时查合成，本页配装的兜底工具。"},
+        {"id": "BAM", "cn": "BAM", "v": "1.3.1", "why": "Boss 相关辅助显示，用来观察异常血量与伤害数字。"},
+        {"id": "Census", "cn": "NPC 普查", "v": "0.5.2.6", "why": "查 NPC 入住条件（巫医、强盗、盗贼 NPC 等）—— 旧版无限潜伏 bug 依赖强盗出售的虚空掠夺者。"}
+      ]
+    },
+    {
+      "id": "qol",
+      "title": "纯便利 / 联机",
+      "tone": "mute",
+      "desc": "不影响输出循环，只影响流程体验。",
+      "items": [
+        {"id": "MagicStorage", "cn": "魔法存储", "v": "0.7.0.11"},
+        {"id": "AutoTrash", "cn": "自动丢弃", "v": "0.6.1.3"},
+        {"id": "SharedMap", "cn": "共享地图", "v": "0.1.4.3"},
+        {"id": "ShorterRespawn", "cn": "缩短复活", "v": "1.0.1"},
+        {"id": "TeamSpectate", "cn": "团队观战", "v": "4.0"}
+      ]
+    },
+    {
+      "id": "lib",
+      "title": "前置库（必须按版本配套）",
+      "tone": "mute",
+      "desc": "不直接给属性，但版本不匹配会让联动 DLC 的饰品效果失效或报错 —— 排查「伤害突然不对」时先核对这一组。",
+      "items": [
+        {"id": "Luminance", "cn": "Luminance 库", "v": "1.0.14"},
+        {"id": "InnoVault", "cn": "InnoVault 库", "v": "1.9.102"},
+        {"id": "SilkyUIFramework", "cn": "Silky UI 框架", "v": "0.2.27.3091"},
+        {"id": "SerousCommonLib", "cn": "Serous 通用库", "v": "1.0.5.1"},
+        {"id": "ParticleLibrary", "cn": "粒子库", "v": "1.1.5.2"},
+        {"id": "StructureHelper", "cn": "StructureHelper", "v": "3.0.1"}
+      ]
+    }
+  ],
+  "bugs": [
+    {
+      "id": "B-01",
+      "name": "无限潜伏（每一击都是潜伏攻击）",
+      "version": "灾厄 1.5.003",
+      "mods": ["CalamityMod 1.5.003"],
+      "status": "已修复",
+      "flow": "潜伏贼",
+      "level": "极高",
+      "trigger": "石巨人后：装备强盗出售的「虚空掠夺者」+ 困难夜小狗掉的「腐烂犬齿」；不装备暗神之剑鞘 / 深渊魔镜 / 日蚀魔镜；穿全职业套（幻星套、鲨牙套）而非盗贼套；使用带潜伏攻击的盗贼武器。满足后每次攻击都判定为潜伏攻击。",
+      "effect": "潜伏倍率常驻，等于整场 Boss 战每一发都吃满潜伏加成。",
+      "source": "巴哈姆特 Terraria 板【情報】災厄1.5大BUG 無限潛伏無限彈幕（楼主实测影片，含明确版本号）",
+      "confidence": "高（社区实测 + 明确版本）",
+      "local": "本机 2.2.4 不适用，已修复"
+    },
+    {
+      "id": "B-02",
+      "name": "副手右键无限潜伏（辅助 Mod 引入）",
+      "version": "灾厄 1.5.x + 双持武器类 Mod（具体版本未记录）",
+      "mods": ["CalamityMod 1.5.x", "双持武器 Mod（本机未启用）"],
+      "status": "旧版 / 辅助 Mod 引入",
+      "flow": "潜伏贼",
+      "level": "极高",
+      "trigger": "同一讨论串的补充：只要装了双持武器类辅助 Mod，副手放盗贼武器、按右键即可无限潜伏。这正是「辅助 Mod 会额外引入 bug」的典型例子 —— 本体没这个洞，多装一个 Mod 就有了。",
+      "effect": "绕过潜行值消耗，输出曲线与 B-01 相同。",
+      "source": "同上讨论串回帖（Mapleouo_ / KN_鬧版假釋犯）",
+      "confidence": "中（回帖描述，未标精确版本）",
+      "local": "本机未装双持类 Mod，不可复现"
+    },
+    {
+      "id": "B-03",
+      "name": "二联潜伏（当前版本仍存在的机制利用）",
+      "version": "灾厄 2.0.2.001 起（无限潜伏被「改 usetime」应付后残留）；延续至 2.x",
+      "mods": ["CalamityMod 2.0.2.001+", "AutoReroll 2024.8.31", "ImproveGame 1.8.2", "FargowiltasCrossmod 1.2.0.28（泰坦之心附魔）"],
+      "status": "现存（本机 2.2.4 未实测）",
+      "flow": "潜伏贼",
+      "level": "高",
+      "trigger": "盗贼攻速 -15% 且武器 usetime 为 17 或 17 的倍数时，攻击后额外追加一次不消耗潜行值的攻击；再装备暗神之剑鞘或日蚀魔镜（潜伏攻击仅消耗 50% 潜行值），额外那次也会变成潜伏攻击 —— 连续两次潜伏只花 50% 潜行值。精准手套或泰坦之心套装可凑出 -15% 攻速；用 AutoReroll 刷修饰语把 usetime 调到 17 的倍数，用 ImproveGame 读取 usetime 校验。",
+      "effect": "潜伏爆发窗口翻倍，是潜伏贼现阶段最值得验证的一条。",
+      "source": "百度贴吧《潜伏盗贼有救啦》（含触发条件与 usetime 推导）；本页 09 章也引用了同一条",
+      "confidence": "中高（有可复现的数值条件，但未在本机实测）",
+      "local": "本机组件全部齐备，待用 DPSExtreme 0.5 实测"
+    },
+    {
+      "id": "B-04",
+      "name": "永恒模式地牢守卫破不了防（反向：伤害变 0）",
+      "version": "灾厄 1.4/1.5 时代 + 法狗旧版（2022-06 提问）",
+      "mods": ["CalamityMod（旧版）", "FargowiltasSouls（旧版）"],
+      "status": "旧版 / 负向冲突",
+      "flow": "两流派",
+      "level": "负向",
+      "trigger": "灾厄把伤害下限改到 0，法狗永恒模式的地牢守卫拥有超高防御，两者叠加导致破不了防、伤害直接显示为 0。当时的建议是关永恒模式或临时卸载灾厄。",
+      "effect": "提醒：多 Mod 叠加不必然变强，也可能互相把伤害吃掉。已列为排查对照项。",
+      "source": "泰拉瑞亚中文论坛「为什么我灾厄和 fargo 模组一起开…它就无敌了」（2022/06）",
+      "confidence": "中（论坛问答，未给精确版本号）",
+      "local": "本机 2.2.4 + 1.7.3.9 未复现报告"
+    },
+    {
+      "id": "B-05",
+      "name": "魂石后期流数值溢出导致伤害归零 / Boss 锁血",
+      "version": "未标注（2026 年社区文章，无版本号）",
+      "mods": ["FargowiltasSouls（版本未标）", "CalamityMod（版本未标）"],
+      "status": "未验证",
+      "flow": "未限定",
+      "level": "存疑",
+      "trigger": "文章称魂石多重弹幕倍率与灾厄伤害减免乘区叠加会造成整数溢出、伤害归零；另一篇称石巨人 / 巨鹿出现免疫帧状态机死锁。两篇都未给出可复现的版本号、装备组合或日志。",
+      "effect": "不可作为配装依据，列在这里只是避免把「社区文章」当「实测结论」。",
+      "source": "tsight.io 两篇中文技术文（内容疑似自动生成，无可复现数据）",
+      "confidence": "低（无版本、无复现步骤，不建议采信）",
+      "local": "不纳入任何阶段配装"
+    },
+    {
+      "id": "B-06",
+      "name": "无限 Buff 栏 + 药剂师：全增益常驻（机制叠加，非 bug）",
+      "version": "本机 LansUnlimitedBuffSlots 2023.8.1.1 / AlchemistNPCLite 1.9.8 / MaxStackExtra 1.4.0.3",
+      "mods": ["LansUnlimitedBuffSlots 2023.8.1.1", "AlchemistNPCLite 1.9.8", "MaxStackExtra 1.4.0.3"],
+      "status": "现存 / 设计内",
+      "flow": "两流派",
+      "level": "中高",
+      "trigger": "解除 buff 栏上限后，药剂增益不再互相顶掉；药剂师 NPC 直接供货，堆叠扩展让长时间 Boss 战不断增益。",
+      "effect": "两流派伤害基线整体抬高，普攻贼吃到的加算伤害更多（见 02 章属性对照）。",
+      "source": "本机 enabled.json + .tmod 版本头（确定）",
+      "confidence": "确定（本机启用清单）",
+      "local": "本机生效"
+    }
+  ],
+  "verify": [
+    "记录完整环境：Terraria / tModLoader 版本 + 全部 34 个 Mod 版本（本页 01 章与 README 版本表）。",
+    "用 ImproveGame 1.8.2 读出武器 usetime 与攻速，确认是否落在 17 的倍数且攻速 -15%。",
+    "用 DPSExtreme 0.5 在同一把武器、同一 Boss、同一词缀下分别测普攻流 / 潜伏流，截图留证。",
+    "只改一个变量（例如只换掉泰坦之心附魔），确认伤害变化确实来自被登记的机制。",
+    "提交时必须写清：触发步骤、涉及 Mod 精确版本、状态（现存/已修复/未验证）、可信度、本机是否复现。"
+  ]
+}

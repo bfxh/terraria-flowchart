@@ -1,0 +1,31 @@
+# 本机缓存 / 中间产物：含绝对路径与本机订阅数据，clone 后由脚本重建
+tools/_*.json
+tools/_*.txt
+tools/_*.png
+tools/_*.js
+# 这三个是重建流程的正式输入（装备名清单 / 中文名→贴图映射 / 未定位清单），保留以便 clone 后可直接重建
+!tools/_item_labels.txt
+!tools/_item_map.json
+!tools/_missing.json
+
+# 无头浏览器与预览临时文件
+_ep*/
+*_profile*/
+_preview*.html
+_p_*.html
+_test*.html
+_dom*.html
+_td*.html
+_testdom.html
+_check.js
+preview*.png
+_*.png
+
+# Python / 编辑器 / 系统
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

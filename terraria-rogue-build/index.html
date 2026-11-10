@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灾厄盗贼 · 双流派全流程配装</title>
+<style>
+:root{
+  --bg:#f5f6fa; --card:#ffffff; --line:#e3e6ef; --text:#1b2130; --muted:#69728a;
+  --spam:#c9452f; --spam-bg:#fff2ef; --stealth:#5b46c8; --stealth-bg:#f2efff;
+  --accent:#1d6f8b; --accent-bg:#eaf5f8; --gold:#b47a12; --shadow:0 2px 10px rgba(28,36,60,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "Microsoft YaHei","PingFang SC",-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.topin{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:16px;letter-spacing:.5px;white-space:nowrap}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:11px;letter-spacing:0}
+nav.links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+nav.links a{color:var(--muted)}
+nav.links a:hover{color:var(--accent)}
+.hero{background:linear-gradient(120deg,#eef3f8,#f6f1fb 60%,#fdf4ec);border-bottom:1px solid var(--line);padding:34px 0 26px}
+.hero-grid{display:grid;grid-template-columns:1fr 240px;gap:28px;align-items:center}
+h1{margin:0 0 8px;font-size:31px;line-height:1.25}
+.sub{color:var(--muted);margin:0 0 16px;max-width:820px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:12px;color:#3c455c}
+.chip b{color:var(--accent)}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:104px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:22px;line-height:1.2}
+.kpi span{font-size:11px;color:var(--muted)}
+.hero-art{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.hero-art img{width:68px;height:68px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid var(--line);padding:4px;image-rendering:pixelated}
+section{padding:30px 0 8px}
+h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2 .no{font-size:12px;color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px;font-weight:700}
+.desc{color:var(--muted);margin:0 0 16px;font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.btn{border:1px solid var(--line);background:#fff;color:#414a60;border-radius:8px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.spam.on{background:var(--spam);border-color:var(--spam)}
+.btn.stealth.on{background:var(--stealth);border-color:var(--stealth)}
+input[type=search],input[type=text]{border:1px solid var(--line);border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;outline:none;background:#fff;color:var(--text)}
+input:focus{border-color:var(--accent)}
+.sep{flex:1}
+.hint{font-size:12px;color:var(--muted)}
+/* mods */
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;gap:10px;align-items:flex-start;box-shadow:var(--shadow)}
+.mod img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated;background:#f0f2f7;border-radius:9px;padding:3px;flex:none}
+.mod .n{font-weight:700;font-size:13px;line-height:1.3}
+.mod .id{font-size:10px;color:#98a0b3;font-family:Consolas,monospace;word-break:break-all;line-height:1.3}
+.mod .v{font-size:10px;color:var(--accent);margin-top:2px}
+.mod .d{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.45}
+.tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
+.t-core{background:#fdecec;color:#b5342a}.t-ext{background:#eaf5f8;color:#1d6f8b}.t-link{background:#fff2d9;color:#9a6600}
+.t-cn{background:#eef0ff;color:#4b46a8}.t-lib{background:#f0f0f4;color:#616780}.t-tool{background:#eaf7ee;color:#2a7c46}
+/* table */
+.tablebox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:#eef1f8;color:#37405a;font-size:13px}
+thead th.c1{color:var(--spam)}thead th.c2{color:var(--stealth)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#fafbfe}
+td.attr{font-weight:600;width:22%}
+.hot{color:#c0392b;font-weight:700}
+.good{color:#1c7a45}.meh{color:#9a6b12}.bad{color:#9aa1b0}
+.orig{margin-top:12px}
+.orig img{width:100%;max-width:900px;border:1px solid var(--line);border-radius:10px;display:block}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:10px}
+summary{cursor:pointer;font-size:13px;color:var(--accent);font-weight:600}
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rule{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px;box-shadow:var(--shadow)}
+.rule h3{margin:0 0 6px;font-size:15px}
+.rule p{margin:0;font-size:12.5px;color:#4a5368}
+.rule.s{border-left-color:var(--spam)}.rule.t{border-left-color:var(--stealth)}
+/* stages */
+.erabar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.stage{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
+.stage-head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(90deg,#f8fafd,#fff);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stage-no{font:700 12px Consolas,monospace;color:#fff;background:var(--accent);border-radius:7px;padding:3px 8px}
+.stage-title{font-weight:800;font-size:16px}
+.stage-trigger{font-size:12px;color:var(--muted)}
+.era-pill{font-size:11px;padding:2px 8px;border-radius:99px;background:#eef1f8;color:#4c5670}
+.stage-head .done{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none}
+.cols{display:grid;grid-template-columns:1fr 1fr}
+.cols.spam,.cols.stealth{grid-template-columns:1fr}
+.hide-tips .tip{display:none}
+.build{padding:15px 17px;border-right:1px solid var(--line)}
+.build:last-child{border-right:0}
+.build.spam{background:linear-gradient(180deg,var(--spam-bg),#fff 130px)}
+.build.stealth{background:linear-gradient(180deg,var(--stealth-bg),#fff 130px)}
+.build h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.build.spam h4{color:var(--spam)}.build.stealth h4{color:var(--stealth)}
+.badge{font-size:10px;background:#fff;border:1px solid currentColor;border-radius:99px;padding:1px 7px;font-weight:600}
+.row{display:flex;gap:9px;margin-bottom:9px;font-size:13px;align-items:flex-start}
+.row .k{flex:none;width:52px;color:var(--muted);font-size:12px;padding-top:2px}
+.row .v{flex:1;line-height:1.7}
+.item{display:inline-block;background:#fff;border:1px solid #e1e5ef;border-radius:6px;padding:1px 7px;margin:0 4px 4px 0;font-size:12px;color:#2b3346}
+.item.main{font-weight:700;border-color:currentColor}
+.build.spam .item.main{color:var(--spam);border-color:#e9b4aa}
+.build.stealth .item.main{color:var(--stealth);border-color:#c3b9ef}
+.tip{margin-top:9px;padding:8px 10px;background:rgba(255,255,255,.8);border:1px dashed var(--line);border-radius:8px;font-size:12px;color:#4a5368}
+.cross{padding:10px 16px;border-top:1px solid var(--line);background:#fbfcfe;display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap}
+.cross-tag{font-size:11px;font-weight:700;color:var(--accent);white-space:nowrap;padding-top:2px}
+.cross-item{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:#4a5368;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 9px;max-width:100%}
+.cross-item img{width:19px;height:19px;image-rendering:pixelated;flex:none}
+.copybtn{border:0;background:transparent;color:var(--accent);font-size:11px;cursor:pointer;padding:0}
+/* cross mod cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:15px;display:flex;gap:8px;align-items:center}
+.card img{width:34px;height:34px;image-rendering:pixelated;border-radius:7px;background:#f0f2f7;padding:2px}
+.card ul{margin:0;padding-left:18px;font-size:12.5px;color:#4a5368}
+.card li{margin-bottom:5px}
+.note{background:#fff8e8;border:1px solid #f0dfb6;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#6a5320;margin-top:14px}
+footer{padding:24px 0 40px;color:var(--muted);font-size:12px}
+footer a{word-break:break-all}
+.small{font-size:12px;color:var(--muted)}
+.hide{display:none!important}
+/* 环境版本 + 流程图双线 */
+.envbar{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}
+.envbar span{background:#eef2ff;border:1px solid #dbe3ff;color:#3b4a86;border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:600}
+.envbar b{color:#1e3a8a}
+.line-note{background:#f6f8fc;border:1px solid var(--line);border-left:3px solid #6b7fd7;border-radius:8px;padding:9px 13px;font-size:12.5px;color:#3c455c;margin:0 0 14px;line-height:1.6}
+/* 辅助 Mod / Bug 登记 */
+.aux-group{margin:18px 0 22px;border-left:3px solid #cbd5e1;padding-left:12px}
+.aux-group.g-warn{border-left-color:#d97706}.aux-group.g-info{border-left-color:#2563eb}.aux-group.g-mute{border-left-color:#94a3b8}
+.aux-group h3{font-size:15px;margin:0 0 5px}
+.aux-group .aux-desc{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.aux-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:9px}
+.aux-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;gap:9px;align-items:flex-start;box-shadow:var(--shadow)}
+.aux-item img{width:26px;height:26px;object-fit:contain;image-rendering:pixelated;flex:none}
+.aux-item .ai-n{font-size:13px;font-weight:700;color:#20293d}
+.aux-item .ai-v{font-size:10.5px;color:#b45309;font-weight:700;background:#fff7ed;border:1px solid #fed7aa;border-radius:5px;padding:1px 6px;margin-left:5px;white-space:nowrap}
+.aux-item .ai-w{font-size:11.5px;color:#5b6579;margin-top:4px;line-height:1.55}
+.bugbox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.bugbox table{border-collapse:collapse;width:100%;min-width:960px;font-size:12px}
+.bugbox th{background:#f3f5fa;text-align:left;padding:9px 10px;font-size:11.5px;color:#414b60;border-bottom:1px solid var(--line);white-space:nowrap}
+.bugbox td{padding:9px 10px;border-bottom:1px solid #eef0f5;vertical-align:top;line-height:1.6;color:#3c455c}
+.bugbox tr:last-child td{border-bottom:0}
+.bug-id{font-weight:800;color:#1e3a8a;white-space:nowrap}
+.bug-v{font-weight:700;color:#b45309;white-space:nowrap}
+.pill{display:inline-block;border-radius:99px;padding:2px 8px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.pill.fixed{background:#e8f5ee;color:#1b7a4b}.pill.live{background:#fdeaea;color:#b42318}.pill.old{background:#eef1f6;color:#5b6579}.pill.unver{background:#fff5e6;color:#a15c00}.pill.mech{background:#eaf0ff;color:#2c4bb5}
+.bug-name{font-weight:700;color:#20293d}
+.verify{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:14px}
+.verify ol{margin:6px 0 0;padding-left:20px;font-size:12.5px;color:#4a5368}.verify li{margin-bottom:5px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-art{justify-content:flex-start}.cols{grid-template-columns:1fr}.build{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:700px){.aux-list{grid-template-columns:1fr}}
+@media print{header.top,.toolbar,.erabar,.copybtn{display:none}.stage{break-inside:avoid}body{background:#fff}}
+
+/* --- item sprites, origin badges, expansion kit --- */
+.item{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;max-width:100%}
+.iico{width:24px;height:24px;object-fit:contain;image-rendering:pixelated;flex:none;margin:-2px 0 -2px -2px}
+.item.noicon::before{content:"";width:16px;height:16px;border:1px dashed #c6ccdb;border-radius:3px;background:#fafbff;flex:none}
+.src{display:inline-flex;align-items:center;gap:2px;margin-left:1px;padding:0 3px;border:1px solid;border-radius:4px;background:#fbfcff;font-size:9.5px;line-height:1.45;white-space:nowrap;vertical-align:middle;font-weight:600}
+.src img{width:11px;height:11px;object-fit:contain;image-rendering:pixelated}
+.hide-src .src{display:none}
+.stage-srcs{display:flex;gap:3px;flex-wrap:wrap;align-items:center;margin-left:6px}
+.kit-era{font-size:15px;margin:22px 0 10px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.kit-era span{font-size:11px;color:var(--muted);font-weight:400;background:#fff;border:1px solid var(--line);border-radius:20px;padding:1px 9px}
+.kit-era img{width:22px;height:22px;object-fit:contain;image-rendering:pixelated;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px}
+.kit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.kit-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;box-shadow:var(--shadow);border-left:3px solid var(--accent)}
+.kit-head{display:flex;gap:9px;align-items:center;margin-bottom:7px}
+.kit-head .iico{width:34px;height:34px;margin:0}
+.kit-head b{font-size:13px;display:block}
+.kit-mod{font-size:11px;color:var(--muted);display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.kit-card p{margin:0 0 5px;font-size:12px;line-height:1.6;color:#3c465c}
+.kit-card .kit-why{color:var(--muted);font-size:11.5px;border-top:1px dashed var(--line);padding-top:6px;margin:0}
+.kit-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.kit-tags i{font-style:normal;font-size:10px;background:#f3f5fa;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:#5a647c}
+.gaps{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;font-size:12.5px}
+.gaps summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.gaps p{color:var(--muted);font-size:12px;margin:8px 0 0}
+.gap-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.gap-list span{background:#f6f7fb;border:1px solid var(--line);border-radius:5px;padding:1px 7px;font-size:11.5px;color:#4a5368}
+.row .k{width:60px}
+.legend{display:flex;gap:7px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:12.5px;color:#4a5368;align-items:center}
+.legend b{font-size:13px}
+.origin-n{font-size:11px;color:var(--accent);margin-top:4px;font-weight:700}
+.origin-role{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.45}
+.kbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.kbar .hint{margin-left:auto}
+@media(max-width:700px){.kit-grid{grid-template-columns:1fr}.kbar .hint{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="topin">
+  <div class="brand">泰拉瑞亚流程图 · 灾厄盗贼双流派配装<small>Mod 线 / 原版线 · 基于本机已启用 Mod 清单生成 · 2026-11-10</small></div>
+  <nav class="links">
+   <a href="#mods">启用 Mod</a><a href="#stats">属性对照</a><a href="#rules">核心规则</a><a href="#flow">流程配装</a><a href="#kit">装备图鉴</a><a href="#origin">Mod 出处</a><a href="#cross">联动怎么吃</a><a href="#prefix">词缀速查</a><a href="#src">来源</a><a href="#aux">辅助 / Bug</a>
+  </nav>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <h1>盗贼全流程 · 普攻贼 / 潜伏贼 双套配装</h1>
+   <p class="sub">按你截图里的两列属性加成逻辑，把「普攻贼」和「潜伏贼」从开荒一路拆到 Boss Rush。每阶段给出套装、武器、饰品、词缀、药水与打法，并标注法狗联动、灾劫、灾熵在你这套 Mod 组合里的介入时点。</p>
+   <div class="envbar" id="envBar"></div>
+   <div class="line-note"><b>流程图分两条线，互不混用：</b><b>Mod 线</b>（本页 · 已实现）以灾厄 2.2.4 为基准，34 个已启用 Mod 全程参与，18 阶段 × 普攻贼 / 潜伏贼双套配装；<b>原版线</b>（规划中）只按 Terraria 1.4.4.9 本体进度走，不含任何 Mod 装备，沿用同一套卡片布局单独出图。两条线各自锁自己的版本号。</div>
+   <div class="chips" id="versionChips"></div>
+   <div class="kpis">
+    <div class="kpi"><b>34</b><span>已启用 Mod</span></div>
+    <div class="kpi"><b>18</b><span>配装阶段</span></div>
+    <div class="kpi"><b>2</b><span>完整流派</span></div>
+    <div class="kpi"><b>4</b><span>大型内容 Mod</span></div>
+    <div class="kpi"><b>247</b><span>本地物品图标</span></div>
+    <div class="kpi"><b>121</b><span>图鉴装备条目</span></div>
+   </div>
+  </div>
+  <div class="hero-art" id="heroArt"></div>
+ </div>
+</div>
+
+<div class="wrap">
+
+<section id="mods">
+ <h2><span class="no">01</span>你当前启用的 Mod 与版本</h2>
+ <p class="desc">读取自 <code>Documents/My Games/Terraria/tModLoader/Mods/enabled.json</code>；图标全部从本地 .tmod 包内提取，网页离线可用。点击分类筛选。</p>
+ <div class="toolbar" id="modToolbar"></div>
+ <div class="modgrid" id="modGrid"></div>
+</section>
+
+<section id="stats">
+ <h2><span class="no">02</span>盗贼各属性加成影响（你的图 → 可执行结论）</h2>
+ <p class="desc">原表格重排为可复制文字版；结论按图照抄，再补上配装时该怎么做。</p>
+ <div class="tablebox"><table>
+  <thead><tr><th>属性</th><th class="c1">普攻贼</th><th class="c2">潜伏贼</th><th>配装动作</th></tr></thead>
+  <tbody>
+   <tr><td class="attr">加算伤害加成</td><td class="good">有用</td><td class="bad">几乎没用</td><td>潜伏流别为 +X% 伤害去占饰品栏；普攻流可吃满（盗贼徽章、毁灭者徽章、猎魂鲨齿项链）。</td></tr>
+   <tr><td class="attr">暴击率加成</td><td class="hot">很有用</td><td class="hot">很有用</td><td>两流派都优先幸运前缀，暴击 100% 前不换。</td></tr>
+   <tr><td class="attr">乘算伤害加成</td><td class="hot">很有用</td><td class="hot">很有用</td><td>怒气 / 肾上腺素 / 双条增伤这类乘区永远优先。</td></tr>
+   <tr><td class="attr">盔甲穿透</td><td class="meh">低面板武器有用</td><td class="bad">几乎没用</td><td>鲨牙项链、卢克索的礼物给前期低面板普攻武器；潜伏流不用堆。</td></tr>
+   <tr><td class="attr">潜伏值</td><td class="bad">完全没用</td><td class="hot">很有用</td><td>潜伏流只带一件加潜伏值的饰品（寂静刀鞘 → 虚空掠夺者），叠多件负收益。</td></tr>
+   <tr><td class="attr">潜行值恢复速度</td><td class="bad">完全没用</td><td class="meh">有用但不要叠太多</td><td>寂静前缀只作幸运之后的次选；回复越快单次潜伏伤害越低。</td></tr>
+   <tr><td class="attr">盗贼攻速</td><td class="hot">很有用</td><td class="bad">几乎没用</td><td>普攻流用化境 / 鲁莽手套；潜伏流攻速反而降低潜伏伤害，用神级 / 无情。</td></tr>
+   <tr><td class="attr">盗贼弹幕速度</td><td>取决于武器</td><td>取决于武器</td><td>回旋镖、飞盘、投矛类吃弹速；追踪类不吃。</td></tr>
+   <tr><td class="attr hot">饰品前缀</td><td class="hot">幸运 &gt; 险恶</td><td class="hot">幸运 &gt; 寂静 &gt;&gt; 险恶</td><td>暴击满后：普攻换险恶 / 护佑；潜伏换寂静 / 护佑。</td></tr>
+  </tbody>
+ </table></div>
+ <details class="orig"><summary>查看你发来的原图（本地副本）</summary><img src="assets/rogue-stat-table.jpg" alt="盗贼各属性加成影响 原图"></details>
+</section>
+
+<section id="rules">
+ <h2><span class="no">03</span>开打前必须知道的核心规则</h2>
+ <p class="desc">这些规则决定两套配装为什么不一样。</p>
+ <div class="rules">
+  <div class="rule"><h3>潜行条机制</h3><p>穿盗贼套才有潜行条。静止约 2 秒、移动约 4 秒回满；满条攻击＝潜伏攻击，伤害与武器特殊效果大幅提升，攻击后清空。潜伏上限 50–130，随套装与饰品变化。</p></div>
+  <div class="rule s"><h3>普攻贼输出逻辑</h3><p>无视潜行条持续投掷，吃攻速、加算伤害、暴击。饰品走「直接增伤 + 攻速」，武器前缀走化境（+15% 伤 / +10% 速 / +5% 暴）。</p></div>
+  <div class="rule t"><h3>潜伏贼输出逻辑</h3><p>攒条 → 一发潜伏爆发。吃暴击、潜伏值、乘区；不吃加算伤害与攻速。武器使用时间越短潜伏伤害越低，所以别堆攻速，前缀选神级 / 无情。</p></div>
+  <div class="rule"><h3>降低潜伏消耗的三件套</h3><p>欺诈硬币（90%）、毁灭勋章（75%）、暗物质剑鞘 / 日蚀魔镜（50%）。只消耗半条，是后期连续潜伏的核心。</p></div>
+  <div class="rule"><h3>二连潜伏（进阶）</h3><p>武器 usetime 为 17 或 17 的倍数 + 盗贼攻速 −15%（精准手套 / 泰坦之心套），配合暗神之剑鞘或日蚀魔镜，可在满条时连续打出两次潜伏攻击。</p></div>
+  <div class="rule"><h3>切装（进阶）</h3><p>配装 1 只堆潜伏值上限与恢复（右键切换），配装 2 只堆输出（左键攻击）。攻击后立刻切回配装 1，约 0.1 秒即可再切回输出，不必等条满。中文维基《指南/盗贼切装》有完整步骤。</p></div>
+  <div class="rule"><h3>套装与流派绑定</h3><p>泰坦之心套减攻速，适合潜伏、千万别给普攻；魔影 / 古圣金源属毕业多职业套；普攻流后期可考虑魔影或 Demonshade，代价是放弃潜行机制。</p></div>
+  <div class="rule"><h3>弹药与道具</h3><p>现版本多数盗贼武器已不消耗弹药。尖钉球、飞盘、投矛、回旋镖的潜伏特效差别极大，先按阶段表里的「主武器」用，再按 Boss 换。</p></div>
+ </div>
+</section>
+
+<section id="flow">
+ <h2><span class="no">04</span>18 阶段 · 双流派配装表</h2>
+ <p class="desc">每一阶段左右两列分别是普攻贼 / 潜伏贼，均给套装、武器、饰品、词缀、药水、打法；每套另加「法狗饰品」「扩展装备」两行（灾熵 / 灾劫 / 虚荣等都在这行），每个装备标签后面都标了来源 Mod；阶段标题右侧也列出本期涉及的 Mod。底部一栏是联动要点。可切「只看某一流派」、按时期筛选、搜索装备名、勾选完成度（本地保存）。</p>
+ <div class="toolbar">
+  <button class="btn on" data-view="both">双列对照</button>
+  <button class="btn spam" data-view="spam">只看普攻贼</button>
+  <button class="btn stealth" data-view="stealth">只看潜伏贼</button>
+  <span class="sep"></span>
+  <input type="search" id="stageSearch" placeholder="搜索阶段 / Boss / 装备名…" style="width:230px">
+  <button class="btn on" id="srcToggle">来源标注：开</button>
+  <button class="btn" id="expandAll">收起打法说明</button>
+ </div>
+ <div class="erabar" id="eraBar"></div>
+ <div id="stageList"></div>
+</section>
+
+
+<section id="kit">
+ <h2><span class="no">05</span>扩展 Mod 装备图鉴 · 盗贼限定（全部内容 Mod）</h2>
+ <p class="desc">不只法狗：把 <b>灾熵、灾劫、灾厄虚荣、法狗·魂、法狗联动 DLC</b> 里对盗贼真正有用的东西全部按同一套卡片列出来，共 121 件、247 张真实物品贴图。每张卡左上角就是它的<b>来源 Mod 图标</b>，标题下方带来源徽章、本机版本与物品内部名，分享给别人也能一眼看出出自哪个 Mod。纯射手箭袋、法师 / 召唤专属、外观件里明确标注「不进配装」的，都不会混进配装表。</p>
+ <p class="desc"><b>关于灾熵的进度：</b>灾熵是一条独立进度线，不挂靠灾厄的原版 Boss 顺序。图鉴里的「前期 / 中期 / 后期 / 终局」指灾熵自己的档位，具体掉落与合成用 <b>RecipeBrowser</b> 查；流程表里的「扩展装备」行只给该阶段确实可获取 / 适用的扩展件（例如灾劫末世星史莱姆必须月总前打完）。<b>灾劫</b>只有 2 把真正的盗贼武器与 1 套盗贼头盔，其余全是射手 / 召唤 / 无职业物品，已如实排除或标注。</p>
+ <div class="toolbar" id="kitToolbar"></div>
+ <div class="kbar" id="kitSubBar"></div>
+ <div id="kitGroups"></div>
+ <details class="gaps">
+  <summary>本地 tmod 里没找到贴图的 47 个条目（点开核对）</summary>
+  <p>分三类：① 原版泰拉瑞亚物品（贴图在游戏本体 XNB 内，不在 mod 包里）；② 旧攻略译名在灾厄 2.2.4 已改名；③ 该物品在新版本被移除或合并。这些条目在配装表里仍完整保留文字，只是显示虚线空图标位，不拿相似物品硬凑。</p>
+  <div class="gap-list" id="gapList"></div>
+ </details>
+</section>
+
+
+<section id="origin">
+ <h2><span class="no">06</span>Mod 出处索引 · 每件装备来自哪一个 Mod</h2>
+ <p class="desc">你当前启用的 <b>34 个 Mod</b> 全部列在下面，每个都带本机 .tmod 解出的图标、中文名、内部名、版本号与「对盗贼流程做了什么」。配装表里每个装备标签后面都跟着一枚同色小徽章，点开本页就能对上号；顶部流程表工具条可以一键隐藏 / 显示这些徽章。</p>
+ <div class="legend"><b>徽章怎么读：</b> <span class="src" style="border-color:#c0392b;color:#c0392b"><img src="assets/icons/CalamityMod.png" alt="">灾厄</span> = 灾厄 Mod 本体 · <span class="src" style="border-color:#7b52ab;color:#7b52ab"><img src="assets/icons/CalamityEntropyLegacy.png" alt="">灾熵</span> = 灾厄·熵 · <span class="src" style="border-color:#3f8fbf;color:#3f8fbf"><img src="assets/icons/CatalystMod.png" alt="">灾劫</span> = 灾劫 · <span class="src" style="border-color:#9aa1b0;color:#9aa1b0">未定位</span> = 本机 tmod 里找不到贴图（原版物品 / 旧译名 / 已改名）。鼠标停在徽章上能看到完整 Mod 名与版本。</div>
+ <div class="toolbar" id="originToolbar"></div>
+ <div class="modgrid" id="originGrid"></div>
+ <div class="note"><b>为什么有「未定位」条目：</b>泰拉瑞亚原版物品贴图打包在游戏本体 <code>Content/Images/Item_*.xnb</code> 里，不随创意工坊 .tmod 分发；另有少量旧攻略译名在灾厄 2.2.4 已改名或移除。本页只使用从本机 34 个 .tmod 内解出的真实贴图，不用网上找的相似图硬凑，所以这些条目保留文字 + 「未定位」徽章 + 虚线空位，完整清单在图鉴章节底部可展开核对。</div>
+</section>
+
+<section id="cross">
+ <h2><span class="no">07</span>灾厄 × 法狗 × 灾劫 × 灾熵：具体怎么搭</h2>
+ <p class="desc">不是「装了就行」，而是各 Mod 在哪一步给你东西、你现在这套组合要注意什么。</p>
+ <div class="cards" id="crossCards"></div>
+ <div class="note"><b>组合风险提示：</b>Fargo 的 Souls DLC 会加入「永恒-复仇 / 受虐-死亡」合并难度并改写灾厄 Boss 的 AI；官方说明与 Infernum、Calamity Overhaul 这类改 AI 的 Mod 不兼容——你没装它们，这点是对的。永恒难度下 Boss 出招窗口与常规攻略不同，配装照抄、走位要按实际弹幕重练。灾劫的末世星史莱姆必须在<b>月亮领主之前</b>打完，否则召唤物永久失效。</div>
+</section>
+
+<section id="prefix">
+ <h2><span class="no">08</span>词缀 / 前缀速查</h2>
+ <p class="desc">灾厄修改过的修饰语数值（中文维基），按流派选用。</p>
+ <div class="tablebox"><table>
+  <thead><tr><th>位置</th><th>前缀</th><th>效果</th><th>用在</th></tr></thead>
+  <tbody>
+   <tr><td class="attr">饰品</td><td><span class="item main">幸运</span></td><td>+3% 暴击率（灾厄把原版 +4% 下调为 +3%）</td><td class="hot">两流派第一优先，暴击满 100% 前不改</td></tr>
+   <tr><td class="attr">饰品</td><td><span class="item">险恶</span></td><td>+4% 伤害</td><td>普攻贼次选；潜伏贼收益极低</td></tr>
+   <tr><td class="attr">饰品</td><td><span class="item">寂静</span></td><td>+8% 潜行值恢复速度</td><td>潜伏贼次选（实际约 +2.6% 终伤）；别叠太多</td></tr>
+   <tr><td class="attr">饰品</td><td><span class="item">护佑</span></td><td>+4~8 防御（随进度提升）</td><td>暴击满后 / 生存压力大时</td></tr>
+   <tr><td class="attr">饰品</td><td><span class="item">宁静 / 隐蔽 / 伪装</span></td><td>+2% / +4% / +6% 潜行恢复</td><td>过渡用，最终换寂静或幸运</td></tr>
+   <tr><td class="attr">武器</td><td><span class="item main">化境</span></td><td>+15% 伤 / +10% 速 / +5% 暴 / +10% 射速 / +15% 潜伏伤害</td><td>普攻贼毕业前缀</td></tr>
+   <tr><td class="attr">武器</td><td><span class="item main">神级 / 无情</span></td><td>不加攻速</td><td>潜伏贼：加攻速会拉低潜伏伤害，化境的潜伏增伤条目存在 bug 不生效</td></tr>
+   <tr><td class="attr">武器</td><td><span class="item">致命 / 恶毒 / 锯齿</span></td><td>伤 / 速 / 暴 / 射速组合</td><td>特定武器卡连发、卡 usetime 时用</td></tr>
+   <tr><td class="attr">武器</td><td><span class="item">钝化 / 易碎 / 失衡 / 糟糕</span></td><td>负面修饰语</td><td>立刻重铸掉（可用已装的 AutoReroll）</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<section id="src">
+ <h2><span class="no">09</span>数据来源与版本校准</h2>
+ <p class="desc">诚实标注：流程骨架来自社区攻略，你本机是较新的灾厄 2.2.4 + 法狗魂 1.7.3.9，个别物品中文名 / 合成配方可能已调整。</p>
+ <div class="card">
+  <ul>
+   <li><b>全部装备图标与中文名：</b>从本机 34 个 .tmod 的 Items/**/*.rawimg 解出（本地 PNG，247 张），中文名映射取 CalamityCN / FargoChinese / 各 mod 自带 zh-Hans 与 en-US 本地化文件；法狗联动 DLC 无中文，按内部名精确对齐。</li>
+   <li><b>灾熵 / 灾劫 / 虚荣图鉴：</b>灾厄·熵 3.39 的 <code>Mods.CalamityEntropyLegacy.hjson</code>（Items.Weapons.Rogue 共 31 把盗贼武器 + 卡牌 / 饰品 / 套装）、灾劫 1.1.8 的 <code>zh-Hans.hjson</code>、灾厄虚荣 11.4.2 的 <code>Mods.CalValEX.Items.hjson</code>，效果文案直接从本机本地化 Tooltip 提取，不靠 Wiki 转述。</li>
+   <li><b>法狗 / 联动饰品效果：</b>本机 FargowiltasCrossmod 1.2.0.28 的 <code>Localization/en-US/Mods.FargowiltasCrossmod.Items.hjson</code>，以及 Fargo's Souls DLC 的 AddedEffects 段。</li>
+   <li>启用清单与全部图标、版本号：本机 <code>enabled.json</code> + Steam 创意工坊 .tmod 包（离线提取，34/34 成功）。</li>
+   <li>属性加成对照：你发来的《盗贼各属性加成影响》截图（本地副本已内嵌）。</li>
+   <li>配装流程：泰拉酒馆《灾厄盗贼毕业流程》、B 站《灾厄盗贼攻略（肉前）》《灾厄盗贼攻略（月后）》、逗游网《灾厄盗贼全流程装备选择推荐》、灾厄中文维基《指南/盗贼切装》、Fargo's Mods Wiki（Fargo's Souls DLC / Outlaw's Essence / Vagabond's Soul / Snow Ruffian Enchantment）、灾厄中文维基《修饰语》《末世星史莱姆》、Calamity Rogue Guide (fdaytalk)。</li>
+   <li>名称差异：旧攻略里的「斯塔罗斯套＝斯塔提斯套」「龙篙套＝龙蒿套」「血石套＝血炎套」「皇天套≈Empyrean」「古圣金源套≈Auric Tesla」；以游戏内 <b>CalamityCN / FargoChinese</b> 汉化文本为准。</li>
+   <li>合成材料变动较大：游戏内按 <b>RecipeBrowser</b> 查；Boss 顺序按 <b>BossChecklist</b> 核对；饰品重铸用 <b>AutoReroll</b>；词缀与 DPS 验证用 <b>DPSExtreme</b>。</li>
+   <li>本页无法验证项：未进入游戏实测各阶段 DPS、未逐一核对 2.2.4 全部配方。所有数值型效果以本机 FargowiltasCrossmod 1.2.0.28 的本地化文件为准：Outlaw's Essence 18%/5%/5%、Vagabond's Soul 22%/20%/10%；旧 Wiki 的 30%/15%/15% 已按本机版本校准。灾熵 / 灾劫的效果全部来自本机 zh-Hans Tooltip，动态数值以 N 占位（游戏内按等级代入）。</li>
+  </ul>
+ </div>
+</section>
+
+<section id="aux">
+ <h2><span class="no">10</span>辅助 Mod 与高伤害 Bug（每条都锁版本）</h2>
+ <p class="desc">辅助 Mod 不等于「不影响数值」：改词缀、改使用时间、解除 buff 栏上限的几件，会直接把伤害基线抬高；再叠上本体或联动的旧 bug，输出能离谱到不像同一个职业。下面每条都写明 <b>涉及 Mod + 精确版本 + 状态 + 可信度 + 本机是否复现</b>；没标版本号的一律不进任何阶段配装。</p>
+ <div id="auxGroups"></div>
+ <h3 style="font-size:15px;margin:22px 0 8px">高伤害 / 机制利用登记表</h3>
+ <div class="bugbox" id="bugTable"></div>
+ <div class="verify" id="verifyList"></div>
+ <div class="note"><b>诚实标注：</b>B-01 / B-02 是灾厄 1.5 时代已修复的洞，列出来是为了说明「辅助 Mod 会额外引入 bug」；B-03 有可复现的数值条件但本机 2.2.4 未实测；B-05 是没给版本号的社区文章，可信度低，明确不采信。本页不做游戏内 DPS 实测，登记结论以你自己的 DPSExtreme 复现为准。</div>
+</section>
+
+<footer class="wrap">
+ <div>单文件离线网页 · 所有图片位于 <code>assets/</code> · 生成于 2026-11-10 · 数据源链接见上节</div>
+</footer>
+</div>
+
+<script>
+"use strict";
+var ICON = "assets/icons/";
+/* ---------- 本机 .tmod 解出的真实物品图标与 Mod 出处 ---------- */
+var ITEM_ICONS = {"晶体飞刀（不耗弹）":["CalamityMod_Crystalline.png"],"钨钢飞刀":["CalamityMod_WulfrumKnife.png"],"灰烬石钟乳":["CalamityMod_AshenStalactite.png"],"弹跳眼球":["CalamityMod_BouncingEyeball.png"],"海泡石手雷":["CalamityMod_SeafoamBomb.png"],"欺诈硬币":["CalamityMod_CoinofDeceit.png"],"雪境暴徒套（有潜行条）或铂金套（无潜行条，纯普攻）":["CalamityMod_SnowRuffianMask.png","FargowiltasSouls_PlatinumEnchant.png"],"闪亮匕首 / 镀金匕首（潜伏可追踪）":["CalamityMod_GleamingDagger.png","CalamityMod_GildedDagger.png"],"晶体飞刀":["CalamityMod_Crystalline.png"],"潜遁者宝石":["CalamityMod_ScuttlersJewel.png"],"掠夺者护符":["CalamityMod_RaidersTalisman.png"],"雪境暴徒套；勇士盔甲（BOSS 前潜伏伤害最高）":["CalamityMod_SnowRuffianMask.png"],"沙漠之灾":["CalamityMod_ScourgeoftheDesert.png"],"真菌回旋爪":["CalamityMod_InfestedClawmerang.png"],"狂菌根系":["CalamityMod_Mycoroot.png"],"卢克索的礼物":["CalamityMod_LuxorsGift.png"],"天蓝石":["CalamityMod_AeroStone.png"],"沙尘披风":["CalamityMod_SandCloak.png"],"硫磺套（当期无解强，后续多套的合成材料）":["CalamityMod_SulphurousHelmet.png"],"镀金匕首":["CalamityMod_GildedDagger.png"],"陨星拳套（若已拿到材料）":["CalamityMod_MeteorFist.png"],"寂静刀鞘":["CalamityMod_SilencingSheath.png"],"硫磺套":["CalamityMod_SulphurousHelmet.png"],"硫磺套；胜潮套只作过渡（不如硫磺）":["CalamityMod_SulphurousHelmet.png"],"陨星拳套（潜伏流神器）":["CalamityMod_MeteorFist.png"],"地狱飞剑":["CalamityMod_InfernalKris.png"],"污秽手套（拿到就带）":["CalamityMod_FilthyGlove.png"],"乱流":["CalamityMod_Turbulance.png"],"羽刃":["CalamityMod_FeatherKnife.png"],"附魔飞斧":["CalamityMod_EnchantedAxe.png"],"天蓝套（高机动）或硫磺套":["CalamityMod_AerospecHeadMagic.png","CalamityMod_SulphurousHelmet.png"],"陨星拳套":["CalamityMod_MeteorFist.png"],"污秽手套（潜伏流必带）":["CalamityMod_FilthyGlove.png"],"天羽头冠":["CalamityMod_FeatherCrown.png"],"硫磺套（潜伏值上限更高，别为天蓝套牺牲潜行）":["CalamityMod_SulphurousHelmet.png"],"回飞棒":["CalamityMod_Kylie.png"],"易碎金属球":["CalamityMod_MetalMonstrosity.png"],"凝胶飞镖":["CalamityMod_GelDart.png"],"天羽之翼":["CalamityMod_SkylineWings.png"],"硫磺套 / 天蓝套":["CalamityMod_SulphurousHelmet.png","CalamityMod_AerospecHeadMagic.png"],"污秽手套":["CalamityMod_FilthyGlove.png"],"烈火之心（叠层后一发）":["CalamityMod_BlazingStar.png"],"冰灵旋刃（若已能挑战极地之灵）":["CalamityMod_KelvinCatalyst.png"],"斯塔提斯套（纯净凝胶 + 狱石锭）":["CalamityMod_StatigelArmor.png"],"烈火之心（叠 5 层再潜伏）":["CalamityMod_BlazingStar.png"],"斯塔提斯套":["CalamityMod_StatigelArmor.png"],"钴蓝苦无":["CalamityMod_CobaltKunai.png"],"钯金投矛":["CalamityMod_PalladiumJavelin.png"],"棱晶飞刀":["CalamityMod_Prismalline.png"],"南星十字蜗":["CalamityMod_GacruxianMollusk.png"],"灵液投刀 / 诅咒焰匕首":["CalamityMod_CursedDagger.png"],"盗贼徽章（肉山宝藏袋，核心）":["CalamityMod_RogueEmblem.png"],"电击手套":["CalamityMod_ElectriciansGlove.png"],"泰坦之心套（史莱姆皇后，偏普攻）/ 钴·钯金矿套；也可用斯塔提斯头 + 硫磺甲 + 软壳腿散搭":["CalamityMod_TitanHeart.png"],"幽影掠墓者（机械骷髅王后，潜伏流礼物）":["CalamityMod_GraveGrimreaver.png"],"烈火之心":["CalamityMod_BlazingStar.png"],"毁灭勋章（潜伏消耗降到 75%）":["CalamityMod_RuinMedallion.png"],"幻影魔镜":["CalamityMod_MirageMirror.png"],"盗贼徽章":["CalamityMod_RogueEmblem.png"],"泰坦之心套（减攻速，只给潜伏）/ 斯塔提斯套":["CalamityMod_TitanHeart.png","CalamityMod_StatigelArmor.png"],"冰灵旋刃":["CalamityMod_KelvinCatalyst.png"],"破冰者 / 冰花":["CalamityMod_Icebreaker.png","CalamityMod_IceStar.png"],"山铜宝石钉":["CalamityMod_OrichalcumSpikedGemstone.png"],"宁静回旋镖":["CalamityMod_Equanimity.png"],"敬神圣水 / 渎神邪水":["CalamityMod_ConsecratedWater.png","CalamityMod_DesecratedWater.png"],"毁灭勋章":["CalamityMod_RuinMedallion.png"],"闪避围巾":["CalamityMod_EvasionScarf.png"],"亡命之徒精粹":["FargowiltasCrossmod_OutlawsEssence.png"],"代达罗斯套（伤害 / 暴击 / 弹速全面提升）":["CalamityMod_DaedalusHeadMagic.png"],"幽影掠墓者":["CalamityMod_GraveGrimreaver.png"],"辐毒废水":["CalamityMod_SpentFuelContainer.png"],"精准手套":["CalamityMod_GloveOfPrecision.png"],"代达罗斯套 / 泰坦之心头散搭":["CalamityMod_DaedalusHeadMagic.png"],"命运之矛（普灾）":["CalamityMod_SpearofDestiny.png"],"天鳍毁灭者":["CalamityMod_SkyfinBombers.png"],"幻想符札":["CalamityMod_FantasyTalisman.png"],"硫火飞爪":["CalamityMod_CrushsawCrasher.png"],"吸血鬼徽章（盗贼徽章 + 日影面纱）":["CalamityMod_VampiricTalisman.png"],"天使之靴":["CalamityMod_AngelTreads.png"],"日影套（日影面纱 + 神圣锭）/ 掠夺者套（配掠夺者面罩，无减速）":["CalamityMod_UmbraphileHood.png","CalamityMod_ReaverHeadExplore.png"],"集束燃烧瓶":["CalamityMod_TotalityBreakers.png"],"渊毒子母雷":["CalamityMod_BallisticPoisonBomb.png"],"精准手套（潜伏向）":["CalamityMod_GloveOfPrecision.png"],"吸血鬼护符":["CalamityMod_VampiricTalisman.png"],"寂静刀鞘 / 污秽手套":["CalamityMod_SilencingSheath.png","CalamityMod_FilthyGlove.png"],"日影套（提升潜伏速度）":["CalamityMod_UmbraphileHood.png"],"狮源流星":["CalamityMod_LeonidProgenitor.png"],"堕天星盘":["CalamityMod_HeavenfallenStardisk.png"],"板块斩切":["CalamityMod_SubductionSlicer.png"],"敬神圣水":["CalamityMod_ConsecratedWater.png"],"深渊魔镜":["CalamityMod_AbyssalMirror.png"],"吸血鬼徽章":["CalamityMod_VampiricTalisman.png"],"渊泉套（Hydrothermic）":["CalamityMod_HydrothermicArmor.png"],"板块斩切（潜伏特效）":["CalamityMod_SubductionSlicer.png"],"寂静刀鞘 / 虚空掠夺者（石巨人后换）":["CalamityMod_SilencingSheath.png","CalamityMod_EtherealExtorter.png"],"渊泉套":["CalamityMod_HydrothermicArmor.png"],"板块斩切者":["CalamityMod_SubductionSlicer.png"],"星体苦无":["CalamityMod_CosmicKunai.png"],"阿斯加德之英勇":["CalamityMod_AsgardsValor.png"],"极乐之翼":["CalamityMod_ElysianWings.png"],"鲁莽手套（仅星体苦无 / 终结者之刃值得）":["CalamityMod_GloveOfRecklessness.png"],"星幻套（星神游龙 + 拜月教后最佳）/ 渊泉套":["CalamityMod_AstralHelm.png","CalamityMod_HydrothermicArmor.png"],"月明苦无":["CalamityMod_LunarKunai.png"],"地底太阳（开打前攒弹幕）":["CalamityEntropyLegacy_BuriedSun.png"],"半影裂片":["CalamityMod_ShardofAntumbra.png"],"暗物质剑鞘（拜月教后换掉毁灭勋章 / 欺诈硬币，只占 1 栏）":["CalamityMod_DarkMatterSheath.png"],"虚空掠夺者":["CalamityMod_EtherealExtorter.png"],"月长石头冠":["CalamityMod_MoonstoneCrown.png"],"悖论增幅器":["CalamityMod_BlunderBooster.png"],"星幻套 / 渊泉套":["CalamityMod_AstralHelm.png","CalamityMod_HydrothermicArmor.png"],"百变餐叉":["CalamityMod_UtensilPoker.png"],"斯塔提斯忍者腰带":["CalamityMod_StatisNinjaBelt.png"],"鲁莽手套":["CalamityMod_GloveOfRecklessness.png"],"皇天套（Empyrean，玻璃大炮）/ 星幻套":["CalamityMod_EmpyreanMask.png","CalamityMod_AstralHelm.png"],"地底太阳（预热弹幕）":["CalamityEntropyLegacy_BuriedSun.png"],"暗神之剑鞘（潜伏流必备）":["CalamityMod_DarkMatterSheath.png"],"虚空掠夺者（潜伏流必备）":["CalamityMod_EtherealExtorter.png"],"逸界之翼":["CalamityMod_ExodusWings.png"],"阴阳吸星石":["CalamityMod_TheAbsorber.png"],"皇天套":["CalamityMod_EmpyreanMask.png"],"熔岩切碎者":["CalamityMod_MoltenAmputator.png"],"渎神投矛":["CalamityMod_ProfanedPartisan.png"],"龙蒿投镖":["CalamityMod_TarragonThrowingDart.png"],"暗神之剑鞘":["CalamityMod_DarkMatterSheath.png"],"极乐之庇护":["CalamityMod_ElysianAegis.png"],"龙蒿叶之翼":["CalamityMod_TarragonWings.png"],"龙蒿套（容错高）":["CalamityMod_TarragonHeadMagic.png"],"龙蒿投镖（亵渎天神 / 风暴编织者特攻）":["CalamityMod_TarragonThrowingDart.png"],"震波炸弹（无尽虚空 / 风暴编织者特攻）":["CalamityMod_WavePounder.png"],"血沫重斧（对单极高）":["CalamityMod_BloodsoakedCrasher.png"],"龙蒿套":["CalamityMod_TarragonHeadMagic.png"],"幻魂归墟（攻速流）":["CalamityMod_PhantasmalRuin.png"],"狱卒死镰":["CalamityMod_GhoulishGouger.png"],"渊海哑铃":["CalamityMod_DeepSeaDumbbell.png"],"猎魂鲨齿项链":["CalamityMod_ReaperToothNecklace.png"],"血炎套（保命更强）/ 蓝色欧米茄套（幽花后选择，伤害极高但脆）":["CalamityMod_BloodflareBodyArmor.png","CalamityMod_OmegaBlueHelmet.png"],"渊海哑铃（超模，攒多次潜伏可秒阶段）":["CalamityMod_DeepSeaDumbbell.png"],"震波炸弹（对神吞）":["CalamityMod_WavePounder.png"],"幻魂归墟":["CalamityMod_PhantasmalRuin.png"],"暗神之剑鞘 → 日蚀魔镜（神吞后）":["CalamityMod_DarkMatterSheath.png","CalamityMod_EclipseMirror.png"],"化绵流香石（保命）":["CalamityMod_TheSponge.png"],"血炎套 / 蓝色欧米茄套":["CalamityMod_BloodflareBodyArmor.png","CalamityMod_OmegaBlueHelmet.png"],"终结者之刃（当前版本攻速流高伤）":["CalamityMod_ExecutionersBlade.png"],"日蚀之陨（一次潜伏后普攻 10 秒）":["CalamityMod_EclipsesFall.png"],"等离子手雷":["CalamityMod_PlasmaGrenade.png"],"纳米技术（攻速流必备）":["CalamityMod_Nanotech.png"],"敬天神盗盒":["CalamityMod_VeneratedLocket.png"],"阿斯加德之庇护":["CalamityMod_AsgardianAegis.png"],"极乐之靴 / 始源林海之翼":["CalamityMod_SilvaWings.png"],"化绵流香石":["CalamityMod_TheSponge.png"],"弑神者套":["CalamityMod_GodSlayerHeadMelee.png"],"渊海哑铃（多次潜伏）":["CalamityMod_DeepSeaDumbbell.png"],"日蚀之陨":["CalamityMod_EclipsesFall.png"],"神明妄论":["CalamityMod_GodsParanoia.png"],"日蚀魔镜（潜伏流必备）":["CalamityMod_EclipseMirror.png"],"灾劫之尖啸（可选）":["CalamityMod_Affliction.png"],"狂龙翼火":["CalamityMod_Wrathwing.png"],"超新星":["CalamityMod_Supernova.png"],"星神之杀":["CalamityMod_Celestus.png"],"终结者之刃":["CalamityMod_ExecutionersBlade.png"],"纳米技术":["CalamityMod_Nanotech.png"],"日蚀魔镜":["CalamityMod_EclipseMirror.png"],"斯塔提斯的虚空饰带（可替阿斯加德）":["CalamityMod_StatisVoidSash.png"],"嘉登之心（容错）":["CalamityMod_DraedonsHeart.png"],"流浪者之魂":["FargowiltasCrossmod_VagabondsSoul.png"],"古圣金源套（Auric Tesla，整合龙蒿 / 血炎 / 弑神者效果 +100 生命）":["CalamityMod_AuricTeslaHeadRogue.png"],"终曲黎明（应对塔纳托斯 / 阿瑞斯并躲终灾弹幕）":["CalamityMod_TheFinalDawn.png"],"动能寻迹镖":["CalamityMod_DynamicPursuer.png"],"绯红恶魔（潜伏毕业）":["CalamityMod_ScarletDevil.png"],"魔君的礼物":["CalamityMod_YharimsGift.png"],"古圣金源套":["CalamityMod_AuricTeslaHeadRogue.png"],"纳米黑死神":["CalamityMod_NanoblackReaper.png"],"绯红恶魔":["CalamityMod_ScarletDevil.png"],"嘉登之心":["CalamityMod_DraedonsHeart.png"],"魔影套（毕业多职业套）/ 古圣金源套":["CalamityMod_DemonshadeHelm.png","CalamityMod_AuricTeslaHeadRogue.png"],"绯红恶魔（潜伏流，一发一个阶段）":["CalamityMod_ScarletDevil.png"],"终曲黎明":["CalamityMod_TheFinalDawn.png"],"纳米黑死神（配精准手套）":["CalamityMod_NanoblackReaper.png"],"星体苦无 / 终结者之刃（配鲁莽手套）":["CalamityMod_CosmicKunai.png","CalamityMod_ExecutionersBlade.png"],"幻灭心元石":["CalamityMod_ShatteredCommunity.png"],"精准手套（纳米黑死神）或鲁莽手套（星体苦无 / 终结者之刃）":["CalamityMod_GloveOfPrecision.png","CalamityMod_GloveOfRecklessness.png"],"魔影套":["CalamityMod_DemonshadeHelm.png"],"熵系卡组":["CalamityEntropyLegacy_OracleDeck.png"],"魔影套 / 古圣金源套（也可 Demonshade 纯普攻，代价是放弃潜行机制）":["CalamityMod_DemonshadeHelm.png","CalamityMod_AuricTeslaHeadRogue.png"],"绯红恶魔（潜伏）":["CalamityMod_ScarletDevil.png"],"精准手套或鲁莽手套（按武器）":["CalamityMod_GloveOfPrecision.png","CalamityMod_GloveOfRecklessness.png"],"钨钢附魔":["FargowiltasCrossmod_WulfrumEnchant.png"],"雪境暴徒附魔":["FargowiltasCrossmod_SnowRuffianEnchant.png"],"胜潮附魔":["FargowiltasCrossmod_VictideEnchant.png"],"硫磺附魔":["FargowiltasCrossmod_SulphurEnchant.png"],"天蓝附魔":["FargowiltasCrossmod_AerospecEnchant.png"],"沙漠巡游者附魔":["FargowiltasCrossmod_DesertProwlerEnchant.png"],"疾风之力":["FargowiltasCrossmod_GaleForce.png"],"斯塔提斯附魔":["FargowiltasCrossmod_StatigelEnchant.png"],"代达罗斯附魔":["FargowiltasCrossmod_DaedalusEnchant.png"],"泰坦之心附魔":["FargowiltasCrossmod_TitanHeartEnchant.png"],"幻渊鱼群附魔":["FargowiltasCrossmod_FathomSwarmerEnchant.png"],"星幻附魔":["FargowiltasCrossmod_AstralEnchant.png"],"渊泉附魔":["FargowiltasCrossmod_HydrothermicEnchant.png"],"掠夺者附魔":["FargowiltasCrossmod_ReaverEnchant.png"],"元素之力":["FargowiltasCrossmod_ElementsForce.png"],"超音速之魂":["FargowiltasSouls_SupersonicSoul.png"],"飞行大师之魂":["FargowiltasSouls_FlightMasterySoul.png"],"风神之靴":["FargowiltasSouls_AeolusBoots.png"],"皇天附魔":["FargowiltasCrossmod_EmpyreanEnchant.png"],"硫火附魔":["FargowiltasCrossmod_BrimflameEnchant.png"],"软体动物附魔":["FargowiltasCrossmod_MolluskEnchant.png"],"瘟疫使者附魔":["FargowiltasCrossmod_PlaguebringerEnchant.png"],"瘟疫死神附魔":["FargowiltasCrossmod_PlagueReaperEnchant.png"],"硫磺女巫烙印":["FargowiltasCrossmod_BrandoftheBrimstoneWitch.png"],"巨像之魂":["FargowiltasSouls_ColossusSoul.png"],"狂战士之魂":["FargowiltasSouls_BerserkerSoul.png"],"铸世者之魂":["FargowiltasSouls_WorldShaperSoul.png"],"寰宇之魂":["FargowiltasSouls_UniverseSoul.png"],"永恒之魂":["FargowiltasSouls_EternitySoul.png"],"暴君之魂":["FargowiltasCrossmod_TyrantSoul.png"],"异宇星凝头套":["CatalystMod_IntergelacticHeadRogue.png"],"辉恒星锭":["CatalystMod_MetanovaBar.png"],"神谕卡组":["CalamityEntropyLegacy_OracleDeck.png"],"埋葬之阳":["CalamityEntropyLegacy_BuriedSun.png"],"紫晶飞盘":["CalamityEntropyLegacy_AmethystFrisbee.png"],"预言飞刀":["CalamityEntropyLegacy_ProphecyFlyingKnife.png"],"魔晶刺":["CalamityEntropyLegacy_CrystalSpike.png"],"余烬石锥":["CalamityEntropyLegacy_EmberSpike.png"],"喵喵炸弹":["CalamityEntropyLegacy_MewMewBomb.png"],"幻光石板":["CalamityEntropyLegacy_LunarPlank.png"],"虚妄切裂者":["CalamityEntropyLegacy_TheDeadCut.png"],"焦灼旋刃":["CalamityEntropyLegacy_ScorchingChakram.png"],"蓝晶破浪":["CalamityEntropyLegacy_Aquashard.png"],"圣辉之枪":["CalamityEntropyLegacy_SpearOfRadiance.png"],"冥海穿刺":["CalamityEntropyLegacy_AbyssalPiercer.png"],"天穹之澈":["CalamityEntropyLegacy_AzureOfFirmament.png"],"仲裁者II":["CalamityEntropyLegacy_ArbitratorII.png"],"苍穹坠影":["CalamityEntropyLegacy_ShadewindLance.png"],"炙炎轮刃":["CalamityEntropyLegacy_FlamingSwirlblade.png"],"霜蓝轮刃":["CalamityEntropyLegacy_GlacierSwirlblade.png"],"符文轮刃":["CalamityEntropyLegacy_RunicSwirlblade.png"],"耀目轮刃":["CalamityEntropyLegacy_BlazingSwirlblade.png"],"光耀轮刃":["CalamityEntropyLegacy_BrillianceSwirlblade.png"],"阿萨福勒轮刃":["CalamityEntropyLegacy_AzafureSwirlblade.png"],"噬宙轮刃":["CalamityEntropyLegacy_SawofMacrocosm.png"],"裂界轮刃":["CalamityEntropyLegacy_ExergySwirlblade.png"],"特莉波卡的镰刀":["CalamityEntropyLegacy_TlipocasScythe.png"],"阿萨福勒电涌钎":["CalamityEntropyLegacy_AzafureSurgeRod.png"],"阿萨福勒轻机枪":["CalamityEntropyLegacy_AzafureLightMachineGun.png"],"阿萨福勒压力统镰":["CalamityEntropyLegacy_AzafureAirReaper.png"],"苍茫长镰":["CalamityEntropyLegacy_Voidseeker.png"],"始与末":["CalamityEntropyLegacy_TheBeginingAndTheEnd.png"],"沉默":["CalamityEntropyLegacy_Silence.png"],"启示录":["CalamityEntropyLegacy_Revelation.png"],"永渊环葬":["CalamityEntropyLegacy_Apeirokyklos.png"],"幽影护符":["CalamityEntropyLegacy_LurkersCharm.png"],"蚀之窃贼怀表":["CalamityEntropyLegacy_ThiefsPocketwatchOfEclipse.png"],"疾风腕刺":["CalamityEntropyLegacy_GaleWristblades.png"],"暗影契约":["CalamityEntropyLegacy_ShadowPact.png"],"暗影斗篷":["CalamityEntropyLegacy_ShadowMantle.png"],"暗影披风":["CalamityEntropyLegacy_ShadeCloak.png"],"神圣屏障":["CalamityEntropyLegacy_HolyMantle.png"],"虚寂之翼":["CalamityEntropyLegacy_WingsOfHush.png"],"星宙神赋":["CalamityEntropyLegacy_CosmicBlessing.png"],"堕化卡组":["CalamityEntropyLegacy_TaintedDeck.png"],"灵魂卡组":["CalamityEntropyLegacy_SoulDeck.png"],"盔甲锻造站":["CalamityEntropyLegacy_ArmorReforgStation.png"],"清刻之刃":["CalamityEntropyLegacy_PrefixClearKnife.png"],"虚渺矿":["CalamityEntropyLegacy_VoidOre.png"],"虚渺锭":["CalamityEntropyLegacy_VoidBar.png"],"神谕卡片『智慧』":["CalamityEntropyLegacy_WisdomCard.png"],"神谕卡片『克己』":["CalamityEntropyLegacy_TemperanceCard.png"],"神谕卡片『光芒』":["CalamityEntropyLegacy_RadianceCard.png"],"神谕卡片『都市』":["CalamityEntropyLegacy_MetropolisCard.png"],"神谕卡片『启迪』":["CalamityEntropyLegacy_InspirationCard.png"],"神谕卡片『实体』":["CalamityEntropyLegacy_EntityCard.png"],"神谕卡片『坚忍』":["CalamityEntropyLegacy_EnduranceCard.png"],"神谕卡片『辉煌』":["CalamityEntropyLegacy_BrillianceCard.png"],"神谕卡片『灵光』":["CalamityEntropyLegacy_AuraCard.png"],"灵魂卡片『魂歌』":["CalamityEntropyLegacy_RequiemCard.png"],"灵魂卡片『怨念』":["CalamityEntropyLegacy_GrudgeCard.png"],"灵魂卡片『幽冥』":["CalamityEntropyLegacy_ObscureCard.png"],"灵魂卡片『净化』":["CalamityEntropyLegacy_PurificationCard.png"],"灵魂卡片『低语』":["CalamityEntropyLegacy_WisperCard.png"],"灵魂卡片『悲恸』":["CalamityEntropyLegacy_MourningCard.png"],"灵魂卡片『靛蓝』":["CalamityEntropyLegacy_IndigoCard.png"],"灵魂卡片『幽怨』":["CalamityEntropyLegacy_BitternessCard.png"],"灵魂卡片『噬魂』":["CalamityEntropyLegacy_DevouringCard.png"],"虚影潜袭盔":["CalamityEntropyLegacy_VoidFaquirLurkerMask.png"],"虚空行者胸甲":["CalamityEntropyLegacy_VoidFaquirBodyArmor.png"],"噬虚者头盔":["CalamityEntropyLegacy_VoidEaterHelmet.png"],"噬虚者护甲":["CalamityEntropyLegacy_VoidEaterBodyArmor.png"],"混沌头盔":["CalamityEntropyLegacy_ChaoticHelmet.png"],"混沌护甲":["CalamityEntropyLegacy_ChaoticBodyArmor.png"],"灼烬头盔":["CalamityEntropyLegacy_SmolderingHelmet.png"],"渊洋神迹头盔":["CalamityEntropyLegacy_MariviniumHelmet.png"],"钨钢炸药包":["CatalystMod_WulfrumSatchelCharge.png"],"凝旋星刃":["CatalystMod_InterstellarVolution.png"],"异宇星凝胸甲":["CatalystMod_IntergelacticBreastplate.png"],"异宇星凝护胫":["CatalystMod_IntergelacticGreaves.png"],"凝涌星核":["CatalystMod_InfluxCluster.png"],"辉恒星矿":["CatalystMod_MetanovaOre.png"],"星辉发讯器":["CatalystMod_AstralCommunicator.png"],"旧神星镰":["CatalystMod_ScytheoftheAbandonedGod.png"],"盗贼萃取器（虚荣装饰）":["CalValEX_TheRogueExtractor.png"],"军械库士兵头盔":["CalValEX_DraedonHelmet.png"],"颠茄之灵斗篷":["CalValEX_BelladonnaCloak.png"],"天蓝羽翼":["CalValEX_AeroWings.png"],"圣金源车钥匙":["CalValEX_AuricCarKey.png"]};
+var MOD_META = {"CalamityMod":{"id":"CalamityMod","cn":"灾厄","short":"灾厄","ver":"2.2.4","cat":"核心内容","role":"盗贼职业本体：全部套装、武器、饰品、潜行机制与 Boss 流程","color":"#c0392b","gear":true,"icon":"assets/icons/CalamityMod.png"},"CalamityModMusic":{"id":"CalamityModMusic","cn":"灾厄配乐","short":"配乐","ver":"2.0.5","cat":"音画","role":"灾厄原声音乐盒，不提供装备","color":"#8e6bb5","gear":false,"icon":"assets/icons/CalamityModMusic.png"},"Fargowiltas":{"id":"Fargowiltas","cn":"法狗本体","short":"法狗","ver":"3.3.6.7","cat":"核心内容","role":"Boss 召唤物、突变体商店、永恒模式开关；不直接提供盗贼装备","color":"#d3832e","gear":false,"icon":"assets/icons/Fargowiltas.png"},"Luminance":{"id":"Luminance","cn":"Luminance 库","short":"Luminance","ver":"1.0.14","cat":"前置库","role":"灾厄/灾熵共用的渲染与工具库","color":"#6b7280","gear":false,"icon":"assets/icons/Luminance.png"},"FargowiltasSouls":{"id":"FargowiltasSouls","cn":"法狗·魂","short":"魂","ver":"1.7.3.9","cat":"核心内容","role":"之魂 / 附魔体系，多件之魂在联动下整合灾厄饰品","color":"#d35400","gear":true,"icon":"assets/icons/FargowiltasSouls.png"},"Census":{"id":"Census","cn":"Census","short":"Census","ver":"0.5.2.6","cat":"辅助","role":"NPC 入住条件查询","color":"#7a8699","gear":false,"icon":"assets/icons/Census.png"},"AlchemistNPCLite":{"id":"AlchemistNPCLite","cn":"炼金术士 NPC","short":"炼金","ver":"1.9.8","cat":"辅助","role":"药剂商店，省去刷药水材料","color":"#7a8699","gear":false,"icon":"assets/icons/AlchemistNPCLite.png"},"AutoReroll":{"id":"AutoReroll","cn":"自动重铸","short":"重铸","ver":"2024.8.31","cat":"辅助","role":"自动刷词缀，配「幸运 / 寂静」前缀时省时间","color":"#7a8699","gear":false,"icon":"assets/icons/AutoReroll.png"},"AutoTrash":{"id":"AutoTrash","cn":"自动丢弃","short":"丢弃","ver":"0.6.1.3","cat":"辅助","role":"自动清理垃圾物品","color":"#7a8699","gear":false,"icon":"assets/icons/AutoTrash.png"},"BAM":{"id":"BAM","cn":"BAM","short":"BAM","ver":"1.3.1","cat":"辅助","role":"Boss / 增益辅助工具","color":"#7a8699","gear":false,"icon":"assets/icons/BAM.png"},"BossChecklist":{"id":"BossChecklist","cn":"Boss 清单","short":"清单","ver":"2.2.4","cat":"辅助","role":"Boss 进度与掉落查询，灾劫限时 Boss 靠它对齐","color":"#7a8699","gear":false,"icon":"assets/icons/BossChecklist.png"},"BossesAsNPCs":{"id":"BossesAsNPCs","cn":"Boss 变 NPC","short":"BossNPC","ver":"0.2.15","cat":"辅助","role":"Boss 战后入住卖战利品，省重复刷材料时间","color":"#5a7d9a","gear":false,"icon":"assets/icons/BossesAsNPCs.png"},"InnoVault":{"id":"InnoVault","cn":"InnoVault 库","short":"InnoVault","ver":"1.9.102","cat":"前置库","role":"灾熵 UI / 物品框架依赖","color":"#6b7280","gear":false,"icon":"assets/icons/InnoVault.png"},"CalValEX":{"id":"CalValEX","cn":"灾厄虚荣","short":"虚荣","ver":"11.4.2","cat":"外观","role":"宠物 / 坐骑 / 时装 / 家具为主，几乎不提供战斗配装","color":"#4a9d8e","gear":false,"icon":"assets/icons/CalValEX.png"},"CatalystMod":{"id":"CatalystMod","cn":"灾劫","short":"灾劫","ver":"1.1.8","cat":"扩展内容","role":"末世星史莱姆（月总前限时）、异宇星凝盗贼套、辉恒星锭、凝旋星刃","color":"#3f8fbf","gear":true,"icon":"assets/icons/CatalystMod.png"},"ColoredFargoRelics":{"id":"ColoredFargoRelics","cn":"彩色圣物","short":"圣物","ver":"0.21","cat":"外观","role":"法狗圣物换色，纯外观","color":"#9b6bb5","gear":false,"icon":"assets/icons/ColoredFargoRelics.png"},"DPSExtreme":{"id":"DPSExtreme","cn":"DPS 计","short":"DPS","ver":"0.5","cat":"辅助","role":"普攻流 / 潜伏流实测 DPS 对比","color":"#7a8699","gear":false,"icon":"assets/icons/DPSExtreme.png"},"FargowiltasCrossmod":{"id":"FargowiltasCrossmod","cn":"法狗×灾厄 联动 DLC","short":"联动","ver":"1.2.0.28","cat":"核心内容","role":"盗贼专属附魔、亡命之徒精粹、流浪者之魂等 36 件图鉴主体","color":"#b8342f","gear":true,"icon":"assets/icons/FargowiltasCrossmod.png"},"SilkyUIFramework":{"id":"SilkyUIFramework","cn":"SilkyUIFramework","short":"UI 库","ver":"0.2.27.3091","cat":"前置库","role":"灾熵界面框架前置","color":"#6b7280","gear":false,"icon":"assets/icons/SilkyUIFramework.png"},"ImproveGame":{"id":"ImproveGame","cn":"游戏优化","short":"优化","ver":"1.8.2","cat":"辅助","role":"批量功能与体验优化","color":"#7a8699","gear":false,"icon":"assets/icons/ImproveGame.png"},"SerousCommonLib":{"id":"SerousCommonLib","cn":"SerousCommonLib","short":"Serous","ver":"1.0.5.1","cat":"前置库","role":"通用前置库","color":"#6b7280","gear":false,"icon":"assets/icons/SerousCommonLib.png"},"MagicStorage":{"id":"MagicStorage","cn":"魔法存储","short":"存储","ver":"0.7.0.11","cat":"辅助","role":"集中仓库与合成台，跨 mod 材料管理","color":"#7a8699","gear":false,"icon":"assets/icons/MagicStorage.png"},"ParticleLibrary":{"id":"ParticleLibrary","cn":"ParticleLibrary","short":"粒子库","ver":"1.1.5.2","cat":"前置库","role":"粒子效果前置库","color":"#6b7280","gear":false,"icon":"assets/icons/ParticleLibrary.png"},"RecipeBrowser":{"id":"RecipeBrowser","cn":"配方浏览器","short":"配方","ver":"0.9.9","cat":"辅助","role":"查合成链——本页所有「以游戏内配方为准」都靠它核对","color":"#7a8699","gear":false,"icon":"assets/icons/RecipeBrowser.png"},"SharedMap":{"id":"SharedMap","cn":"共享地图","short":"地图","ver":"0.1.4.3","cat":"辅助","role":"联机地图共享","color":"#7a8699","gear":false,"icon":"assets/icons/SharedMap.png"},"ShorterRespawn":{"id":"ShorterRespawn","cn":"缩短复活","short":"复活","ver":"1.0.1","cat":"辅助","role":"减少 Boss 练习等待","color":"#7a8699","gear":false,"icon":"assets/icons/ShorterRespawn.png"},"StructureHelper":{"id":"StructureHelper","cn":"StructureHelper","short":"结构库","ver":"3.0.1","cat":"前置库","role":"模组结构生成前置","color":"#6b7280","gear":false,"icon":"assets/icons/StructureHelper.png"},"CalamityEntropyLegacy":{"id":"CalamityEntropyLegacy","cn":"灾厄·熵（灾熵）","short":"灾熵","ver":"3.39","cat":"扩展内容","role":"31 把盗贼武器、卡组 / 卡牌、潜行饰品、护甲词缀与独立进度线","color":"#7b52ab","gear":true,"icon":"assets/icons/CalamityEntropyLegacy.png"},"LansUnlimitedBuffSlots":{"id":"LansUnlimitedBuffSlots","cn":"无限 Buff 栏","short":"Buff","ver":"2023.8.1.1","cat":"辅助","role":"解除 Buff 栏位限制，多 mod 药剂流必备","color":"#7a8699","gear":false,"icon":"assets/icons/LansUnlimitedBuffSlots.png"},"MaxStackExtra":{"id":"MaxStackExtra","cn":"最大堆叠","short":"堆叠","ver":"1.4.0.3","cat":"辅助","role":"提高物品堆叠上限","color":"#7a8699","gear":false,"icon":"assets/icons/MaxStackExtra.png"},"miningcracks_take_on_luiafk":{"id":"miningcracks_take_on_luiafk","cn":"LuiAFK 附属","short":"LuiAFK","ver":"1.2.5","cat":"辅助","role":"AFK / 农场类物品，与盗贼配装无关","color":"#7a8699","gear":false,"icon":"assets/icons/miningcracks_take_on_luiafk.png"},"TeamSpectate":{"id":"TeamSpectate","cn":"队伍观战","short":"观战","ver":"4.0","cat":"辅助","role":"联机观战","color":"#7a8699","gear":false,"icon":"assets/icons/TeamSpectate.png"},"CalamityCN":{"id":"CalamityCN","cn":"灾厄汉化","short":"灾厄汉化","ver":"4.0.3.8","cat":"汉化","role":"灾厄及附属的简体中文本地化，本页中文装备名以此为准","color":"#4c8d5a","gear":false,"icon":"assets/icons/CalamityCN.png"},"FargoChinese":{"id":"FargoChinese","cn":"法狗汉化","short":"法狗汉化","ver":"335.1707.7","cat":"汉化","role":"法狗系列简体中文；联动 DLC 暂无中文，按内部名对齐","color":"#4c8d5a","gear":false,"icon":"assets/icons/FargoChinese.png"},"Terraria":{"id":"Terraria","cn":"来源未定位（原版物品 / 旧译名 / 本版本已改名）","short":"未定位","ver":"","cat":"原版","role":"本机 34 个 .tmod 里找不到该物品贴图：可能是泰拉瑞亚原版物品（贴图在游戏本体 XNB 内）、旧攻略译名，或灾厄 2.2.4 已改名 / 移除的物品","color":"#9aa1b0","gear":false,"icon":""}};
+var ITEM_MODS = {"晶体飞刀（不耗弹）":"CalamityMod","钨钢飞刀":"CalamityMod","灰烬石钟乳":"CalamityMod","弹跳眼球":"CalamityMod","海泡石手雷":"CalamityMod","欺诈硬币":"CalamityMod","雪境暴徒套（有潜行条）或铂金套（无潜行条，纯普攻）":"CalamityMod","闪亮匕首 / 镀金匕首（潜伏可追踪）":"CalamityMod","晶体飞刀":"CalamityMod","潜遁者宝石":"CalamityMod","掠夺者护符":"CalamityMod","雪境暴徒套；勇士盔甲（BOSS 前潜伏伤害最高）":"CalamityMod","沙漠之灾":"CalamityMod","真菌回旋爪":"CalamityMod","狂菌根系":"CalamityMod","卢克索的礼物":"CalamityMod","天蓝石":"CalamityMod","沙尘披风":"CalamityMod","硫磺套（当期无解强，后续多套的合成材料）":"CalamityMod","镀金匕首":"CalamityMod","陨星拳套（若已拿到材料）":"CalamityMod","寂静刀鞘":"CalamityMod","硫磺套":"CalamityMod","硫磺套；胜潮套只作过渡（不如硫磺）":"CalamityMod","陨星拳套（潜伏流神器）":"CalamityMod","地狱飞剑":"CalamityMod","污秽手套（拿到就带）":"CalamityMod","乱流":"CalamityMod","羽刃":"CalamityMod","附魔飞斧":"CalamityMod","天蓝套（高机动）或硫磺套":"CalamityMod","陨星拳套":"CalamityMod","污秽手套（潜伏流必带）":"CalamityMod","天羽头冠":"CalamityMod","硫磺套（潜伏值上限更高，别为天蓝套牺牲潜行）":"CalamityMod","回飞棒":"CalamityMod","易碎金属球":"CalamityMod","凝胶飞镖":"CalamityMod","天羽之翼":"CalamityMod","硫磺套 / 天蓝套":"CalamityMod","污秽手套":"CalamityMod","烈火之心（叠层后一发）":"CalamityMod","冰灵旋刃（若已能挑战极地之灵）":"CalamityMod","斯塔提斯套（纯净凝胶 + 狱石锭）":"CalamityMod","烈火之心（叠 5 层再潜伏）":"CalamityMod","斯塔提斯套":"CalamityMod","钴蓝苦无":"CalamityMod","钯金投矛":"CalamityMod","棱晶飞刀":"CalamityMod","南星十字蜗":"CalamityMod","灵液投刀 / 诅咒焰匕首":"CalamityMod","盗贼徽章（肉山宝藏袋，核心）":"CalamityMod","电击手套":"CalamityMod","泰坦之心套（史莱姆皇后，偏普攻）/ 钴·钯金矿套；也可用斯塔提斯头 + 硫磺甲 + 软壳腿散搭":"CalamityMod","幽影掠墓者（机械骷髅王后，潜伏流礼物）":"CalamityMod","烈火之心":"CalamityMod","毁灭勋章（潜伏消耗降到 75%）":"CalamityMod","幻影魔镜":"CalamityMod","盗贼徽章":"CalamityMod","泰坦之心套（减攻速，只给潜伏）/ 斯塔提斯套":"CalamityMod","冰灵旋刃":"CalamityMod","破冰者 / 冰花":"CalamityMod","山铜宝石钉":"CalamityMod","宁静回旋镖":"CalamityMod","敬神圣水 / 渎神邪水":"CalamityMod","毁灭勋章":"CalamityMod","闪避围巾":"CalamityMod","亡命之徒精粹":"FargowiltasCrossmod","代达罗斯套（伤害 / 暴击 / 弹速全面提升）":"CalamityMod","幽影掠墓者":"CalamityMod","辐毒废水":"CalamityMod","精准手套":"CalamityMod","代达罗斯套 / 泰坦之心头散搭":"CalamityMod","命运之矛（普灾）":"CalamityMod","天鳍毁灭者":"CalamityMod","幻想符札":"CalamityMod","硫火飞爪":"CalamityMod","吸血鬼徽章（盗贼徽章 + 日影面纱）":"CalamityMod","天使之靴":"CalamityMod","日影套（日影面纱 + 神圣锭）/ 掠夺者套（配掠夺者面罩，无减速）":"CalamityMod","集束燃烧瓶":"CalamityMod","渊毒子母雷":"CalamityMod","精准手套（潜伏向）":"CalamityMod","吸血鬼护符":"CalamityMod","寂静刀鞘 / 污秽手套":"CalamityMod","日影套（提升潜伏速度）":"CalamityMod","狮源流星":"CalamityMod","堕天星盘":"CalamityMod","板块斩切":"CalamityMod","敬神圣水":"CalamityMod","深渊魔镜":"CalamityMod","吸血鬼徽章":"CalamityMod","渊泉套（Hydrothermic）":"CalamityMod","板块斩切（潜伏特效）":"CalamityMod","寂静刀鞘 / 虚空掠夺者（石巨人后换）":"CalamityMod","渊泉套":"CalamityMod","板块斩切者":"CalamityMod","星体苦无":"CalamityMod","阿斯加德之英勇":"CalamityMod","极乐之翼":"CalamityMod","鲁莽手套（仅星体苦无 / 终结者之刃值得）":"CalamityMod","星幻套（星神游龙 + 拜月教后最佳）/ 渊泉套":"CalamityMod","月明苦无":"CalamityMod","地底太阳（开打前攒弹幕）":"CalamityEntropyLegacy","半影裂片":"CalamityMod","暗物质剑鞘（拜月教后换掉毁灭勋章 / 欺诈硬币，只占 1 栏）":"CalamityMod","虚空掠夺者":"CalamityMod","月长石头冠":"CalamityMod","悖论增幅器":"CalamityMod","星幻套 / 渊泉套":"CalamityMod","百变餐叉":"CalamityMod","斯塔提斯忍者腰带":"CalamityMod","鲁莽手套":"CalamityMod","皇天套（Empyrean，玻璃大炮）/ 星幻套":"CalamityMod","地底太阳（预热弹幕）":"CalamityEntropyLegacy","暗神之剑鞘（潜伏流必备）":"CalamityMod","虚空掠夺者（潜伏流必备）":"CalamityMod","逸界之翼":"CalamityMod","阴阳吸星石":"CalamityMod","皇天套":"CalamityMod","熔岩切碎者":"CalamityMod","渎神投矛":"CalamityMod","龙蒿投镖":"CalamityMod","暗神之剑鞘":"CalamityMod","极乐之庇护":"CalamityMod","龙蒿叶之翼":"CalamityMod","龙蒿套（容错高）":"CalamityMod","龙蒿投镖（亵渎天神 / 风暴编织者特攻）":"CalamityMod","震波炸弹（无尽虚空 / 风暴编织者特攻）":"CalamityMod","血沫重斧（对单极高）":"CalamityMod","龙蒿套":"CalamityMod","幻魂归墟（攻速流）":"CalamityMod","狱卒死镰":"CalamityMod","渊海哑铃":"CalamityMod","猎魂鲨齿项链":"CalamityMod","血炎套（保命更强）/ 蓝色欧米茄套（幽花后选择，伤害极高但脆）":"CalamityMod","渊海哑铃（超模，攒多次潜伏可秒阶段）":"CalamityMod","震波炸弹（对神吞）":"CalamityMod","幻魂归墟":"CalamityMod","暗神之剑鞘 → 日蚀魔镜（神吞后）":"CalamityMod","化绵流香石（保命）":"CalamityMod","血炎套 / 蓝色欧米茄套":"CalamityMod","终结者之刃（当前版本攻速流高伤）":"CalamityMod","日蚀之陨（一次潜伏后普攻 10 秒）":"CalamityMod","等离子手雷":"CalamityMod","纳米技术（攻速流必备）":"CalamityMod","敬天神盗盒":"CalamityMod","阿斯加德之庇护":"CalamityMod","极乐之靴 / 始源林海之翼":"CalamityMod","化绵流香石":"CalamityMod","弑神者套":"CalamityMod","渊海哑铃（多次潜伏）":"CalamityMod","日蚀之陨":"CalamityMod","神明妄论":"CalamityMod","日蚀魔镜（潜伏流必备）":"CalamityMod","灾劫之尖啸（可选）":"CalamityMod","狂龙翼火":"CalamityMod","超新星":"CalamityMod","星神之杀":"CalamityMod","终结者之刃":"CalamityMod","纳米技术":"CalamityMod","日蚀魔镜":"CalamityMod","斯塔提斯的虚空饰带（可替阿斯加德）":"CalamityMod","嘉登之心（容错）":"CalamityMod","流浪者之魂":"FargowiltasCrossmod","古圣金源套（Auric Tesla，整合龙蒿 / 血炎 / 弑神者效果 +100 生命）":"CalamityMod","终曲黎明（应对塔纳托斯 / 阿瑞斯并躲终灾弹幕）":"CalamityMod","动能寻迹镖":"CalamityMod","绯红恶魔（潜伏毕业）":"CalamityMod","魔君的礼物":"CalamityMod","古圣金源套":"CalamityMod","纳米黑死神":"CalamityMod","绯红恶魔":"CalamityMod","嘉登之心":"CalamityMod","魔影套（毕业多职业套）/ 古圣金源套":"CalamityMod","绯红恶魔（潜伏流，一发一个阶段）":"CalamityMod","终曲黎明":"CalamityMod","纳米黑死神（配精准手套）":"CalamityMod","星体苦无 / 终结者之刃（配鲁莽手套）":"CalamityMod","幻灭心元石":"CalamityMod","精准手套（纳米黑死神）或鲁莽手套（星体苦无 / 终结者之刃）":"CalamityMod","魔影套":"CalamityMod","熵系卡组":"CalamityEntropyLegacy","魔影套 / 古圣金源套（也可 Demonshade 纯普攻，代价是放弃潜行机制）":"CalamityMod","绯红恶魔（潜伏）":"CalamityMod","精准手套或鲁莽手套（按武器）":"CalamityMod","钨钢附魔":"FargowiltasCrossmod","雪境暴徒附魔":"FargowiltasCrossmod","胜潮附魔":"FargowiltasCrossmod","硫磺附魔":"FargowiltasCrossmod","天蓝附魔":"FargowiltasCrossmod","沙漠巡游者附魔":"FargowiltasCrossmod","疾风之力":"FargowiltasCrossmod","斯塔提斯附魔":"FargowiltasCrossmod","代达罗斯附魔":"FargowiltasCrossmod","泰坦之心附魔":"FargowiltasCrossmod","幻渊鱼群附魔":"FargowiltasCrossmod","星幻附魔":"FargowiltasCrossmod","渊泉附魔":"FargowiltasCrossmod","掠夺者附魔":"FargowiltasCrossmod","元素之力":"FargowiltasCrossmod","超音速之魂":"FargowiltasSouls","飞行大师之魂":"FargowiltasSouls","风神之靴":"FargowiltasSouls","皇天附魔":"FargowiltasCrossmod","硫火附魔":"FargowiltasCrossmod","软体动物附魔":"FargowiltasCrossmod","瘟疫使者附魔":"FargowiltasCrossmod","瘟疫死神附魔":"FargowiltasCrossmod","硫磺女巫烙印":"FargowiltasCrossmod","巨像之魂":"FargowiltasSouls","狂战士之魂":"FargowiltasSouls","铸世者之魂":"FargowiltasSouls","寰宇之魂":"FargowiltasSouls","永恒之魂":"FargowiltasSouls","暴君之魂":"FargowiltasCrossmod","异宇星凝头套":"CatalystMod","辉恒星锭":"CatalystMod","神谕卡组":"CalamityEntropyLegacy","埋葬之阳":"CalamityEntropyLegacy","紫晶飞盘":"CalamityEntropyLegacy","预言飞刀":"CalamityEntropyLegacy","魔晶刺":"CalamityEntropyLegacy","余烬石锥":"CalamityEntropyLegacy","喵喵炸弹":"CalamityEntropyLegacy","幻光石板":"CalamityEntropyLegacy","虚妄切裂者":"CalamityEntropyLegacy","焦灼旋刃":"CalamityEntropyLegacy","蓝晶破浪":"CalamityEntropyLegacy","圣辉之枪":"CalamityEntropyLegacy","冥海穿刺":"CalamityEntropyLegacy","天穹之澈":"CalamityEntropyLegacy","仲裁者II":"CalamityEntropyLegacy","苍穹坠影":"CalamityEntropyLegacy","炙炎轮刃":"CalamityEntropyLegacy","霜蓝轮刃":"CalamityEntropyLegacy","符文轮刃":"CalamityEntropyLegacy","耀目轮刃":"CalamityEntropyLegacy","光耀轮刃":"CalamityEntropyLegacy","阿萨福勒轮刃":"CalamityEntropyLegacy","噬宙轮刃":"CalamityEntropyLegacy","裂界轮刃":"CalamityEntropyLegacy","特莉波卡的镰刀":"CalamityEntropyLegacy","阿萨福勒电涌钎":"CalamityEntropyLegacy","阿萨福勒轻机枪":"CalamityEntropyLegacy","阿萨福勒压力统镰":"CalamityEntropyLegacy","苍茫长镰":"CalamityEntropyLegacy","始与末":"CalamityEntropyLegacy","沉默":"CalamityEntropyLegacy","启示录":"CalamityEntropyLegacy","永渊环葬":"CalamityEntropyLegacy","幽影护符":"CalamityEntropyLegacy","蚀之窃贼怀表":"CalamityEntropyLegacy","疾风腕刺":"CalamityEntropyLegacy","暗影契约":"CalamityEntropyLegacy","暗影斗篷":"CalamityEntropyLegacy","暗影披风":"CalamityEntropyLegacy","神圣屏障":"CalamityEntropyLegacy","虚寂之翼":"CalamityEntropyLegacy","星宙神赋":"CalamityEntropyLegacy","堕化卡组":"CalamityEntropyLegacy","灵魂卡组":"CalamityEntropyLegacy","盔甲锻造站":"CalamityEntropyLegacy","清刻之刃":"CalamityEntropyLegacy","虚渺矿":"CalamityEntropyLegacy","虚渺锭":"CalamityEntropyLegacy","神谕卡片『智慧』":"CalamityEntropyLegacy","神谕卡片『克己』":"CalamityEntropyLegacy","神谕卡片『光芒』":"CalamityEntropyLegacy","神谕卡片『都市』":"CalamityEntropyLegacy","神谕卡片『启迪』":"CalamityEntropyLegacy","神谕卡片『实体』":"CalamityEntropyLegacy","神谕卡片『坚忍』":"CalamityEntropyLegacy","神谕卡片『辉煌』":"CalamityEntropyLegacy","神谕卡片『灵光』":"CalamityEntropyLegacy","灵魂卡片『魂歌』":"CalamityEntropyLegacy","灵魂卡片『怨念』":"CalamityEntropyLegacy","灵魂卡片『幽冥』":"CalamityEntropyLegacy","灵魂卡片『净化』":"CalamityEntropyLegacy","灵魂卡片『低语』":"CalamityEntropyLegacy","灵魂卡片『悲恸』":"CalamityEntropyLegacy","灵魂卡片『靛蓝』":"CalamityEntropyLegacy","灵魂卡片『幽怨』":"CalamityEntropyLegacy","灵魂卡片『噬魂』":"CalamityEntropyLegacy","虚影潜袭盔":"CalamityEntropyLegacy","虚空行者胸甲":"CalamityEntropyLegacy","噬虚者头盔":"CalamityEntropyLegacy","噬虚者护甲":"CalamityEntropyLegacy","混沌头盔":"CalamityEntropyLegacy","混沌护甲":"CalamityEntropyLegacy","灼烬头盔":"CalamityEntropyLegacy","渊洋神迹头盔":"CalamityEntropyLegacy","钨钢炸药包":"CatalystMod","凝旋星刃":"CatalystMod","异宇星凝胸甲":"CatalystMod","异宇星凝护胫":"CatalystMod","凝涌星核":"CatalystMod","辉恒星矿":"CatalystMod","星辉发讯器":"CatalystMod","旧神星镰":"CatalystMod","盗贼萃取器（虚荣装饰）":"CalValEX","军械库士兵头盔":"CalValEX","颠茄之灵斗篷":"CalValEX","天蓝羽翼":"CalValEX","圣金源车钥匙":"CalValEX"};
+var MOD_ORDER = ["FargowiltasCrossmod","FargowiltasSouls","CalamityEntropyLegacy","CatalystMod","CalValEX","CalamityMod"];
+var KIT_ALL = [{"cn":"紫晶飞盘","mod":"CalamityEntropyLegacy","it":"AmethystFrisbee","kind":"盗贼武器","era":"前期","flow":"普攻","eff":"扔出一个击中会自动返回的飞盘 返回的瞬间再次投出无视重力并造成高频伤害 潜伏攻击会在命中敌人后产生冲击，对附近敌怪造成伤害","why":"飞盘类起手，肉前就能接入投掷循环","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_AmethystFrisbee.png"},{"cn":"预言飞刀","mod":"CalamityEntropyLegacy","it":"ProphecyFlyingKnife","kind":"盗贼武器","era":"前期","flow":"普攻","eff":"发射一些旋转的飞刀，在目标周围短暂停滞后高速飞向并穿刺目标 旋转时的飞刀不会造成伤害 潜伏攻击会发射一柄较大的飞刀，击中后召唤6个符文球攻击敌怪，同时发射两柄追踪的小型飞刀","why":"飞刀类高频投掷，普攻流攒连击","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_ProphecyFlyingKnife.png"},{"cn":"魔晶刺","mod":"CalamityEntropyLegacy","it":"CrystalSpike","kind":"盗贼武器","era":"前期","flow":"普攻","eff":"丢出并扎在目标身上，单个目标最多黏附N根 潜行攻击会召回所有黏附的魔晶刺并向光标位置释放水晶风暴 无视4点护甲","why":"早期投掷补伤","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_CrystalSpike.png"},{"cn":"余烬石锥","mod":"CalamityEntropyLegacy","it":"EmberSpike","kind":"盗贼武器","era":"前期","flow":"普攻","eff":"丢出会在物块上反弹最多2次的余烬石锥 命中敌怪后产生爆炸并扎在其身上，单个目标最多黏附N根 潜行攻击会召回所有黏附的余烬石锥并向光标位置释放余烬风暴，能够在物块上反弹最多5次 潜行命中会生成追踪的板块碎片 无视8点护甲","why":"早期投掷补伤","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_EmberSpike.png"},{"cn":"喵喵炸弹","mod":"CalamityEntropyLegacy","it":"MewMewBomb","kind":"盗贼武器","era":"前期","flow":"普攻","eff":"丢出一个会在物块上反弹的炸弹 击中目标后会弹到一个能尽可能命中最多目标的位置并爆炸成十字 潜伏攻击会使爆炸范围更大，并且爆炸可以命中玩家 爆炸将对你造成20点伤害并给与你2.5秒的无敌时间","why":"炸弹类，清小怪好用","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_MewMewBomb.png"},{"cn":"幻光石板","mod":"CalamityEntropyLegacy","it":"LunarPlank","kind":"盗贼武器","era":"前期","flow":"普攻","eff":"扔出并砸向你的敌人 潜伏攻击会造成范围伤害并释放几发追踪幻光矢","why":"石板类投掷","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_LunarPlank.png"},{"cn":"虚妄切裂者","mod":"CalamityEntropyLegacy","it":"TheDeadCut","kind":"盗贼武器","era":"前期","flow":"普攻","eff":"丢出一把飞镰，命中后生成虚妄斩切 潜伏攻击会使飞镰命中后进行多次斩切","why":"切割类投掷","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_TheDeadCut.png"},{"cn":"焦灼旋刃","mod":"CalamityEntropyLegacy","it":"ScorchingChakram","kind":"盗贼武器","era":"中期","flow":"潜伏","eff":"丢出一个焦灼旋刃，并在飞行一段时间后炸成追踪的板块碎片 潜行攻击会使旋刃在停止后发射一些火球，随后追逐最近的目标，并炸成更多的碎片","why":"旋刃类，潜伏攻击强化明显","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_ScorchingChakram.png"},{"cn":"蓝晶破浪","mod":"CalamityEntropyLegacy","it":"Aquashard","kind":"盗贼武器","era":"中期","flow":"双","eff":"丢出一把击中敌人会抛射水弹的标枪 潜伏攻击会获得穿透并且在标枪飞行时留下棱镜碎片，同时击中后持续以目标为中心生成追踪水弹","why":"标枪系，潜伏攻击获得穿透","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_Aquashard.png"},{"cn":"圣辉之枪","mod":"CalamityEntropyLegacy","it":"SpearOfRadiance","kind":"盗贼武器","era":"中期","flow":"双","eff":"投出一把神圣标枪 潜伏攻击会获得更多穿透并且第一次击中会迸发出十字圣光","why":"标枪系，潜伏攻击首次命中迸发十字圣光","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_SpearOfRadiance.png"},{"cn":"冥海穿刺","mod":"CalamityEntropyLegacy","it":"AbyssalPiercer","kind":"盗贼武器","era":"中期","flow":"双","eff":"丢出一把击中后迸发出追踪水流的标枪 潜伏攻击会在第一次命中后产生一个深渊漩涡并伸出裂礁刺","why":"标枪系，潜伏攻击生成深渊漩涡","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_AbyssalPiercer.png"},{"cn":"天穹之澈","mod":"CalamityEntropyLegacy","it":"AzureOfFirmament","kind":"盗贼武器","era":"中期","flow":"双","eff":"丢出一把苍穹标枪 潜伏攻击会同时散射出羽毛 标枪击中目标后羽毛会飞向目标","why":"标枪系，潜伏攻击散射羽毛","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_AzureOfFirmament.png"},{"cn":"仲裁者II","mod":"CalamityEntropyLegacy","it":"ArbitratorII","kind":"盗贼武器","era":"中期","flow":"双","eff":"丢出一把会爆炸的标枪 潜伏攻击会插在目标身上并产生电弧冲击","why":"标枪系，潜伏攻击插在目标身上放电弧","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_ArbitratorII.png"},{"cn":"苍穹坠影","mod":"CalamityEntropyLegacy","it":"ShadewindLance","kind":"盗贼武器","era":"中期","flow":"潜伏","eff":"扔出一把被虚空赋能的标枪 潜伏攻击会有更高的伤害和速度并能无限穿透","why":"标枪系，潜伏攻击无限穿透且伤害更高","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_ShadewindLance.png"},{"cn":"炙炎轮刃","mod":"CalamityEntropyLegacy","it":"FlamingSwirlblade","kind":"盗贼武器","era":"中期","flow":"普攻","eff":"飞行一段时间或触碰到敌怪时展开锯片，造成多次伤害 锯片展开时会释放一束追踪的火焰 潜伏攻击会使展开的范围更大并持续更长时间并释放8束火焰","why":"轮刃升级链：炙炎","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_FlamingSwirlblade.png"},{"cn":"霜蓝轮刃","mod":"CalamityEntropyLegacy","it":"GlacierSwirlblade","kind":"盗贼武器","era":"中期","flow":"普攻","eff":"飞行一段时间或触碰到敌怪时展开锯片，造成多次伤害 随后释放一些追踪的小型锯片并返回 潜伏攻击会在展开时持续追逐最近的目标，并在返回前释放更多更大的锯片 所有攻击都能短暂使目标减速","why":"轮刃升级链：霜蓝","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_GlacierSwirlblade.png"},{"cn":"符文轮刃","mod":"CalamityEntropyLegacy","it":"RunicSwirlblade","kind":"盗贼武器","era":"中期","flow":"普攻","eff":"飞行一段时间或触碰到敌怪时展开锯片，造成多次伤害 展开时释放一些追逐的符文导弹 潜伏攻击会大幅增加锯片尺寸，并在返回前释放更强大的符文导弹","why":"轮刃升级链：符文","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_RunicSwirlblade.png"},{"cn":"耀目轮刃","mod":"CalamityEntropyLegacy","it":"BlazingSwirlblade","kind":"盗贼武器","era":"中期","flow":"普攻","eff":"飞行一段时间或触碰到敌怪时释放强大的火焰冲击并展开能造成多次伤害的锯片 命中时会产生大范围的爆炸 潜伏攻击会使展开的范围更大并持续更长时间","why":"轮刃升级链：耀目","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_BlazingSwirlblade.png"},{"cn":"光耀轮刃","mod":"CalamityEntropyLegacy","it":"BrillianceSwirlblade","kind":"盗贼武器","era":"中期","flow":"普攻","eff":"飞行一段时间或触碰到敌怪时展开锯片，造成多次伤害 潜伏攻击会使展开的范围更大并持续更长时间","why":"轮刃升级链：光耀","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_BrillianceSwirlblade.png"},{"cn":"阿萨福勒轮刃","mod":"CalamityEntropyLegacy","it":"AzafureSwirlblade","kind":"盗贼武器","era":"后期","flow":"普攻","eff":"飞行一段时间或触碰到敌怪时展开锯片，造成多次伤害 锯片展开时会发射两枚追踪的导弹 潜伏攻击会在展开时发射8枚伤害较低的导弹并在收回时将锯片丢向最近的目标","why":"轮刃升级链：阿萨福勒","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_AzafureSwirlblade.png"},{"cn":"噬宙轮刃","mod":"CalamityEntropyLegacy","it":"SawofMacrocosm","kind":"盗贼武器","era":"后期","flow":"普攻","eff":"飞行一段时间后弹出4个较小的轮刃并展开大范围锯片 小轮刃也会弹出锯片，并在收回时发射一道追踪的[ceffect；dog:虚空破裂束] 潜伏攻击会使小锯片被弹的更远，并吸收小锯片的[ceffect；dog:虚空破裂束]，随即冲向最近的目标","why":"轮刃升级链：噬宙","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_SawofMacrocosm.png"},{"cn":"裂界轮刃","mod":"CalamityEntropyLegacy","it":"ExergySwirlblade","kind":"盗贼武器","era":"后期","flow":"普攻","eff":"飞行一段时间或触碰到敌怪时展开能造成多次伤害的锯片，锯片会随时间缩小 如果是触碰敌怪触发的锯片，则轮刃会黏附在该敌怪身上 锯片缩小时会发射较小的追踪锯片，命中一次后停止追踪 潜伏攻击会使展开的范围更大并持续更长时间，同时在最后发射一个较","why":"轮刃升级链：裂界","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_ExergySwirlblade.png"},{"cn":"特莉波卡的镰刀","mod":"CalamityEntropyLegacy","it":"TlipocasScythe","kind":"盗贼武器","era":"后期","flow":"双","eff":"镰刀系，长场地战","why":"镰刀系，长场地战","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_TlipocasScythe.png"},{"cn":"阿萨福勒电涌钎","mod":"CalamityEntropyLegacy","it":"AzafureSurgeRod","kind":"盗贼武器","era":"后期","flow":"普攻","eff":"击中后插在目标上，一段时间后朝附近的其他目标迸发出闪电 潜伏攻击会丢出更多投掷物，悬停在空中并追踪附近目标","why":"阿萨福勒科技线投掷武器","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_AzafureSurgeRod.png"},{"cn":"阿萨福勒轻机枪","mod":"CalamityEntropyLegacy","it":"AzafureLightMachineGun","kind":"盗贼武器","era":"后期","flow":"普攻","eff":"快速发射激光 激光命中后为你回复少量潜行值 潜伏攻击将发射一枚会爆炸的榴弹，造成范围伤害","why":"阿萨福勒科技线，高频投掷","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_AzafureLightMachineGun.png"},{"cn":"阿萨福勒压力统镰","mod":"CalamityEntropyLegacy","it":"AzafureAirReaper","kind":"盗贼武器","era":"后期","flow":"普攻","eff":"扔出一把镰刀，击中后黏附在目标上造成多次伤害 潜伏攻击扔出一把在击中后持续追逐目标并来回斩切的镰刀","why":"阿萨福勒科技线，压力统镰","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_AzafureAirReaper.png"},{"cn":"苍茫长镰","mod":"CalamityEntropyLegacy","it":"Voidseeker","kind":"盗贼武器","era":"后期","flow":"潜伏","eff":"从下往上挥砍的镰刀 潜伏攻击会传送到光标位置并从上往下进行一次更大的挥砍 传送后获得短暂无敌时间","why":"苍茫长镰，潜伏向","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_Voidseeker.png"},{"cn":"始与末","mod":"CalamityEntropyLegacy","it":"TheBeginingAndTheEnd","kind":"盗贼武器","era":"终局","flow":"双","eff":"使用左右键射出不同的飞刀 终会造成虚渊凝视减益 始会造成冥煌烙印减益 当另一种飞刀击中后清除该减益并根据减益的层数生成回音之魂或冥煌之魂 回音之魂会持续攻击敌怪，数秒后消失 冥煌之魂会飞向你并治疗你，同时暂时提升攻击速度、攻击伤害和暴击","why":"灾熵盗贼终局档","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_TheBeginingAndTheEnd.png"},{"cn":"沉默","mod":"CalamityEntropyLegacy","it":"Silence","kind":"盗贼武器","era":"终局","flow":"潜伏","eff":"丢出一个飞盘，击中敌人后一段时间会使用虚空锁链将自身拉向该敌人，并在与其接触时爆炸 潜伏攻击会使飞盘被固定在击中的敌人身上并展开一个大范围漩涡，持续对范围内的目标造成伤害","why":"潜伏攻击把飞盘固定在敌人身上展开漩涡","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_Silence.png"},{"cn":"启示录","mod":"CalamityEntropyLegacy","it":"Revelation","kind":"盗贼武器","era":"终局","flow":"潜伏","eff":"扔出一把旋转的镰刀，在空中会快速减速，随后爆炸并发射两发追踪的启示光束并返回玩家 返回时如果命中敌怪能再次造成一次伤害 潜伏攻击会扔出三把镰刀，并追踪向离你最近的敌怪，命中后会融合为一把巨大的镰刀，并多次砸向该敌怪 巨化的镰刀每次命中都","why":"潜伏攻击三镰合一并连续砸击，爆发极高","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_Revelation.png"},{"cn":"永渊环葬","mod":"CalamityEntropyLegacy","it":"Apeirokyklos","kind":"盗贼武器","era":"终局","flow":"双","eff":"飞行一段时间或触碰到敌怪时展开能造成多次伤害的锯片 锯片每次命中都会从下方召唤一根深渊尖刺刺穿目标 潜伏攻击将会在命中后产生高伤害冲击并弹开，随后蓄力发射大量尖刺刺穿目标 如果潜伏攻击没有命中目标，也会在飞行一段时间后展开，此时的锯片会","why":"永渊环葬，灾熵盗贼毕业档","group":"灾熵 · 盗贼武器","icon":"CalamityEntropyLegacy_Apeirokyklos.png"},{"cn":"幽影护符","mod":"CalamityEntropyLegacy","it":"LurkersCharm","kind":"饰品","era":"全期","flow":"双","eff":"+N%盗贼伤害 +N%移动速度 +N%潜行值回复速度 与灾厄的机制不同，该潜行值恢复加速不会降低盗贼伤害 如果你的潜行值大于最大潜行值的80%，则+N%伤害减免","why":"潜行值回复加速且不降低盗贼伤害，两流派都能常驻","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_LurkersCharm.png"},{"cn":"蚀之窃贼怀表","mod":"CalamityEntropyLegacy","it":"ThiefsPocketwatchOfEclipse","kind":"饰品","era":"全期","flow":"潜伏","eff":"+N%盗贼伤害 +N%移速 +N%潜伏值回复速度 与灾厄的机制不同，该潜行值恢复加速不会降低盗贼伤害 潜伏值可以额外充能一次","why":"潜伏值可额外充能一次，等于多一次潜伏爆发","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_ThiefsPocketwatchOfEclipse.png"},{"cn":"疾风腕刺","mod":"CalamityEntropyLegacy","it":"GaleWristblades","kind":"饰品","era":"全期","flow":"普攻","eff":"盗贼武器每次命中使你获得一层风压增益，增加部分攻速和伤害 风压满5层时再次攻击会清除该增益并发射一道小型龙卷风","why":"命中叠风压，高频投掷武器收益最高","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_GaleWristblades.png"},{"cn":"暗影契约","mod":"CalamityEntropyLegacy","it":"ShadowPact","kind":"饰品","era":"全期","flow":"普攻","eff":"+N%盗贼伤害 禁用潜行条，并改为暗影条 暗影条会以恒定速度增长，充满时攻击会清空暗影条并发射一团追踪暗影球 暗影球击中后会生成一些暗影飞刀 暗影条不会为你提供伤害加成，且不会在未满时被消耗","why":"禁用潜行条改暗影条：潜伏贼绝对不要带","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_ShadowPact.png"},{"cn":"暗影斗篷","mod":"CalamityEntropyLegacy","it":"ShadowMantle","kind":"饰品","era":"全期","flow":"潜伏","eff":"根据移动速度增加潜行值恢复速度 按下N(N)键消耗所有潜行值向光标位置冲刺一段距离并斩击碰到的敌人 伤害取决于消耗的潜行值","why":"消耗全部潜行值冲刺斩击，躲大招兼爆发","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_ShadowMantle.png"},{"cn":"暗影披风","mod":"CalamityEntropyLegacy","it":"ShadeCloak","kind":"饰品","era":"全期","flow":"生存","eff":"使你冲刺时不会受到敌人的接触或弹幕伤害并增加冲刺距离 这个效果需要3秒冷却 装备在时装栏时仅提供视觉效果 一件虚空缔造的斗篷，能让使用者暂时的浸润到虚空中并穿过一切","why":"冲刺无敌帧，终灾 / 神吞躲弹幕","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_ShadeCloak.png"},{"cn":"神圣屏障","mod":"CalamityEntropyLegacy","it":"HolyMantle","kind":"饰品","era":"全期","flow":"生存","eff":"给予抵挡一次伤害的圣盾 该效果只会在玩家受到超过100点伤害时生效 该效果有150秒冷却时间 由神圣之地小怪掉落","why":"抵挡一次超过 100 点的伤害，防秒杀","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_HolyMantle.png"},{"cn":"虚寂之翼","mod":"CalamityEntropyLegacy","it":"WingsOfHush","kind":"饰品","era":"全期","flow":"机动","eff":"射出强力的虚空镭射和4发虚空矢","why":"虚寂之翼，飞行位","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_WingsOfHush.png"},{"cn":"星宙神赋","mod":"CalamityEntropyLegacy","it":"CosmicBlessing","kind":"饰品","era":"全期","flow":"生存","eff":"从背后快速射出死亡激光，造成弑神怒焰减益","why":"背后射出死亡激光，附带弑神怒焰","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_CosmicBlessing.png"},{"cn":"神谕卡组","mod":"CalamityEntropyLegacy","it":"OracleDeck","kind":"卡组","era":"全期","flow":"双","eff":"+N% 暴击率 +15% 移速 +N 最大生命值 +N 最大潜行值 -30% 魔力消耗 受到伤害降低5% +N 召唤栏 +N% 近战攻速 +100% 光照 装备后每隔五秒附近所有玩家受到20点治疗 你最多只会受到最大生命值一半的伤害","why":"神谕卡组：整合全部神谕卡，一件顶多栏","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_OracleDeck.png"},{"cn":"堕化卡组","mod":"CalamityEntropyLegacy","it":"TaintedDeck","kind":"卡组","era":"全期","flow":"普攻","eff":"盗贼弹幕获得追踪能力 攻击使敌人中蒙蔽debuff，减少其移动速度 攻击附带虚空之触减益 攻击时发射暗隐火焰 受到的伤害增加50% 每有一个召唤栏，+3%伤害 +30% 伤害 +20% 攻击速度 +16% 魔力消耗 -70% 再生速度 ","why":"盗贼弹幕获得追踪能力；代价是受伤 +50%，只给普攻流","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_TaintedDeck.png"},{"cn":"灵魂卡组","mod":"CalamityEntropyLegacy","it":"SoulDeck","kind":"卡组","era":"全期","flow":"潜伏","eff":"将大部分冷却减少N% 将所有debuff的时间减短N% 接触敌人碰撞箱时大幅增加生命再生，回复飞行时间并造成灵魂紊乱debuff 击中敌人有时候会迸发出灵魂，灵魂会飞向你并为你回血，提供临时护甲并回复魔力 增加N%飞行速度和N%飞行时间","why":"大量冷却缩减与减伤，攒条期容错最好","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_SoulDeck.png"},{"cn":"盔甲锻造站","mod":"CalamityEntropyLegacy","it":"ArmorReforgStation","kind":"系统","era":"全期","flow":"系统","eff":"用于重铸盔甲 它已被废除，虽仍能使用，但无法在正常流程内获取，转而使用一系列的词条物品以为盔甲加上词条","why":"本机 3.39 已废除：改用词条物品直接给护甲加词缀","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_ArmorReforgStation.png"},{"cn":"清刻之刃","mod":"CalamityEntropyLegacy","it":"PrefixClearKnife","kind":"系统","era":"全期","flow":"系统","eff":"用于清除护甲词条，会返还词条物品 在物品栏中右键盔甲物品","why":"清刻之刃：右键清除护甲词条并返还词条物品；刷词缀时配合自动重铸用","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_PrefixClearKnife.png"},{"cn":"虚渺矿","mod":"CalamityEntropyLegacy","it":"VoidOre","kind":"材料","era":"全期","flow":"材料","eff":"虚空渗透而产生的不稳定物质","why":"灾熵虚空线基础矿，进度材料","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_VoidOre.png"},{"cn":"虚渺锭","mod":"CalamityEntropyLegacy","it":"VoidBar","kind":"材料","era":"全期","flow":"材料","eff":"紧密的一团虚空","why":"虚渺锭，灾熵装备合成材料","group":"灾熵 · 饰品与系统","icon":"CalamityEntropyLegacy_VoidBar.png"},{"cn":"神谕卡片『智慧』","mod":"CalamityEntropyLegacy","it":"WisdomCard","kind":"卡牌","era":"前中期","flow":"通用","eff":"-[COST]%魔力消耗","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_WisdomCard.png"},{"cn":"神谕卡片『克己』","mod":"CalamityEntropyLegacy","it":"TemperanceCard","kind":"卡牌","era":"前中期","flow":"通用","eff":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑（本机本地化未提供有效说明）","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_TemperanceCard.png"},{"cn":"神谕卡片『光芒』","mod":"CalamityEntropyLegacy","it":"RadianceCard","kind":"卡牌","era":"前中期","flow":"通用","eff":"+N%生命恢复","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_RadianceCard.png"},{"cn":"神谕卡片『都市』","mod":"CalamityEntropyLegacy","it":"MetropolisCard","kind":"卡牌","era":"前中期","flow":"潜伏","eff":"+10 最大潜行值","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_MetropolisCard.png"},{"cn":"神谕卡片『启迪』","mod":"CalamityEntropyLegacy","it":"InspirationCard","kind":"卡牌","era":"前中期","flow":"通用","eff":"+20%移动速度","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_InspirationCard.png"},{"cn":"神谕卡片『实体』","mod":"CalamityEntropyLegacy","it":"EntityCard","kind":"卡牌","era":"前中期","flow":"通用","eff":"+10% 近战攻击速度","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_EntityCard.png"},{"cn":"神谕卡片『坚忍』","mod":"CalamityEntropyLegacy","it":"EnduranceCard","kind":"卡牌","era":"前中期","flow":"双","eff":"-5%受到的伤害","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_EnduranceCard.png"},{"cn":"神谕卡片『辉煌』","mod":"CalamityEntropyLegacy","it":"BrillianceCard","kind":"卡牌","era":"前中期","flow":"通用","eff":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑（本机本地化未提供有效说明）","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_BrillianceCard.png"},{"cn":"神谕卡片『灵光』","mod":"CalamityEntropyLegacy","it":"AuraCard","kind":"卡牌","era":"前中期","flow":"双","eff":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑（本机本地化未提供有效说明）","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_AuraCard.png"},{"cn":"灵魂卡片『魂歌』","mod":"CalamityEntropyLegacy","it":"RequiemCard","kind":"卡牌","era":"后期","flow":"生存","eff":"将大部分冷却减少N%  （冷却缩减如哀歌般流淌）","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_RequiemCard.png"},{"cn":"灵魂卡片『怨念』","mod":"CalamityEntropyLegacy","it":"GrudgeCard","kind":"卡牌","era":"后期","flow":"生存","eff":"击中敌人有时候会迸发出灵魂，灵魂会飞向你并为你回血并提供临时护甲  （怨灵缠身，反哺生机）","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_GrudgeCard.png"},{"cn":"灵魂卡片『幽冥』","mod":"CalamityEntropyLegacy","it":"ObscureCard","kind":"卡牌","era":"后期","flow":"生存","eff":"接触敌人碰撞箱时大幅增加生命再生，回复飞行时间并造成灵魂紊乱减益  （近敌愈伤，幽冥蚀敌）","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_ObscureCard.png"},{"cn":"灵魂卡片『净化』","mod":"CalamityEntropyLegacy","it":"PurificationCard","kind":"卡牌","era":"后期","flow":"生存","eff":"将所有减益的时间减短N%  （净化减益，焚尽污秽）","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_PurificationCard.png"},{"cn":"灵魂卡片『低语』","mod":"CalamityEntropyLegacy","it":"WisperCard","kind":"卡牌","era":"后期","flow":"生存","eff":"延长N%的无敌时间  （耳畔低语,遁入永恒）","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_WisperCard.png"},{"cn":"灵魂卡片『悲恸』","mod":"CalamityEntropyLegacy","it":"MourningCard","kind":"卡牌","era":"后期","flow":"双","eff":"当护甲、伤害、暴击率、伤害减免、生命恢复属性下降时，减缓属性减少的速度  （悲痛缠身，不再畏惧）","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_MourningCard.png"},{"cn":"灵魂卡片『靛蓝』","mod":"CalamityEntropyLegacy","it":"IndigoCard","kind":"卡牌","era":"后期","flow":"通用","eff":"增加N%飞行速度和N飞行时间  （靛色魂影，加速翱翔）","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_IndigoCard.png"},{"cn":"灵魂卡片『幽怨』","mod":"CalamityEntropyLegacy","it":"BitternessCard","kind":"卡牌","era":"后期","flow":"双","eff":"生命值越低，减伤越高，生命值越高，伤害越高 最多增加N%伤害和N%减伤  （血低则韧，血满则狂）","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_BitternessCard.png"},{"cn":"灵魂卡片『噬魂』","mod":"CalamityEntropyLegacy","it":"DevouringCard","kind":"卡牌","era":"后期","flow":"生存","eff":"攻击无视目标N%的护甲  （恶灵啃食敌人护甲）","why":"神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑","group":"灾熵 · 卡牌系统","icon":"CalamityEntropyLegacy_DevouringCard.png"},{"cn":"虚影潜袭盔","mod":"CalamityEntropyLegacy","it":"VoidFaquirLurkerMask","kind":"套装","era":"后期","flow":"双","eff":"+25% 盗贼伤害 +25% 盗贼暴击率","why":"虚影潜袭盔：+25% 盗贼伤害 / +25% 盗贼暴击，灾熵盗贼头","group":"灾熵 · 套装","icon":"CalamityEntropyLegacy_VoidFaquirLurkerMask.png"},{"cn":"虚空行者胸甲","mod":"CalamityEntropyLegacy","it":"VoidFaquirBodyArmor","kind":"套装","era":"后期","flow":"双","eff":"+10% 伤害 +5% 暴击率 +5 护甲穿透","why":"虚空行者胸甲：+10% 伤害 / +5% 暴击 / +5 护甲穿透","group":"灾熵 · 套装","icon":"CalamityEntropyLegacy_VoidFaquirBodyArmor.png"},{"cn":"噬虚者头盔","mod":"CalamityEntropyLegacy","it":"VoidEaterHelmet","kind":"套装","era":"后期","flow":"双","eff":"增加12%伤害和暴击率","why":"噬虚者套装头：+12% 伤害与暴击","group":"灾熵 · 套装","icon":"CalamityEntropyLegacy_VoidEaterHelmet.png"},{"cn":"噬虚者护甲","mod":"CalamityEntropyLegacy","it":"VoidEaterBodyArmor","kind":"套装","era":"后期","flow":"双","eff":"增加12%伤害","why":"噬虚者套装身：+12% 伤害","group":"灾熵 · 套装","icon":"CalamityEntropyLegacy_VoidEaterBodyArmor.png"},{"cn":"混沌头盔","mod":"CalamityEntropyLegacy","it":"ChaoticHelmet","kind":"套装","era":"后期","flow":"双","eff":"增加8%伤害和1最大仆从栏位","why":"混沌套装头：+8% 伤害与 1 仆从栏，联机可与其他套装连接","group":"灾熵 · 套装","icon":"CalamityEntropyLegacy_ChaoticHelmet.png"},{"cn":"混沌护甲","mod":"CalamityEntropyLegacy","it":"ChaoticBodyArmor","kind":"套装","era":"后期","flow":"生存","eff":"增加4HP；s自然生命再生 增加10%伤害减免和1最大仆从栏位","why":"混沌套装身：生命再生 / 减伤 / 仆从栏","group":"灾熵 · 套装","icon":"CalamityEntropyLegacy_ChaoticBodyArmor.png"},{"cn":"灼烬头盔","mod":"CalamityEntropyLegacy","it":"SmolderingHelmet","kind":"套装","era":"后期","flow":"潜伏","eff":"+8%伤害 +5%暴击率","why":"灼烬套装：套装效果 +80 点潜行值，潜伏流可用","group":"灾熵 · 套装","icon":"CalamityEntropyLegacy_SmolderingHelmet.png"},{"cn":"渊洋神迹头盔","mod":"CalamityEntropyLegacy","it":"MariviniumHelmet","kind":"套装","era":"后期","flow":"潜伏","eff":"增加20%伤害和10%暴击率 增加20%近战攻速 增加200点最大生命值和最大魔力值","why":"马里维尼姆套装：+135 点潜行值，潜伏攻击触发水爆炸","group":"灾熵 · 套装","icon":"CalamityEntropyLegacy_MariviniumHelmet.png"},{"cn":"钨钢炸药包","mod":"CatalystMod","it":"WulfrumSatchelCharge","kind":"武器","era":"前期","flow":"潜伏","eff":"潜伏攻击命中会摧毁大量方块","why":"灾劫唯一前期盗贼武器，潜伏攻击可炸开大量方块","group":"灾劫 · 盗贼装备","icon":"CatalystMod_WulfrumSatchelCharge.png"},{"cn":"凝旋星刃","mod":"CatalystMod","it":"InterstellarVolution","kind":"武器","era":"月总前","flow":"潜伏","eff":"爆炸出追踪的裂星史莱姆 潜伏攻击产生的史莱姆会发射激光","why":"凝旋星刃：潜伏攻击产生的史莱姆会发射激光，潜伏流优先","group":"灾劫 · 盗贼装备","icon":"CatalystMod_InterstellarVolution.png"},{"cn":"异宇星凝头套","mod":"CatalystMod","it":"IntergelacticHeadRogue","kind":"套装","era":"月总前","flow":"双","eff":"增加22%盗贼伤害和盗贼暴击率 增加12%伤害减免","why":"异宇星凝头套：+22% 盗贼伤害 / +22% 盗贼暴击 / 12% 减伤","group":"灾劫 · 盗贼装备","icon":"CatalystMod_IntergelacticHeadRogue.png"},{"cn":"异宇星凝胸甲","mod":"CatalystMod","it":"IntergelacticBreastplate","kind":"套装","era":"月总前","flow":"双","eff":"使你免疫星辉瘟疫和某些降低防御力的减益","why":"异宇星凝胸甲：免疫星辉瘟疫与部分降防减益","group":"灾劫 · 盗贼装备","icon":"CatalystMod_IntergelacticBreastplate.png"},{"cn":"异宇星凝护胫","mod":"CatalystMod","it":"IntergelacticGreaves","kind":"套装","era":"月总前","flow":"双","eff":"增加20%移动速度 提高跳跃速度，提高摔落伤害抗性","why":"异宇星凝护胫：+20% 移速与跳跃，跑道战好用","group":"灾劫 · 盗贼装备","icon":"CatalystMod_IntergelacticGreaves.png"},{"cn":"凝涌星核","mod":"CatalystMod","it":"InfluxCluster","kind":"饰品","era":"月总前","flow":"双","eff":"凝涌星核：灾劫唯一的独立饰品位（本机本地化未提供有效说明）","why":"凝涌星核：灾劫唯一的独立饰品位","group":"灾劫 · 盗贼装备","icon":"CatalystMod_InfluxCluster.png"},{"cn":"辉恒星矿","mod":"CatalystMod","it":"MetanovaOre","kind":"材料","era":"月总前","flow":"材料","eff":"辉恒星矿：末世星史莱姆后地下生成","why":"辉恒星矿：末世星史莱姆后地下生成","group":"灾劫 · 盗贼装备","icon":"CatalystMod_MetanovaOre.png"},{"cn":"辉恒星锭","mod":"CatalystMod","it":"MetanovaBar","kind":"材料","era":"月总前","flow":"材料","eff":"它的内部有一整个压缩的宇宙","why":"辉恒星锭：越阶套装与武器的核心材料，月总后召唤物失效","group":"灾劫 · 盗贼装备","icon":"CatalystMod_MetanovaBar.png"},{"cn":"星辉发讯器","mod":"CatalystMod","it":"AstralCommunicator","kind":"系统","era":"月总前","flow":"系统","eff":"在星辉瘟疫使用，召唤末世星史莱姆 若你在尚未击败末世星史莱姆时就杀死了月球领主，本物品将失效","why":"末世星史莱姆召唤物，月总前限时","group":"灾劫 · 盗贼装备","icon":"CatalystMod_AstralCommunicator.png"},{"cn":"旧神星镰","mod":"CatalystMod","it":"ScytheoftheAbandonedGod","kind":"武器","era":"月总前","flow":"通用","eff":"旋转，同时召唤出几个追踪凝胶球；凝胶球会逐渐停下，最终释放出异界惊雷 右键攻击以向光标位置冲刺","why":"旧神星镰：本机本地化标为 Typeless（无职业），非盗贼专属，仅作收藏","group":"灾劫 · 盗贼装备","icon":"CatalystMod_ScytheoftheAbandonedGod.png"},{"cn":"盗贼萃取器（虚荣装饰）","mod":"CalValEX","it":"TheRogueExtractor","kind":"外观","era":"全期","flow":"外观","eff":"盗贼主题装饰物，不提供任何战斗属性（本机汉化未收录，按内部名直译）","why":"盗贼主题装饰物，不提供任何战斗属性（本机汉化未收录，按内部名直译）","group":"虚荣 · 外观件","icon":"CalValEX_TheRogueExtractor.png"},{"cn":"军械库士兵头盔","mod":"CalValEX","it":"DraedonHelmet","kind":"外观","era":"全期","flow":"外观","eff":"根据所持有物品的伤害类型而改变外观 目前很不稳定……","why":"外观随所持武器伤害类型变化，纯时装不进配装","group":"虚荣 · 外观件","icon":"CalValEX_DraedonHelmet.png"},{"cn":"颠茄之灵斗篷","mod":"CalValEX","it":"BelladonnaCloak","kind":"外观","era":"全期","flow":"外观","eff":"这件斗篷是最新款，即时尚又纯天然","why":"时装斗篷，纯外观","group":"虚荣 · 外观件","icon":"CalValEX_BelladonnaCloak.png"},{"cn":"天蓝羽翼","mod":"CalValEX","it":"AeroWings","kind":"外观","era":"全期","flow":"外观","eff":"水平飞行速度: 1 加速倍率: 1 飞行时间: 32","why":"虚荣羽翼，外观 / 飞行位，不提供盗贼属性","group":"虚荣 · 外观件","icon":"CalValEX_AeroWings.png"},{"cn":"圣金源车钥匙","mod":"CalValEX","it":"AuricCarKey","kind":"外观","era":"全期","flow":"外观","eff":"召唤可骑乘的圣金源小汽车 当附近有BOSS存活时，大幅度降低玩家的伤害与生命回复速度","why":"坐骑钥匙；注意 Boss 战会降低伤害与回复，别带着打 Boss","group":"虚荣 · 外观件","icon":"CalValEX_AuricCarKey.png"},{"cn":"钨钢附魔","mod":"FargowiltasCrossmod","it":"WulfrumEnchant","kind":"饰品","era":"肉前","flow":"通用","eff":"钨钢无人机跟随光标扫描敌人，被扫描目标带任何减益时额外吃固定持续伤害","why":"开荒期不占武器栏的稳定补伤，打第一个 Boss 就能做","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_WulfrumEnchant.png"},{"cn":"雪境暴徒附魔","mod":"FargowiltasCrossmod","it":"SnowRuffianEnchant","kind":"饰品","era":"肉前","flow":"通用","eff":"没有翅膀时直接获得滑翔；有翅膀慢落时加速，按上/下键调整动量","why":"肉前机动性第一优先，两流派都该常驻","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_SnowRuffianEnchant.png"},{"cn":"胜潮附魔","mod":"FargowiltasCrossmod","it":"VictideEnchant","kind":"饰品","era":"肉前","flow":"普攻","eff":"身上挂 4 点防御的海胆尖刺，攻击蓄能、停手后自动追踪射出","why":"普攻持续投掷能高频触发，潜伏流停手攒条反而浪费","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_VictideEnchant.png"},{"cn":"硫磺附魔","mod":"FargowiltasCrossmod","it":"SulphurEnchant","kind":"饰品","era":"肉前","flow":"通用","eff":"硫磺跳生成气泡，击破后释放伤害毒气","why":"酸雨 / 硫磺海阶段的走位补伤件","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_SulphurEnchant.png"},{"cn":"天蓝附魔","mod":"FargowiltasCrossmod","it":"AerospecEnchant","kind":"饰品","era":"肉前","flow":"潜伏","eff":"每次跳跃 / 二段跳 +5% 暴击，可叠加；跳跃重置或上坐骑时清空","why":"潜伏流吃暴击乘区，跳着攒条收益最高","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_AerospecEnchant.png"},{"cn":"沙漠巡游者附魔","mod":"FargowiltasCrossmod","it":"DesertProwlerEnchant","kind":"饰品","era":"肉前","flow":"通用","eff":"按上蓄力高跳并加速，空中按下俯冲，落地冲击推开并伤害敌人","why":"纯机动/场控件，骷髅王地牢和肉山跑道都好用","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_DesertProwlerEnchant.png"},{"cn":"疾风之力","mod":"FargowiltasCrossmod","it":"GaleForce","kind":"饰品","era":"肉前","flow":"普攻","eff":"整合 5 件附魔：无限跳（会禁用翅膀）、蓄力跳/俯冲、慢落、尖刺、移速换最高 +40% 增伤","why":"普攻贼肉山前的法狗毕业件；潜伏贼要停药水跑道时可换回翅膀","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_GaleForce.png"},{"cn":"亡命之徒精粹","mod":"FargowiltasCrossmod","it":"OutlawsEssence","kind":"饰品","era":"肉后","flow":"双核心","eff":"+18% 盗贼伤害 / +5% 盗贼弹幕速度 / +5% 盗贼暴击","why":"肉后第一件必做，纯盗贼词条，两流派全期通用","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_OutlawsEssence.png"},{"cn":"斯塔提斯附魔","mod":"FargowiltasCrossmod","it":"StatigelEnchant","kind":"饰品","era":"肉后","flow":"普攻","eff":"最高移速提升，但加速/减速变钝；移速越快最高 +35% 增伤","why":"普攻持续输出能吃满增伤；潜伏流起停频繁，收益打折","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_StatigelEnchant.png"},{"cn":"代达罗斯附魔","mod":"FargowiltasCrossmod","it":"DaedalusEnchant","kind":"饰品","era":"肉后","flow":"通用","eff":"飞行时间 +25%；滞空 1 秒后攻击附带天降箭，被击中或落地失效并砍半飞行时间","why":"大场地绕圈时白送一轮弹幕","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_DaedalusEnchant.png"},{"cn":"泰坦之心附魔","mod":"FargowiltasCrossmod","it":"TitanHeartEnchant","kind":"饰品","era":"肉后","flow":"潜伏 / 生存","eff":"肾上腺素充能快 20%（着地时 70%），半条以上最多 15% 减伤，移速与加速 +5%","why":"潜伏流等条期间最需要容错，配合肾上腺素爆发","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_TitanHeartEnchant.png"},{"cn":"幻渊鱼群附魔","mod":"FargowiltasCrossmod","it":"FathomSwarmerEnchant","kind":"饰品","era":"肉后","flow":"生存","eff":"灯笼鱼跟随鼠标，光照范围内减速敌人与敌方弹幕","why":"机械三王 / 灾厄之影躲弹幕时可替掉一件输出","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_FathomSwarmerEnchant.png"},{"cn":"星幻附魔","mod":"FargowiltasCrossmod","it":"AstralEnchant","kind":"饰品","era":"肉后","flow":"通用","eff":"身后持续生成伤害性星辉拖尾","why":"贴身绕圈时补伤，不占输出循环","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_AstralEnchant.png"},{"cn":"渊泉附魔","mod":"FargowiltasCrossmod","it":"HydrothermicEnchant","kind":"饰品","era":"肉后","flow":"潜伏","eff":"攻击积热，停手泄热换最高 30% 减伤并向光标发射混沌焰，最多 3 秒；被击中也会泄热","why":"停手泄热的窗口正好用来攒潜行条，是潜伏流专属节奏件","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_HydrothermicEnchant.png"},{"cn":"掠夺者附魔","mod":"FargowiltasCrossmod","it":"ReaverEnchant","kind":"饰品","era":"肉后","flow":"通用","eff":"元素之力的组成件，单独佩戴无额外说明，合成后提供防御/生命回复/飞行","why":"做到元素之力的过渡件，别单独占栏","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_ReaverEnchant.png"},{"cn":"元素之力","mod":"FargowiltasCrossmod","it":"ElementsForce","kind":"饰品","era":"肉后","flow":"普攻","eff":"岩浆 / 暴雪双模式：滞空越久最高 +50% 伤害、+30 防御与最高 30% 减伤、天降箭、混沌焰","why":"普攻贼月总前法狗毕业件；潜伏流站桩攒条吃不到滞空加成","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_ElementsForce.png"},{"cn":"超音速之魂","mod":"FargowiltasSouls","it":"SupersonicSoul","kind":"饰品","era":"肉后","flow":"通用","eff":"联动下整合「斯塔提斯的虚空饰带」效果，冲刺与机动合一","why":"把灾厄机动饰品压进一个栏位，省栏给盗贼输出件","group":"法狗·魂 · 之魂与机动件","icon":"FargowiltasSouls_SupersonicSoul.png"},{"cn":"飞行大师之魂","mod":"FargowiltasSouls","it":"FlightMasterySoul","kind":"饰品","era":"肉后","flow":"通用","eff":"联动下整合天使之靴与风神之靴，飞行 / 机动毕业件","why":"翅膀位之外的法狗答案，月后长场地战常驻","group":"法狗·魂 · 之魂与机动件","icon":"FargowiltasSouls_FlightMasterySoul.png"},{"cn":"风神之靴","mod":"FargowiltasSouls","it":"AeolusBoots","kind":"饰品","era":"肉后","flow":"通用","eff":"法狗本体靴子，飞行大师之魂的合成件","why":"合成链上的中间品，别长期占栏","group":"法狗·魂 · 之魂与机动件","icon":"FargowiltasSouls_AeolusBoots.png"},{"cn":"皇天附魔","mod":"FargowiltasCrossmod","it":"EmpyreanEnchant","kind":"饰品","era":"月后","flow":"潜伏绝配","eff":"慢走或静止 2 秒后下一击双倍伤害、回 20 血、充能怒气并生成追踪皇天星；冷却 12→4 秒随怒气缩短","why":"与「静止约 2 秒攒满潜行条」的节奏完全重合，潜伏贼月后第一法狗件","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_EmpyreanEnchant.png"},{"cn":"硫火附魔","mod":"FargowiltasCrossmod","it":"BrimflameEnchant","kind":"饰品","era":"月后","flow":"爆发","eff":"按减益安装键消耗全部防御释放环形硫火波（防御越高越强），防御随后逐渐恢复","why":"一次性爆发，Boss 转阶段时开；常态别乱按","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_BrimflameEnchant.png"},{"cn":"软体动物附魔","mod":"FargowiltasCrossmod","it":"MolluskEnchant","kind":"饰品","era":"月后","flow":"生存","eff":"特殊冲刺键快速下砸，命中敌人造成大量伤害并给无敌帧；只在实际命中时进冷却","why":"神吞 / 终灾的大招躲闪件，比纯堆减伤更省栏","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_MolluskEnchant.png"},{"cn":"瘟疫使者附魔","mod":"FargowiltasCrossmod","it":"PlaguebringerEnchant","kind":"饰品","era":"月后","flow":"普攻","eff":"所有攻击附加瘟疫，身边瘟疫云随附近染疫敌人变大，满后原地爆发","why":"多段 / 高频投掷武器收益最高，潜伏单发收益低","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_PlaguebringerEnchant.png"},{"cn":"瘟疫死神附魔","mod":"FargowiltasCrossmod","it":"PlagueReaperEnchant","kind":"饰品","era":"月后","flow":"通用","eff":"所有减益会在敌人之间传播","why":"Boss Rush 多目标阶段才值得上","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_PlagueReaperEnchant.png"},{"cn":"硫磺女巫烙印","mod":"FargowiltasCrossmod","it":"BrandoftheBrimstoneWitch","kind":"饰品","era":"月后","flow":"生存","eff":"整合元灵之心、辐辉、化绵留香石、血神之杯、星云之核、寻神者之礼、嘉登之心与灾厄共 8 件效果","why":"一件顶多个保命栏，终局栏位紧张时优先","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_BrandoftheBrimstoneWitch.png"},{"cn":"流浪者之魂","mod":"FargowiltasCrossmod","it":"VagabondsSoul","kind":"饰品","era":"月后","flow":"双核心","eff":"+22% 盗贼伤害 / +20% 盗贼弹幕速度 / +10% 盗贼暴击，并附带纳米技术与日蚀魔镜效果","why":"盗贼法狗线毕业饰品，两流派都必带，直接顶掉两件灾厄饰品","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_VagabondsSoul.png"},{"cn":"巨像之魂","mod":"FargowiltasSouls","it":"ColossusSoul","kind":"饰品","era":"月后","flow":"生存","eff":"联动下整合聚合之脑、阿斯加德之庇护、神之壁垒","why":"容错向，Expert/Death 难度下的常驻保命件","group":"法狗·魂 · 之魂与机动件","icon":"FargowiltasSouls_ColossusSoul.png"},{"cn":"狂战士之魂","mod":"FargowiltasSouls","it":"BerserkerSoul","kind":"饰品","era":"月后","flow":"普攻","eff":"联动下整合勇气勋章与元素之握","why":"近身增伤向，普攻流贴脸投掷时用；潜伏流不推荐","group":"法狗·魂 · 之魂与机动件","icon":"FargowiltasSouls_BerserkerSoul.png"},{"cn":"铸世者之魂","mod":"FargowiltasSouls","it":"WorldShaperSoul","kind":"饰品","era":"月后","flow":"通用","eff":"联动下整合云母建筑师附魔效果","why":"合成本体之魂链的组成件","group":"法狗·魂 · 之魂与机动件","icon":"FargowiltasSouls_WorldShaperSoul.png"},{"cn":"寰宇之魂","mod":"FargowiltasSouls","it":"UniverseSoul","kind":"饰品","era":"终局","flow":"双","eff":"法狗毕业之魂之一，整合多条之魂链","why":"永恒之魂的前置，终局刷材料时顺手做","group":"法狗·魂 · 之魂与机动件","icon":"FargowiltasSouls_UniverseSoul.png"},{"cn":"永恒之魂","mod":"FargowiltasSouls","it":"EternitySoul","kind":"饰品","era":"终局","flow":"双","eff":"法狗线最终之魂，整合全部之魂效果（联动下含灾厄饰品）","why":"毕业校验 / Boss Rush 用，一件顶满栏","group":"法狗·魂 · 之魂与机动件","icon":"FargowiltasSouls_EternitySoul.png"},{"cn":"暴君之魂","mod":"FargowiltasCrossmod","it":"TyrantSoul","kind":"饰品","era":"终局","flow":"双","eff":"联动 DLC 终局之魂，与流浪者之魂同期的最终合成件","why":"终局收尾补齐法狗线","group":"法狗联动 · 附魔 / 精粹 / 之魂","icon":"FargowiltasCrossmod_TyrantSoul.png"},{"cn":"埋葬之阳","mod":"CalamityEntropyLegacy","it":"BuriedSun","kind":"饰品","era":"月后","flow":"双","eff":"灾熵盗贼向武器，社区旧译「地底太阳」，预热后弹幕强化","why":"神吞 / 丛林龙 / 终灾的长场地战可用","group":"灾熵 · 其它","icon":"CalamityEntropyLegacy_BuriedSun.png"}];
+var KIT_COUNTS = {"CalamityEntropyLegacy":74,"CatalystMod":10,"CalValEX":5,"FargowiltasCrossmod":24,"FargowiltasSouls":8};
+var ORIGIN_COUNTS = {"CalamityMod":181,"FargowiltasCrossmod":24,"CalamityEntropyLegacy":77,"FargowiltasSouls":8,"CatalystMod":10,"CalValEX":5,"CalamityModMusic":0,"Fargowiltas":0,"Luminance":0,"Census":0,"AlchemistNPCLite":0,"AutoReroll":0,"AutoTrash":0,"BAM":0,"BossChecklist":0,"BossesAsNPCs":0,"InnoVault":0,"ColoredFargoRelics":0,"DPSExtreme":0,"SilkyUIFramework":0,"ImproveGame":0,"SerousCommonLib":0,"MagicStorage":0,"ParticleLibrary":0,"RecipeBrowser":0,"SharedMap":0,"ShorterRespawn":0,"StructureHelper":0,"LansUnlimitedBuffSlots":0,"MaxStackExtra":0,"miningcracks_take_on_luiafk":0,"TeamSpectate":0,"CalamityCN":0,"FargoChinese":0};
+var STAGE_FARGO = [{"spam":["钨钢附魔","雪境暴徒附魔"],"stealth":["雪境暴徒附魔","天蓝附魔"]},{"spam":["胜潮附魔","钨钢附魔"],"stealth":["天蓝附魔","胜潮附魔"]},{"spam":["硫磺附魔","胜潮附魔"],"stealth":["天蓝附魔","硫磺附魔"]},{"spam":["沙漠巡游者附魔","胜潮附魔"],"stealth":["天蓝附魔","沙漠巡游者附魔"]},{"spam":["疾风之力","雪境暴徒附魔"],"stealth":["疾风之力","天蓝附魔"]},{"spam":["疾风之力","胜潮附魔"],"stealth":["疾风之力","天蓝附魔"]},{"spam":["亡命之徒精粹","斯塔提斯附魔"],"stealth":["亡命之徒精粹","天蓝附魔"]},{"spam":["亡命之徒精粹","斯塔提斯附魔","代达罗斯附魔"],"stealth":["亡命之徒精粹","泰坦之心附魔"]},{"spam":["亡命之徒精粹","元素之力","超音速之魂"],"stealth":["亡命之徒精粹","渊泉附魔","泰坦之心附魔"]},{"spam":["亡命之徒精粹","元素之力","飞行大师之魂"],"stealth":["亡命之徒精粹","渊泉附魔","幻渊鱼群附魔"]},{"spam":["亡命之徒精粹","元素之力","异宇星凝头套"],"stealth":["亡命之徒精粹","皇天附魔","异宇星凝头套"]},{"spam":["亡命之徒精粹","元素之力","飞行大师之魂"],"stealth":["亡命之徒精粹","皇天附魔","泰坦之心附魔"]},{"spam":["亡命之徒精粹","瘟疫使者附魔","巨像之魂"],"stealth":["亡命之徒精粹","皇天附魔","软体动物附魔"]},{"spam":["流浪者之魂","元素之力","狂战士之魂"],"stealth":["流浪者之魂","皇天附魔","硫磺女巫烙印"]},{"spam":["流浪者之魂","瘟疫使者附魔","寰宇之魂"],"stealth":["流浪者之魂","皇天附魔","硫磺女巫烙印"]},{"spam":["流浪者之魂","硫磺女巫烙印","铸世者之魂"],"stealth":["流浪者之魂","皇天附魔","软体动物附魔"]},{"spam":["流浪者之魂","永恒之魂","暴君之魂"],"stealth":["流浪者之魂","皇天附魔","永恒之魂"]},{"spam":["流浪者之魂","永恒之魂","瘟疫死神附魔"],"stealth":["流浪者之魂","皇天附魔","神谕卡组"]}];
+var STAGE_EXPANSION = [{"spam":["紫晶飞盘","钨钢炸药包","疾风腕刺"],"stealth":["钨钢炸药包","幽影护符","神谕卡片『都市』"]},{"spam":["预言飞刀","疾风腕刺"],"stealth":["幽影护符","神谕卡片『都市』"]},{"spam":["魔晶刺","余烬石锥"],"stealth":["蚀之窃贼怀表","暗影斗篷"]},{"spam":["幻光石板","虚妄切裂者","暗影契约"],"stealth":["蚀之窃贼怀表","暗影斗篷"]},{"spam":["喵喵炸弹","焦灼旋刃"],"stealth":["暗影斗篷","神谕卡片『灵光』"]},{"spam":["焦灼旋刃","疾风腕刺"],"stealth":["幽影护符","神谕卡片『都市』"]},{"spam":["蓝晶破浪","炙炎轮刃"],"stealth":["圣辉之枪","神谕卡片『都市』"]},{"spam":["霜蓝轮刃","符文轮刃"],"stealth":["冥海穿刺","神谕卡片『灵光』"]},{"spam":["耀目轮刃","光耀轮刃"],"stealth":["天穹之澈","神谕卡组"]},{"spam":["阿萨福勒轮刃","噬宙轮刃"],"stealth":["苍穹坠影","神谕卡组"]},{"spam":["异宇星凝头套","凝旋星刃","辉恒星锭"],"stealth":["异宇星凝头套","凝旋星刃","辉恒星锭"]},{"spam":["裂界轮刃","堕化卡组"],"stealth":["沉默","灵魂卡组"]},{"spam":["阿萨福勒轻机枪","堕化卡组"],"stealth":["苍茫长镰","灵魂卡组"]},{"spam":["虚影潜袭盔","疾风腕刺"],"stealth":["虚影潜袭盔","虚寂之翼"]},{"spam":["始与末","噬虚者头盔"],"stealth":["启示录","虚影潜袭盔"]},{"spam":["永渊环葬","堕化卡组"],"stealth":["启示录","灵魂卡组"]},{"spam":["永渊环葬","噬宙轮刃"],"stealth":["启示录","灵魂卡组"]},{"spam":["永渊环葬","阿萨福勒压力统镰"],"stealth":["启示录","永渊环葬"]}];
+var MISSING_ICONS = ["鲨牙项链","绿马蹄气球","蛙鞋","赫尔墨斯靴","活力凝胶","粘性尖钉球（前期超模）","剧毒尖钉球","雏翼","克苏鲁护盾","粘性尖钉球","深渊护身符","天蓝系列飞刀","腐化 / 血腥手套","绿气球束","蛙腿","逐影飞盘（沉沦海加密图，肉前最强之一）","天羽尖钉球","气球束","逐影飞盘","泰拉闪耀靴","任意翅膀","流光飞刀","霜花靴","变频器","泰拉飞盘","惧魂神物（若已可造）","光辉飞剑（月总后可做）","元素飞盘（月总后可做）","天界星盘","元素飞盘","光辉飞剑","六翼天使之靴","惧魂神物","元素飞盘（潜伏流）","裂阳（同期手感最好）","裂阳","死神飞镰","星辉秘术（神吞 / 丛林龙 / 终灾极佳）","血神核心","星辉秘术","焦锅（弱追踪，瞄准简单）","极乐之靴","维魂神物","炽天使之匕","天神之靴","焦锅（弱追踪）","Drew 之翼"];
+var AUX = {"env":{"game":"Terraria 1.4.4.9","platform":"tModLoader 2026.09.3.1 (stable, build 4f072c7a)","profile":"Documents/My Games/Terraria/tModLoader/Mods/enabled.json","mods":34,"generated":"2026-11-10","note":"所有版本号直接读自本机 .tmod 文件头与 tModLoader-Logs/client.log，不是 Wiki 抄的。"},"auxGroups":[{"id":"num","title":"会改变数值 / 能触发机制利用","tone":"warn","desc":"这几件才是「装了之后伤害会变高」的重点：它们改词缀、改使用时间、解除 buff 栏上限或直接提供额外增益来源。","items":[{"id":"AutoReroll","cn":"自动重铸","v":"2024.8.31","why":"批量刷幸运 / 寂静前缀与化境 / 神级武器修饰语；也是把武器 usetime 调成 17 倍数以卡二连潜伏的前提。"},{"id":"ImproveGame","cn":"更好的游戏体验","v":"1.8.2","why":"显示攻速 / 使用时间（usetime）。二连潜伏必须靠它确认 17 / 34 / 51 这类阈值，肉眼猜不出来。"},{"id":"LansUnlimitedBuffSlots","cn":"无限 Buff 栏","v":"2023.8.1.1","why":"解除原版 buff 栏上限，让药剂增益可以全开不互相顶掉 —— 机制叠加而非 bug，但确实把两流派的伤害基线整体抬高。"},{"id":"AlchemistNPCLite","cn":"炼金术士 NPC","v":"1.9.8","why":"直接买齐全阶段药水，配合无限 Buff 栏实现全增益常驻。"},{"id":"MaxStackExtra","cn":"堆叠上限扩展","v":"1.4.0.3","why":"投掷物 / 材料堆叠，普攻贼长时间连投不会断手。"},{"id":"miningcracks_take_on_luiafk","cn":"LUIAFK 重制版","v":"1.2.5","why":"大量便利物品与无限增益站，降低高增益状态的维持成本。"}]},{"id":"observe","title":"只观测，不改数值","tone":"info","desc":"用于验证 bug 是否真的生效、核对阶段与配方。它们不改变伤害，但决定了你能不能把结论写准。","items":[{"id":"DPSExtreme","cn":"DPS 计量","v":"0.5","why":"同一武器实测普攻流 / 潜伏流，是登记任何高伤害 bug 的测量工具。"},{"id":"BossChecklist","cn":"Boss 清单","v":"2.2.4","why":"核对 18 阶段 Boss 顺序，避免跨期漏打导致阶段判定错。"},{"id":"RecipeBrowser","cn":"配方浏览器","v":"0.9.9","why":"2.2.4 配方变动时查合成，本页配装的兜底工具。"},{"id":"BAM","cn":"BAM","v":"1.3.1","why":"Boss 相关辅助显示，用来观察异常血量与伤害数字。"},{"id":"Census","cn":"NPC 普查","v":"0.5.2.6","why":"查 NPC 入住条件（巫医、强盗、盗贼 NPC 等）—— 旧版无限潜伏 bug 依赖强盗出售的虚空掠夺者。"}]},{"id":"qol","title":"纯便利 / 联机","tone":"mute","desc":"不影响输出循环，只影响流程体验。","items":[{"id":"MagicStorage","cn":"魔法存储","v":"0.7.0.11"},{"id":"AutoTrash","cn":"自动丢弃","v":"0.6.1.3"},{"id":"SharedMap","cn":"共享地图","v":"0.1.4.3"},{"id":"ShorterRespawn","cn":"缩短复活","v":"1.0.1"},{"id":"TeamSpectate","cn":"团队观战","v":"4.0"}]},{"id":"lib","title":"前置库（必须按版本配套）","tone":"mute","desc":"不直接给属性，但版本不匹配会让联动 DLC 的饰品效果失效或报错 —— 排查「伤害突然不对」时先核对这一组。","items":[{"id":"Luminance","cn":"Luminance 库","v":"1.0.14"},{"id":"InnoVault","cn":"InnoVault 库","v":"1.9.102"},{"id":"SilkyUIFramework","cn":"Silky UI 框架","v":"0.2.27.3091"},{"id":"SerousCommonLib","cn":"Serous 通用库","v":"1.0.5.1"},{"id":"ParticleLibrary","cn":"粒子库","v":"1.1.5.2"},{"id":"StructureHelper","cn":"StructureHelper","v":"3.0.1"}]}],"bugs":[{"id":"B-01","name":"无限潜伏（每一击都是潜伏攻击）","version":"灾厄 1.5.003","mods":["CalamityMod 1.5.003"],"status":"已修复","flow":"潜伏贼","level":"极高","trigger":"石巨人后：装备强盗出售的「虚空掠夺者」+ 困难夜小狗掉的「腐烂犬齿」；不装备暗神之剑鞘 / 深渊魔镜 / 日蚀魔镜；穿全职业套（幻星套、鲨牙套）而非盗贼套；使用带潜伏攻击的盗贼武器。满足后每次攻击都判定为潜伏攻击。","effect":"潜伏倍率常驻，等于整场 Boss 战每一发都吃满潜伏加成。","source":"巴哈姆特 Terraria 板【情報】災厄1.5大BUG 無限潛伏無限彈幕（楼主实测影片，含明确版本号）","confidence":"高（社区实测 + 明确版本）","local":"本机 2.2.4 不适用，已修复"},{"id":"B-02","name":"副手右键无限潜伏（辅助 Mod 引入）","version":"灾厄 1.5.x + 双持武器类 Mod（具体版本未记录）","mods":["CalamityMod 1.5.x","双持武器 Mod（本机未启用）"],"status":"旧版 / 辅助 Mod 引入","flow":"潜伏贼","level":"极高","trigger":"同一讨论串的补充：只要装了双持武器类辅助 Mod，副手放盗贼武器、按右键即可无限潜伏。这正是「辅助 Mod 会额外引入 bug」的典型例子 —— 本体没这个洞，多装一个 Mod 就有了。","effect":"绕过潜行值消耗，输出曲线与 B-01 相同。","source":"同上讨论串回帖（Mapleouo_ / KN_鬧版假釋犯）","confidence":"中（回帖描述，未标精确版本）","local":"本机未装双持类 Mod，不可复现"},{"id":"B-03","name":"二联潜伏（当前版本仍存在的机制利用）","version":"灾厄 2.0.2.001 起（无限潜伏被「改 usetime」应付后残留）；延续至 2.x","mods":["CalamityMod 2.0.2.001+","AutoReroll 2024.8.31","ImproveGame 1.8.2","FargowiltasCrossmod 1.2.0.28（泰坦之心附魔）"],"status":"现存（本机 2.2.4 未实测）","flow":"潜伏贼","level":"高","trigger":"盗贼攻速 -15% 且武器 usetime 为 17 或 17 的倍数时，攻击后额外追加一次不消耗潜行值的攻击；再装备暗神之剑鞘或日蚀魔镜（潜伏攻击仅消耗 50% 潜行值），额外那次也会变成潜伏攻击 —— 连续两次潜伏只花 50% 潜行值。精准手套或泰坦之心套装可凑出 -15% 攻速；用 AutoReroll 刷修饰语把 usetime 调到 17 的倍数，用 ImproveGame 读取 usetime 校验。","effect":"潜伏爆发窗口翻倍，是潜伏贼现阶段最值得验证的一条。","source":"百度贴吧《潜伏盗贼有救啦》（含触发条件与 usetime 推导）；本页 09 章也引用了同一条","confidence":"中高（有可复现的数值条件，但未在本机实测）","local":"本机组件全部齐备，待用 DPSExtreme 0.5 实测"},{"id":"B-04","name":"永恒模式地牢守卫破不了防（反向：伤害变 0）","version":"灾厄 1.4/1.5 时代 + 法狗旧版（2022-06 提问）","mods":["CalamityMod（旧版）","FargowiltasSouls（旧版）"],"status":"旧版 / 负向冲突","flow":"两流派","level":"负向","trigger":"灾厄把伤害下限改到 0，法狗永恒模式的地牢守卫拥有超高防御，两者叠加导致破不了防、伤害直接显示为 0。当时的建议是关永恒模式或临时卸载灾厄。","effect":"提醒：多 Mod 叠加不必然变强，也可能互相把伤害吃掉。已列为排查对照项。","source":"泰拉瑞亚中文论坛「为什么我灾厄和 fargo 模组一起开…它就无敌了」（2022/06）","confidence":"中（论坛问答，未给精确版本号）","local":"本机 2.2.4 + 1.7.3.9 未复现报告"},{"id":"B-05","name":"魂石后期流数值溢出导致伤害归零 / Boss 锁血","version":"未标注（2026 年社区文章，无版本号）","mods":["FargowiltasSouls（版本未标）","CalamityMod（版本未标）"],"status":"未验证","flow":"未限定","level":"存疑","trigger":"文章称魂石多重弹幕倍率与灾厄伤害减免乘区叠加会造成整数溢出、伤害归零；另一篇称石巨人 / 巨鹿出现免疫帧状态机死锁。两篇都未给出可复现的版本号、装备组合或日志。","effect":"不可作为配装依据，列在这里只是避免把「社区文章」当「实测结论」。","source":"tsight.io 两篇中文技术文（内容疑似自动生成，无可复现数据）","confidence":"低（无版本、无复现步骤，不建议采信）","local":"不纳入任何阶段配装"},{"id":"B-06","name":"无限 Buff 栏 + 药剂师：全增益常驻（机制叠加，非 bug）","version":"本机 LansUnlimitedBuffSlots 2023.8.1.1 / AlchemistNPCLite 1.9.8 / MaxStackExtra 1.4.0.3","mods":["LansUnlimitedBuffSlots 2023.8.1.1","AlchemistNPCLite 1.9.8","MaxStackExtra 1.4.0.3"],"status":"现存 / 设计内","flow":"两流派","level":"中高","trigger":"解除 buff 栏上限后，药剂增益不再互相顶掉；药剂师 NPC 直接供货，堆叠扩展让长时间 Boss 战不断增益。","effect":"两流派伤害基线整体抬高，普攻贼吃到的加算伤害更多（见 02 章属性对照）。","source":"本机 enabled.json + .tmod 版本头（确定）","confidence":"确定（本机启用清单）","local":"本机生效"}],"verify":["记录完整环境：Terraria / tModLoader 版本 + 全部 34 个 Mod 版本（本页 01 章与 README 版本表）。","用 ImproveGame 1.8.2 读出武器 usetime 与攻速，确认是否落在 17 的倍数且攻速 -15%。","用 DPSExtreme 0.5 在同一把武器、同一 Boss、同一词缀下分别测普攻流 / 潜伏流，截图留证。","只改一个变量（例如只换掉泰坦之心附魔），确认伤害变化确实来自被登记的机制。","提交时必须写清：触发步骤、涉及 Mod 精确版本、状态（现存/已修复/未验证）、可信度、本机是否复现。"]};
+
+/* ---------- 已启用 Mod ---------- */
+var MODS = [
+ {id:"CalamityMod",cn:"灾厄 Mod",cat:"core",v:"2.2.4",d:"盗贼职业本体、全流程 Boss 与装备。所有配装的基准线。"},
+ {id:"CalamityModMusic",cn:"灾厄配乐",cat:"core",v:"2.0.5",d:"灾厄 Boss 战音乐，不影响数值。"},
+ {id:"Fargowiltas",cn:"法狗（杂项 / Boss）",cat:"core",v:"3.3.6.7",d:"永恒模式前置、额外 Boss 与大量便利道具。"},
+ {id:"FargowiltasSouls",cn:"法狗：魂（永恒模式）",cat:"core",v:"1.7.3.9",d:"改写原版 Boss AI，附魔 / 精粹 / 之魂饰品体系。"},
+ {id:"FargowiltasCrossmod",cn:"法狗 × 灾厄 联动 DLC",cat:"link",v:"1.2.0.28",d:"关键：永恒-复仇合并难度 + 盗贼专属附魔、亡命之徒精粹、流浪者之魂。"},
+ {id:"CatalystMod",cn:"灾劫",cat:"ext",v:"1.1.8",d:"月前超级 Boss 末世星史莱姆、辉恒星锭系列装备（龙蒿同级）。"},
+ {id:"CalamityEntropyLegacy",cn:"灾熵（遗产版）",cat:"ext",v:"3.39",d:"全期全职业武器、卡牌饰品 / 卡组、虚空与始源妖龙套装、护甲重铸、额外 Boss。"},
+ {id:"CalValEX",cn:"灾厄虚荣",cat:"ext",v:"11.4.2",d:"宠物 / 时装为主；额外提供枯萎彗星瘟疫生物群落，可召唤末世星史莱姆。"},
+ {id:"BossesAsNPCs",cn:"Boss 变 NPC",cat:"ext",v:"0.2.15",d:"Boss 入住卖掉落物，减少重复刷取，不影响强度顺序。"},
+ {id:"ColoredFargoRelics",cn:"彩色法狗圣物",cat:"ext",v:"0.21",d:"外观类，无数值。"},
+ {id:"CalamityCN",cn:"灾厄中文汉化",cat:"cn",v:"4.0.3.8",d:"本页装备中文名的对齐基准。"},
+ {id:"FargoChinese",cn:"法狗中文汉化",cat:"cn",v:"335.1707.7",d:"附魔 / 精粹 / 之魂名称对齐基准。"},
+ {id:"Luminance",cn:"Luminance 库",cat:"lib",v:"1.0.14",d:"法狗系前置库。"},
+ {id:"InnoVault",cn:"InnoVault 库",cat:"lib",v:"1.9.102",d:"通用前置库。"},
+ {id:"SilkyUIFramework",cn:"Silky UI 框架",cat:"lib",v:"0.2.27.3091",d:"UI 前置库。"},
+ {id:"SerousCommonLib",cn:"Serous 通用库",cat:"lib",v:"1.0.5.1",d:"通用前置库。"},
+ {id:"ParticleLibrary",cn:"粒子库",cat:"lib",v:"1.1.5.2",d:"特效前置库。"},
+ {id:"StructureHelper",cn:"StructureHelper",cat:"lib",v:"3.0.1",d:"结构生成前置库。"},
+ {id:"BossChecklist",cn:"Boss 清单",cat:"tool",v:"2.2.4",d:"核对 18 阶段 Boss 顺序，避免跨期漏打。"},
+ {id:"RecipeBrowser",cn:"配方浏览器",cat:"tool",v:"0.9.9",d:"2.2.4 配方变动时查合成，本页配装的兜底工具。"},
+ {id:"MagicStorage",cn:"魔法存储",cat:"tool",v:"0.7.0.11",d:"集中材料，方便大量切装与合成附魔。"},
+ {id:"AutoReroll",cn:"自动重铸",cat:"tool",v:"2024.8.31",d:"批量刷幸运 / 寂静前缀与化境 / 神级武器修饰语。"},
+ {id:"DPSExtreme",cn:"DPS 计量",cat:"tool",v:"0.5",d:"同一武器实测普攻流 / 潜伏流伤害，验证配装。"},
+ {id:"ImproveGame",cn:"更好的游戏体验",cat:"tool",v:"1.8.2",d:"显示攻速 / 使用时间，卡二连潜伏时必备。"},
+ {id:"LansUnlimitedBuffSlots",cn:"无限 Buff 栏",cat:"tool",v:"2023.8.1.1",d:"药水全开不顶掉增益。"},
+ {id:"AlchemistNPCLite",cn:"炼金术士 NPC",cat:"tool",v:"1.9.8",d:"直接买全阶段药水，省去刷材料。"},
+ {id:"Census",cn:"NPC 普查",cat:"tool",v:"0.5.2.6",d:"查 NPC 入住条件（巫医、强盗、盗贼 NPC 等）。"},
+ {id:"AutoTrash",cn:"自动丢弃",cat:"tool",v:"0.6.1.3",d:"刷材料时不占背包。"},
+ {id:"MaxStackExtra",cn:"堆叠上限扩展",cat:"tool",v:"1.4.0.3",d:"投掷物 / 材料堆叠。"},
+ {id:"BAM",cn:"BAM",cat:"tool",v:"1.3.1",d:"Boss 相关辅助显示。"},
+ {id:"SharedMap",cn:"共享地图",cat:"tool",v:"0.1.4.3",d:"联机地图共享。"},
+ {id:"ShorterRespawn",cn:"缩短复活",cat:"tool",v:"1.0.1",d:"高难度下少等复活。"},
+ {id:"TeamSpectate",cn:"团队观战",cat:"tool",v:"4.0",d:"联机辅助。"},
+ {id:"miningcracks_take_on_luiafk",cn:"LUIAFK 重制版",cat:"tool",v:"1.2.5",d:"大量便利物品，降低开荒刷取成本。"}
+];
+var CAT = {core:["核心内容","t-core"],ext:["附属扩展","t-ext"],link:["联动 DLC","t-link"],cn:["汉化","t-cn"],lib:["前置库","t-lib"],tool:["工具 / 便利","t-tool"]};
+
+/* ---------- 联动要点 ---------- */
+var CROSS_CARDS = [
+ {id:"FargowiltasCrossmod",cn:"法狗 × 灾厄 联动 DLC（最该吃的一块）",items:[
+  "按套装阶段做「附魔」：钨钢 / 雪境暴徒 / 胜潮 / 硫磺 / 天蓝 / 斯塔提斯 / 泰坦之心 / 代达罗斯 / 掠夺者 / 渊泉 / 沙漠巡游者 / 云母建筑师，共 12 件；集齐可合成元素之力、疾风之力。",
+  "雪境暴徒附魔：没翅膀时直接给飞行 + 缓降加速，前期机动性神器，开荒优先做。",
+  "亡命之徒精粹（肉后可做）：+18% 盗贼伤害 / +5% 弹幕速度 / +5% 暴击。用镀金或闪亮匕首、弹跳眼球、真菌回旋爪、陨星拳套、孢子刀、硬化蜂巢、地狱之锋、盗贼徽章 + 5 神圣锭在工匠作坊合成。",
+  "流浪者之魂（月后毕业）：+22% 盗贼伤害 / +20% 弹速 / +10% 暴击，并附带纳米技术与日蚀魔镜效果（本机 DLC 1.2.0.28 已校准），一件顶多件饰品栏；材料含亡命之徒精粹、日蚀魔镜、纳米技术、众神之妄想等，宇宙坩埚合成。",
+  "难度：永恒-复仇 / 受虐-死亡，灾厄 Boss 获新增永恒 AI，Boss 出招窗口与常规模组攻略不同。"
+ ]},
+ {id:"CatalystMod",cn:"灾劫：月前限时超级 Boss",items:[
+  "末世星史莱姆由星辉发讯器在星辉瘟疫召唤，必须在月亮领主前打完；月总后召唤物失效。",
+  "击败后地下生成辉恒星矿，辉恒星锭可造与「亵渎天神后 / 龙蒿锭」同级的武器与套装，可提前拿到越阶装备。",
+  "该 Boss 对潜伏攻击只有 65% 伤害，半影裂片的潜伏攻击更只剩 15% —— 潜伏贼此时务必换追踪 / 多段武器，别硬用半影裂片。",
+  "打法建议：堆容错（双闪避、神圣套），在大风车阶段用双条增伤；场地别用混沌传送杖（群星之蚀）。",
+  "无伤奖励旧神星镰：不吃任何饰品 / 修饰语 / 增益加成，盗贼不必强求。"
+ ]},
+ {id:"CalamityEntropyLegacy",cn:"灾熵：卡牌饰品 + 越阶套装",items:[
+  "全期全职业武器，盗贼也有专属新增；饰品以「卡牌」为主，各职业卡牌加成不同，最终可合成两个卡组当毕业饰品。",
+  "两套新盔甲：五职业分开的虚空系列（攒能量召唤虚空守卫）与始源妖龙系列（强度可超越魔影套）。",
+  "护甲重铸：盔甲可放锻造站随机附魔词缀，普攻贼刷伤害 / 攻速向，潜伏贼刷暴击 / 生存向。",
+  "新增巡游者、先知、虚无双子等 Boss，属主线之外的额外挑战；终局配装不必推倒重来，用毕业套直接打。"
+ ]},
+ {id:"CalValEX",cn:"灾厄虚荣 + 工具链",items:[
+  "虚荣主要是外观 / 宠物；额外给的枯萎彗星瘟疫生物群落也能召唤末世星史莱姆。",
+  "BossChecklist 核对阶段顺序，RecipeBrowser 查 2.2.4 配方，AutoReroll 刷词缀，DPSExtreme 实测两流派，ImproveGame 看 usetime 卡二连潜伏，MagicStorage 支撑切装材料。",
+  "BossesAsNPCs / 炼金术士 NPC 减少重复刷取，LansUnlimitedBuffSlots 让全套药水同时生效。"
+ ]}
+];
+
+/* ---------- 阶段数据 ---------- */
+/* a=套装 w=武器 c=饰品 r=词缀 b=药水 t=打法 */
+function B(a,w,c,r,b,t){return {a:a,w:w,c:c,r:r,b:b,t:t};}
+function S(era,title,trigger,spam,stealth,cross){return {era:era,title:title,trigger:trigger,spam:spam,stealth:stealth,cross:cross};}
+var STAGES = [
+S("肉前","开荒 · 首个 Boss 前","史莱姆王 / 荒漠灾虫之前，下矿找水晶、打钨钢机器人",
+ B("雪境暴徒套（有潜行条）或铂金套（无潜行条，纯普攻）",
+   ["晶体飞刀（不耗弹）","钨钢飞刀","灰烬石钟乳","弹跳眼球","海泡石手雷"],
+   ["欺诈硬币","鲨牙项链","绿马蹄气球","蛙鞋","赫尔墨斯靴","活力凝胶"],
+   "幸运 > 险恶；武器化境","铁皮 / 再生 / 迅捷 / 怒气",
+   "低面板武器吃穿透收益，鲨牙项链 + 卢克索的礼物这类加算穿透此时最划算。保持距离连投，别等潜行。"),
+ B("雪境暴徒套；勇士盔甲（BOSS 前潜伏伤害最高）",
+   ["粘性尖钉球（前期超模）","剧毒尖钉球","闪亮匕首 / 镀金匕首（潜伏可追踪）","晶体飞刀"],
+   ["潜遁者宝石","欺诈硬币","掠夺者护符","雏翼","绿马蹄气球","蛙鞋"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","铁皮 / 再生 / 迅捷 / 怒气",
+   "静止 2 秒回满条（移动要 4 秒）→ 一发潜伏攻击 → 走位躲技能再站定。别连投，连投会把条清空换低伤。"),
+ [["FargowiltasCrossmod","雪境暴徒附魔：肉前直接给飞行 + 缓降加速，开荒机动性首选；钨钢附魔同步可做。"],
+  ["RecipeBrowser","钨钢飞刀 / 晶体飞刀配方在此查，版本变动以游戏内为准。"],
+  ["CalamityEntropyLegacy","灾熵前期即有盗贼武器与卡牌饰品，捡到就替换同阶段白板。"]]),
+
+S("肉前","克眼 / 荒漠灾虫 / 史莱姆王后","酸雨一阶段解锁，硫磺套成型",
+ B("硫磺套（当期无解强，后续多套的合成材料）",
+   ["沙漠之灾","灰烬石钟乳","真菌回旋爪","狂菌根系","晶体飞刀"],
+   ["欺诈硬币","掠夺者护符","卢克索的礼物","鲨牙项链","克苏鲁护盾","天蓝石","沙尘披风"],
+   "幸运 > 险恶；武器化境","特斯拉药水 / 蘑菇根质（复仇怒气）/ 铁皮 / 怒气",
+   "狂菌根系 + 鲨牙项链 + 卢克索的礼物是这一期普攻流的固定组合；蘑菇根质别忘吃，否则怒气少一截伤害。"),
+ B("硫磺套",
+   ["粘性尖钉球","海泡石手雷","镀金匕首","陨星拳套（若已拿到材料）"],
+   ["寂静刀鞘","潜遁者宝石","欺诈硬币","深渊护身符","天蓝石","克苏鲁护盾"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","特斯拉药水 / 蘑菇根质 / 禅定药水",
+   "酸雨波次间隙站着不动攒条，一波一发潜伏；潜伏值类饰品只带一件，别叠。"),
+ [["FargowiltasCrossmod","胜潮附魔 / 硫磺附魔：把当期套装效果做成饰品，等于免费多一条套装奖励。"],
+  ["BossChecklist","确认克眼 → 一阶段酸雨 → 硫磺套的顺序，别漏酸雨事件。"],
+  ["AlchemistNPCLite","特斯拉药水、禅定药水直接买，省刷材料时间。"]]),
+
+S("肉前","世吞 / 克脑 → 腐巢意志 / 血肉宿主前","菌生蟹、世界邪恶 Boss",
+ B("硫磺套；胜潮套只作过渡（不如硫磺）",
+   ["真菌回旋爪","狂菌根系","灰烬石钟乳","沙漠之灾"],
+   ["鲨牙项链","卢克索的礼物","克苏鲁护盾","深渊护身符","天蓝石","欺诈硬币"],
+   "幸运 > 险恶；武器化境","虫潮药水 / 特斯拉药水 / 铁皮 / 再生",
+   "多节 Boss（世吞）用穿透 / 弹跳类武器打多段；单体 Boss 换高面板飞刀。"),
+ B("硫磺套",
+   ["陨星拳套（潜伏流神器）","地狱飞剑","粘性尖钉球","剧毒尖钉球"],
+   ["寂静刀鞘","欺诈硬币","潜遁者宝石","深渊护身符","污秽手套（拿到就带）"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","禅定药水 / 虫潮药水 / 铁皮",
+   "陨星拳套的潜伏特效对大体积目标极强，攒满条贴脸一发；腐化之地给污秽手套、血腥之地给血污手套，按世界邪恶选。"),
+ [["FargowiltasCrossmod","硫磺附魔继续带；此时开始留意附魔的「之力」合成树所需材料。"],
+  ["Census","查盗贼 NPC / 巫医入住条件，提前准备后续饰品购买渠道。"]]),
+
+S("肉前","腐巢 / 宿主后 → 蜂后 · 骷髅王前","天蓝矿解锁、沉沦海嘉登加密图",
+ B("天蓝套（高机动）或硫磺套",
+   ["乱流","羽刃","天蓝系列飞刀","附魔飞斧"],
+   ["欺诈硬币","腐化 / 血腥手套","天蓝石","克苏鲁护盾","绿气球束","蛙腿"],
+   "幸运 > 险恶；武器化境","铁皮 / 迅捷 / 再生 / 怒气",
+   "天蓝套给的机动性用来打骷髅王转头阶段；普攻流不需要潜行条，可散搭高防部件。"),
+ B("硫磺套（潜伏值上限更高，别为天蓝套牺牲潜行）",
+   ["逐影飞盘（沉沦海加密图，肉前最强之一）","天羽尖钉球","陨星拳套"],
+   ["污秽手套（潜伏流必带）","天羽头冠","寂静刀鞘","潜遁者宝石","欺诈硬币","气球束"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","禅定药水 / 铁皮 / 迅捷",
+   "逐影飞盘潜伏可回弹多段命中，是这一期到肉山前的主力；天羽头冠给潜伏攻击额外收益，别给普攻流。"),
+ [["FargowiltasCrossmod","天蓝（Aerospec）附魔对应本期套装，可与硫磺附魔二选一。"],
+  ["MagicStorage","加密图 / 天蓝锭 / 狱石锭入库，后面切装与合成不用翻箱子。"]]),
+
+S("肉前","骷髅王后 → 史莱姆之神前","地牢、地狱准备、翅膀升级",
+ B("硫磺套 / 天蓝套",
+   ["回飞棒","易碎金属球","附魔飞斧","凝胶飞镖","逐影飞盘"],
+   ["泰拉闪耀靴","克苏鲁护盾","天羽之翼","绿气球束","欺诈硬币","腐化 / 血腥手套"],
+   "幸运 > 险恶；武器化境","铁皮 / 迅捷 / 再生 / 怒气",
+   "开始练长跑道走位；普攻流靠持续投掷压血，别停下来等条。"),
+ B("硫磺套",
+   ["逐影飞盘","天羽尖钉球","陨星拳套"],
+   ["污秽手套","寂静刀鞘","潜遁者宝石","欺诈硬币","天羽头冠","气球束","泰拉闪耀靴"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","禅定药水 / 铁皮 / 迅捷",
+   "Boss 转阶段 / 大范围弹幕时是最好的回条窗口；小范围移动维持潜行，等破绽一发。"),
+ [["AutoReroll","此时开始批量把饰品刷成幸运，武器刷化境（普攻）/ 神级（潜伏）。"],
+  ["BossChecklist","史莱姆之神是肉前最后一个关键节点，掉落纯净凝胶直接决定肉山套。"]]),
+
+S("肉前","史莱姆之神后 → 血肉墙","纯净凝胶 → 斯塔提斯套，肉前毕业",
+ B("斯塔提斯套（纯净凝胶 + 狱石锭）",
+   ["附魔飞斧","回飞棒","凝胶飞镖","烈火之心（叠层后一发）","冰灵旋刃（若已能挑战极地之灵）"],
+   ["泰拉闪耀靴","任意翅膀","克苏鲁护盾","气球束","欺诈硬币","腐化 / 血腥手套"],
+   "幸运 > 险恶；武器化境","铁皮 / 再生 / 迅捷 / 怒气 / 禅定",
+   "斯塔提斯套的单次高伤免疫窗口能替掉一件保命饰品，肉山战把栏位全换成输出与机动；盗贼徽章要等肉山宝藏袋，此期别预留空位。"),
+ B("斯塔提斯套",
+   ["逐影飞盘","天羽尖钉球","烈火之心（叠 5 层再潜伏）"],
+   ["污秽手套","寂静刀鞘","潜遁者宝石","欺诈硬币","泰拉闪耀靴","气球束"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","铁皮 / 再生 / 迅捷 / 禅定",
+   "肉山长跑道上只能移动回条（4 秒），提前用平台做出可站立的安全窗口；潜伏攻击优先打在肉山吐怪 / 激光间隙。"),
+ [["FargowiltasCrossmod","斯塔提斯附魔：本期套装对应附魔，也是疾风之力的材料之一。"],
+  ["CatalystMod","星辉瘟疫已可去刷星辉发讯器，为月总前的末世星史莱姆做准备（限时）。"],
+  ["AutoTrash","长跑道刷材料时开自动丢弃，避免背包爆掉。"]]),
+
+S("肉后","肉山后 · 新三矿 → 机械三王前","盗贼徽章到手，流派正式分家",
+ B("泰坦之心套（史莱姆皇后，偏普攻）/ 钴·钯金矿套；也可用斯塔提斯头 + 硫磺甲 + 软壳腿散搭",
+   ["钴蓝苦无","钯金投矛","棱晶飞刀","南星十字蜗","流光飞刀","灵液投刀 / 诅咒焰匕首"],
+   ["盗贼徽章（肉山宝藏袋，核心）","电击手套","欺诈硬币","任意翅膀","霜花靴","掠夺者护符"],
+   "幸运 > 险恶；武器化境","铁皮 / 再生 / 怒气 / 暴怒 / 迅捷",
+   "盗贼徽章是本阶段质变点。普攻流吃拐率高，直接增伤饰品收益远高于潜伏流，优先堆满。"),
+ B("泰坦之心套（减攻速，只给潜伏）/ 斯塔提斯套",
+   ["幽影掠墓者（机械骷髅王后，潜伏流礼物）","烈火之心","棱晶飞刀"],
+   ["毁灭勋章（潜伏消耗降到 75%）","寂静刀鞘","污秽手套","幻影魔镜","盗贼徽章","任意翅膀"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","暗影药水（盗贼伤害 + 潜行）/ 铁皮 / 禅定",
+   "泰坦之心套 −15% 盗贼攻速恰好是卡「二连潜伏」的条件之一，配合精准手套与 usetime 17 倍数武器。"),
+ [["FargowiltasCrossmod","立刻做亡命之徒精粹：+18% 盗贼伤害 / +5% 弹速 / +5% 暴击，肉后第一件联动核心，材料全是肉前盗贼武器 + 盗贼徽章 + 神圣锭。"],
+  ["FargowiltasCrossmod","泰坦之心附魔同步可做；普攻流别吃减攻速，潜伏流才吃。"],
+  ["LansUnlimitedBuffSlots","永恒难度下药水数量多，无限 Buff 栏保证暗影 / 半影类增益不被顶掉。"]]),
+
+S("肉后","机械三王前 → 极地之灵 / 渊海灾虫","寒元矿、二级酸雨、代达罗斯套",
+ B("代达罗斯套（伤害 / 暴击 / 弹速全面提升）",
+   ["冰灵旋刃","破冰者 / 冰花","山铜宝石钉","宁静回旋镖","敬神圣水 / 渎神邪水"],
+   ["盗贼徽章","电击手套","毁灭勋章","霜花靴","闪避围巾","任意翅膀","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","铁皮 / 再生 / 怒气 / 暴怒 / 暗影",
+   "毁灭者用穿透 / 多段（山铜宝石钉、冰灵旋刃）打多节；双子魔眼优先集火绿眼，靠高机动绕圈。"),
+ B("代达罗斯套 / 泰坦之心头散搭",
+   ["幽影掠墓者","烈火之心","冰灵旋刃","辐毒废水"],
+   ["变频器","毁灭勋章","寂静刀鞘","幻影魔镜","污秽手套","盗贼徽章","精准手套"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","半影药水（移动回潜行）/ 暗影 / 禅定",
+   "极地之灵减速阶段是固定潜伏窗口；不要在需要长时间走位的弹幕里强等满条，宁可切普攻保节奏。"),
+ [["FargowiltasCrossmod","代达罗斯附魔；亡命之徒精粹常驻。"],
+  ["CatalystMod","末世星史莱姆可在此时挑战（月总前限定）：推荐追踪武器 + 双闪避堆容错，潜伏攻击被削到 65%，别用半影裂片潜伏。"],
+  ["DPSExtreme","同一把武器分别测普攻 / 潜伏 DPS，决定本期主玩哪套。"]]),
+
+S("肉后","机械三王后 · 灾厄之影 / 世纪之花前","二级酸雨、日影面纱、命运之矛",
+ B("日影套（日影面纱 + 神圣锭）/ 掠夺者套（配掠夺者面罩，无减速）",
+   ["命运之矛（普灾）","天鳍毁灭者","幻想符札","硫火飞爪","辐毒废水"],
+   ["吸血鬼徽章（盗贼徽章 + 日影面纱）","电击手套","毁灭勋章","天使之靴","闪避围巾","任意翅膀","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","铁皮 / 再生 / 怒气 / 暴怒 / 暗影 / 血橙",
+   "普攻流在这一期吃拐率最高，直接增伤饰品全部拉满；日影套本身偏潜伏，普攻可用掠夺者套替代。"),
+ B("日影套（提升潜伏速度）",
+   ["集束燃烧瓶","渊毒子母雷","硫火飞爪","幽影掠墓者"],
+   ["精准手套（潜伏向）","吸血鬼护符","幻影魔镜","寂静刀鞘 / 污秽手套","毁灭勋章","盗贼徽章"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","暗影 / 半影 / 禅定 / 血橙",
+   "精准手套给潜伏的加成明显高于鲁莽手套给普攻的加成；潜伏流此期优先做精准手套。"),
+ [["FargowiltasCrossmod","掠夺者（Reaver）附魔对应掠夺者套；元素之力 / 疾风之力的材料此时开始齐。"],
+  ["CalamityEntropyLegacy","灾熵卡牌饰品在此期开始提供额外乘区，可替换一件低收益加算饰品。"],
+  ["CatalystMod","辉恒星锭装备与龙蒿同级，若已打完星史，可在此期提前拿到越阶武器。"]]),
+
+S("肉后","世纪之花 / 石巨人 → 白金星舰","渊泉套、狮源流星、堕天星盘",
+ B("渊泉套（Hydrothermic）",
+   ["狮源流星","堕天星盘","泰拉飞盘","板块斩切","敬神圣水"],
+   ["深渊魔镜","吸血鬼徽章","毁灭勋章","天使之靴","闪避围巾","任意翅膀","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","铁皮 / 再生 / 怒气 / 暴怒 / 暗影 / 血橙",
+   "石巨人后饰品栏开始紧张：普攻流保留深渊魔镜（降潜伏消耗兼增伤），把纯保命饰品换掉。"),
+ B("渊泉套",
+   ["板块斩切（潜伏特效）","堕天星盘","幽影掠墓者","狮源流星"],
+   ["精准手套","深渊魔镜","寂静刀鞘 / 虚空掠夺者（石巨人后换）","吸血鬼徽章","惧魂神物（若已可造）","盗贼徽章"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","暗影 / 半影 / 禅定 / 血橙",
+   "中文维基切装指南：石巨人前统一用寂静刀鞘（+10 潜伏值），石巨人后换虚空掠夺者（+5 潜伏值但 +8% 伤害与额外弹幕），且加潜伏值的饰品只带一件。"),
+ [["FargowiltasCrossmod","渊泉（Hydrothermic）附魔；亡命之徒精粹 → 流浪者之魂的材料开始积累。"],
+  ["ImproveGame","看武器 usetime，挑 17 或 17 倍数的武器练二连潜伏。"],
+  ["MagicStorage","切装两套饰品集中存放，配装 1 / 配装 2 一键切换。"]]),
+
+S("肉后","拜月教邪教徒 / 星神游龙 → 月亮领主","月前最后窗口",
+ B("星幻套（星神游龙 + 拜月教后最佳）/ 渊泉套",
+   ["板块斩切者","星体苦无","光辉飞剑（月总后可做）","堕天星盘"],
+   ["阿斯加德之英勇","天使之靴","极乐之翼","鲁莽手套（仅星体苦无 / 终结者之刃值得）","盗贼徽章","毁灭勋章","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","全套常规 + 暗影 / 半影（视武器）",
+   "鲁莽手套对大多数武器收益一般，只对星体苦无、终结者之刃这类攻速特化武器显著；别默认常驻。"),
+ B("星幻套 / 渊泉套",
+   ["月明苦无","地底太阳（开打前攒弹幕）","半影裂片","元素飞盘（月总后可做）"],
+   ["暗物质剑鞘（拜月教后换掉毁灭勋章 / 欺诈硬币，只占 1 栏）","虚空掠夺者","电击手套","月长石头冠","悖论增幅器","天界星盘"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","暗影 / 半影 / 禅定 / 阴阳吸星石（保守向）",
+   "暗物质剑鞘：每次攻击只消耗 5 点潜伏值、+6% 伤害 +6% 暴击，是潜伏流后期连发的关键；潜伏值饰品仍只留一件。"),
+ [["CatalystMod","最后提醒：末世星史莱姆必须在月总前打完，月总后星辉发讯器失效。潜伏攻击对该 Boss 只有 65% 伤害，半影裂片潜伏仅 15%。"],
+  ["CalamityEntropyLegacy","灾熵巡游者等额外 Boss 可在月前挑战，掉落可用于越阶配装。"],
+  ["BossChecklist","核对「星神游龙 → 拜月教 → 月亮领主」顺序，别把限时 Boss 拖过期。"]]),
+
+S("月后","月亮领主后 · 亵渎天神前","夜明锭、皇天套、元素飞盘",
+ B("皇天套（Empyrean，玻璃大炮）/ 星幻套",
+   ["元素飞盘","百变餐叉","光辉飞剑","月明苦无"],
+   ["六翼天使之靴","斯塔提斯忍者腰带","吸血鬼徽章","深渊魔镜","惧魂神物","盗贼徽章","鲁莽手套","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","全套药水 + 暗影 / 半影 / 怒气 / 暴怒",
+   "月后开始准备两套饰品，只换「潜伏 / 攻速」几件即可，不必整套重做；皇天套输出最高但很脆。"),
+ B("皇天套",
+   ["元素飞盘（潜伏流）","半影裂片","月明苦无","地底太阳（预热弹幕）"],
+   ["暗神之剑鞘（潜伏流必备）","虚空掠夺者（潜伏流必备）","电击手套","月长石头冠","悖论增幅器","天界星盘","惧魂神物","逸界之翼","阴阳吸星石"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","全套药水 + 暗影 / 半影 / 禅定",
+   "亵渎守卫用元素飞盘潜伏开局；Boss 转阶段时切回条，别在密集弹幕里强站。"),
+ [["FargowiltasCrossmod","开始凑流浪者之魂：日蚀魔镜、纳米技术、众神之妄想、撕裂维度之盘、怒翼、炽天使、憎恶能量 ×10。"],
+  ["CalamityEntropyLegacy","虚空系列套装（攒能量召唤虚空守卫）在此期可替代皇天套，容错更高。"],
+  ["DPSExtreme","月后 Boss 血厚，用 DPS 计量确认潜伏流是否还需要切普攻武器补伤害。"]]),
+
+S("月后","亵渎天神后 → 噬魂幽花前","龙蒿锭、裂阳、龙蒿套",
+ B("龙蒿套（容错高）",
+   ["裂阳（同期手感最好）","熔岩切碎者","渎神投矛","龙蒿投镖"],
+   ["六翼天使之靴","斯塔提斯忍者腰带","吸血鬼徽章","深渊魔镜","惧魂神物","暗神之剑鞘","极乐之庇护","龙蒿叶之翼","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","全套药水 + 暗影 / 半影",
+   "裂阳追踪手感好，普攻流也能稳定输出；极乐之庇护替代阿斯加德之英勇使用。"),
+ B("龙蒿套",
+   ["渎神投矛","裂阳","龙蒿投镖（亵渎天神 / 风暴编织者特攻）","震波炸弹（无尽虚空 / 风暴编织者特攻）","血沫重斧（对单极高）"],
+   ["暗神之剑鞘","虚空掠夺者","电击手套","月长石头冠","悖论增幅器","惧魂神物","深渊魔镜"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","全套药水 + 暗影 / 半影 / 禅定",
+   "按 Boss 换武器：龙蒿投镖打亵渎天神 / 风暴编织者，震波炸弹打无尽虚空 / 风暴编织者，血沫重斧打单体。"),
+ [["FargowiltasCrossmod","12 件附魔大多已齐，可合成元素之力 / 疾风之力，把多件附魔压成 1 栏。"],
+  ["CatalystMod","若已通关灾劫，辉恒星锭装备在此期与龙蒿同级，可按手感替换。"],
+  ["CalamityEntropyLegacy","卡牌饰品升级为卡组路线，优先换掉加算伤害类饰品。"]]),
+
+S("月后","噬魂幽花后 → 神明吞噬者前","血炎套 / 蓝色欧米茄套、渊海哑铃",
+ B("血炎套（保命更强）/ 蓝色欧米茄套（幽花后选择，伤害极高但脆）",
+   ["幻魂归墟（攻速流）","狱卒死镰","渊海哑铃","死神飞镰"],
+   ["星辉秘术（神吞 / 丛林龙 / 终灾极佳）","猎魂鲨齿项链","六翼天使之靴","惧魂神物","暗神之剑鞘","吸血鬼徽章","血神核心","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","全套药水 + 暗影 / 半影 / 怒气 / 暴怒",
+   "猎魂鲨齿项链是属性全面的万能增伤饰品；血神核心降低接触伤害，适合神吞贴身阶段。"),
+ B("血炎套 / 蓝色欧米茄套",
+   ["渊海哑铃（超模，攒多次潜伏可秒阶段）","震波炸弹（对神吞）","幻魂归墟","死神飞镰"],
+   ["星辉秘术","暗神之剑鞘 → 日蚀魔镜（神吞后）","虚空掠夺者","电击手套","惧魂神物","深渊魔镜","化绵流香石（保命）"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","全套药水 + 暗影 / 半影 / 禅定",
+   "渊海哑铃要攒多次潜伏一起放，别一满条就交；神吞用震波炸弹 + 渊海哑铃交替。"),
+ [["CalamityEntropyLegacy","灾劫之尖啸（若已获得）可作为此期可选饰品；熵的卡牌 / 卡组继续成型。"],
+  ["FargowiltasCrossmod","暗神之剑鞘是日蚀魔镜的合成材料，别提前卖掉。"],
+  ["CalamityCN","「血炎 / 血石」「龙蒿 / 龙篙」属不同版本译名，以游戏内汉化文本为准。"]]),
+
+S("月后","神明吞噬者后 → 丛林龙前","弑神者套、纳米技术 / 日蚀魔镜分家",
+ B("弑神者套",
+   ["终结者之刃（当前版本攻速流高伤）","日蚀之陨（一次潜伏后普攻 10 秒）","等离子手雷","渊海哑铃"],
+   ["纳米技术（攻速流必备）","悖论增幅器","敬天神盗盒","阿斯加德之庇护","极乐之靴 / 始源林海之翼","血神核心","猎魂鲨齿项链","星辉秘术","化绵流香石"],
+   "幸运 > 险恶；武器化境","全套药水 + 暗影 / 半影 / 怒气 / 暴怒",
+   "纳米技术对平 a 加成极大，是普攻流这一期的核心；日蚀魔镜普攻流也能带，但优先级低于潜伏流。"),
+ B("弑神者套",
+   ["渊海哑铃（多次潜伏）","日蚀之陨","神明妄论","焦锅（弱追踪，瞄准简单）"],
+   ["日蚀魔镜（潜伏流必备）","电击手套","虚空掠夺者","阿斯加德之庇护","极乐之靴","惧魂神物","维魂神物","化绵流香石","灾劫之尖啸（可选）"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","全套药水 + 暗影 / 半影 / 禅定",
+   "日蚀之陨：放一次潜伏后进入约 10 秒普攻强化，是潜伏流转持续输出的桥；日蚀魔镜 + 暗神之剑鞘让潜伏只耗半条。"),
+ [["FargowiltasCrossmod","流浪者之魂材料（日蚀魔镜 + 纳米技术 + 众神之妄想 + 撕裂维度之盘 + 怒翼 + 炽天使 + 憎恶能量）此时基本齐，可合成，直接 +22% 盗贼伤害 / +20% 弹速 / +10% 暴击（本机 DLC 1.2.0.28 数值）。"],
+  ["CalamityEntropyLegacy","始源妖龙系列套装强度可超越魔影套，可作为终局替代。"],
+  ["AutoReroll","两套饰品都要重铸，普攻那套敲险恶 / 幸运，潜伏那套敲幸运 / 寂静。"]]),
+
+S("月后","丛林龙 犽戎后 → 终灾前","古圣金源套、天神之靴、终局武器",
+ B("古圣金源套（Auric Tesla，整合龙蒿 / 血炎 / 弑神者效果 +100 生命）",
+   ["炽天使之匕","狂龙翼火","超新星","星神之杀","终结者之刃"],
+   ["天神之靴","纳米技术","日蚀魔镜","惧魂神物","维魂神物","阿斯加德之庇护","敬天神盗盒","斯塔提斯的虚空饰带（可替阿斯加德）","嘉登之心（容错）","流浪者之魂"],
+   "幸运 > 险恶；武器化境","全套药水 + 暗影 / 半影 / 怒气 / 暴怒",
+   "嘉登之心适合攒不出肾上腺素的人：固定回 360 血，用伤害换容错；输出够就别带。"),
+ B("古圣金源套",
+   ["焦锅（弱追踪）","终曲黎明（应对塔纳托斯 / 阿瑞斯并躲终灾弹幕）","狂龙翼火","动能寻迹镖","绯红恶魔（潜伏毕业）"],
+   ["天神之靴","日蚀魔镜","暗神之剑鞘","虚空掠夺者","电击手套","惧魂神物","维魂神物","魔君的礼物","流浪者之魂"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","全套药水 + 暗影 / 半影 / 禅定",
+   "终曲黎明兼顾输出与位移；潜伏流此时可开始练「配装 1 回条 / 配装 2 爆发」的切装节奏。"),
+ [["FargowiltasCrossmod","流浪者之魂一件同时给纳米技术 + 日蚀魔镜等效果，可腾出 1–2 个饰品栏给生存 / 机动。"],
+  ["CalamityEntropyLegacy","护甲重铸开始有价值：普攻贼刷伤害 / 攻速词缀，潜伏贼刷暴击 / 防御词缀。"],
+  ["CalamityEntropyLegacy","虚无双子等熵系 Boss 属额外挑战，用毕业套直接打即可。"]]),
+
+S("终局","至尊灾厄 / 嘉登 / 星流巨械","毕业校验",
+ B("魔影套（毕业多职业套）/ 古圣金源套",
+   ["超新星","星神之杀","纳米黑死神","终结者之刃","绯红恶魔"],
+   ["天神之靴","纳米技术","日蚀魔镜","惧魂神物","维魂神物","阿斯加德之庇护","敬天神盗盒","Drew 之翼","嘉登之心","流浪者之魂"],
+   "暴击未满：幸运 > 险恶；满暴后换险恶 / 护佑","全套药水 + 暗影 / 半影 / 怒气 / 暴怒 / 血橙",
+   "星流巨械分体（阿瑞斯 / 塔纳托斯等）用 AoE 与多段武器；绯红恶魔对单爆发极强，普攻流也可拿。"),
+ B("魔影套",
+   ["绯红恶魔（潜伏流，一发一个阶段）","终曲黎明","纳米黑死神（配精准手套）","星体苦无 / 终结者之刃（配鲁莽手套）"],
+   ["日蚀魔镜","虚空掠夺者","电击手套","暗神之剑鞘","魔君的礼物","幻灭心元石","精准手套（纳米黑死神）或鲁莽手套（星体苦无 / 终结者之刃）","流浪者之魂"],
+   "幸运 > 寂静 >> 险恶；满暴后寂静 / 护佑","全套药水 + 暗影 / 半影 / 禅定",
+   "中文维基切装指南的顺序：噬宇之傲 → 猎魂鲨齿项链 → 毁灭者徽章 → 纳米技术 → 寻神者之礼 → 盗贼徽章；亚玻伦在暴击满后不要带。"),
+ [["FargowiltasCrossmod","流浪者之魂 + 元素之力 / 疾风之力，法狗联动饰品全部到位。"],
+  ["CalamityEntropyLegacy","始源妖龙套 / 双卡组作为另一套毕业解，与魔影套按 Boss 切换。"],
+  ["CatalystMod","旧神星镰不吃任何饰品 / 修饰语加成，盗贼毕业不需要它。"]]),
+
+S("终局","Boss Rush / 毕业 · 切装与二连潜伏","全流程收尾",
+ B("魔影套 / 古圣金源套（也可 Demonshade 纯普攻，代价是放弃潜行机制）",
+   ["绯红恶魔","纳米黑死神","星神之杀","超新星"],
+   ["天神之靴","纳米技术","日蚀魔镜","惧魂神物","维魂神物","阿斯加德之庇护","敬天神盗盒","流浪者之魂","熵系卡组"],
+   "幸运 > 险恶（暴击满后险恶 / 护佑）","全套药水常开（无限 Buff 栏）",
+   "Boss Rush 里按 Boss 换武器比换整套饰品更快；多阶段 / 召唤小怪的 Boss 用普攻流稳定压血。"),
+ B("魔影套",
+   ["绯红恶魔（潜伏）","终曲黎明","纳米黑死神"],
+   ["日蚀魔镜","暗神之剑鞘","虚空掠夺者","电击手套","魔君的礼物","幻灭心元石","精准手套或鲁莽手套（按武器）","流浪者之魂","熵系卡组"],
+   "幸运 > 寂静 >> 险恶（暴击满后寂静 / 护佑）","全套药水常开（无限 Buff 栏）",
+   "切装：配装 1 只堆潜伏上限 / 恢复并绑右键，配装 2 只堆输出并绑左键；攻击后约 0.1 秒切回输出，不必等条满。二连潜伏需 usetime 17 倍数 + 盗贼攻速 −15% + 暗神之剑鞘 / 日蚀魔镜。"),
+ [["FargowiltasCrossmod","流浪者之魂 + 12 附魔 → 元素之力 / 疾风之力，法狗线全毕业。"],
+  ["CalamityEntropyLegacy","护甲重铸把最终套刷到目标词缀；卡组与虚空守卫处理 Boss Rush 召唤阶段。"],
+  ["DPSExtreme","用 DPS 计量回测：18 个阶段两套配装的最终差异，选自己顺手的一条线。"]])
+];
+
+/* ---------- 渲染 ---------- */
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function icon(id,cls){return '<img src="'+ICON+id+'.png" alt="" class="'+(cls||"")+'" loading="lazy">';}
+function modOf(label){
+ if(ITEM_MODS[label])return ITEM_MODS[label];
+ var f=ITEM_ICONS[label];
+ if(f&&f.length){var m=f[0].split("_")[0];if(MOD_META[m])return m;}
+ return "Terraria";
+}
+function srcBadge(id){
+ var m=MOD_META[id]||MOD_META.Terraria;
+ return '<span class="src" style="border-color:'+m.color+';color:'+m.color+'" title="来源 Mod：'+esc(m.cn)+(m.ver?" v"+esc(m.ver):"")+'（'+esc(id)+'）">'+(m.icon?'<img src="'+m.icon+'" alt="" loading="lazy" onerror="this.remove()">':"")+esc(m.short)+"</span>";
+}
+function itemIconHTML(label){
+ var f=ITEM_ICONS[label]||[];
+ return f.map(function(p){return '<img class="iico" src="assets/items/'+p+'" alt="" loading="lazy" onerror="this.remove()">';}).join("");
+}
+function items(arr,mainCount){return arr.map(function(x,i){var has=!!ITEM_ICONS[x];return '<span class="item'+(i<(mainCount||1)?" main":"")+(has?"":" noicon")+'"'+(has?"":' title="本地 tmod 未找到该物品贴图：原版物品 / 旧译名 / 本版本已改名"')+'>'+itemIconHTML(x)+esc(x)+srcBadge(modOf(x))+"</span>";}).join("");}
+function row(k,v){return '<div class="row"><div class="k">'+k+'</div><div class="v">'+v+"</div></div>";}
+
+/* hero */
+var CORE_HERO=["CalamityMod","FargowiltasSouls","CatalystMod","CalamityEntropyLegacy","FargowiltasCrossmod","CalValEX"];
+document.getElementById("heroArt").innerHTML=CORE_HERO.map(function(id){return icon(id);}).join("");
+var VERSIONS={"CalamityMod":"2.2.4","FargowiltasSouls":"1.7.3.9","CatalystMod":"1.1.8","CalamityEntropyLegacy":"3.39","FargowiltasCrossmod":"1.2.0.28"};
+var VLABEL={"CalamityMod":"灾厄","FargowiltasSouls":"法狗·魂","CatalystMod":"灾劫","CalamityEntropyLegacy":"灾熵·遗产","FargowiltasCrossmod":"法狗×灾厄 DLC"};
+document.getElementById("versionChips").innerHTML='<span class="chip">Terraria <b>'+esc(AUX.env.game.replace("Terraria ",""))+'</b></span><span class="chip">tModLoader <b>'+esc(AUX.env.platform.split(" ")[1])+'</b></span><span class="chip">启用 Mod <b>'+AUX.env.mods+' 个 · 全表带版本</b></span>'+Object.keys(VERSIONS).map(function(k){return '<span class="chip">'+esc(VLABEL[k])+" <b>"+VERSIONS[k]+"</b></span>";}).join("")+'<span class="chip">职业 <b>盗贼 Rogue</b></span><span class="chip">流派 <b>普攻 / 潜伏</b></span>';
+
+/* mod wall */
+var modFilter="all";
+var MODCATS=[["all","全部 34"],["core","核心内容"],["link","联动 DLC"],["ext","附属扩展"],["cn","汉化"],["lib","前置库"],["tool","工具 / 便利"]];
+function renderModToolbar(){
+ var box=document.getElementById("modToolbar");
+ box.innerHTML='<input type="search" id="modSearch" placeholder="搜 Mod 名称 / 内部名…" style="width:230px"><span class="hint">'+MODS.length+' 个已启用 · 图标来自本地 tmod 包</span>';
+ MODCATS.forEach(function(c){var b=el("button","btn"+(modFilter===c[0]?" on":""),esc(c[1]));b.dataset.cat=c[0];b.onclick=function(){modFilter=c[0];renderModToolbar();renderMods();};box.appendChild(b);});
+ document.getElementById("modSearch").oninput=renderMods;
+}
+function renderMods(){
+ var q=(document.getElementById("modSearch")&&document.getElementById("modSearch").value||"").trim().toLowerCase();
+ var list=MODS.filter(function(m){return (modFilter==="all"||m.cat===modFilter)&&(!q||(m.cn+m.id+m.d).toLowerCase().indexOf(q)>=0);});
+ var grid=document.getElementById("modGrid");
+ grid.innerHTML=list.map(function(m){
+  return '<div class="mod">'+icon(m.id)+'<div><div class="n">'+esc(m.cn)+'<span class="tag '+CAT[m.cat][1]+'">'+CAT[m.cat][0]+'</span></div><div class="id">'+esc(m.id)+'</div><div class="v">v'+esc(m.v)+'</div><div class="d">'+esc(m.d)+"</div></div></div>";
+ }).join("")||'<div class="hint">没有匹配的 Mod</div>';
+}
+renderModToolbar();renderMods();
+
+/* cross cards */
+document.getElementById("crossCards").innerHTML=CROSS_CARDS.map(function(c){
+ return '<div class="card"><h3>'+icon(c.id)+esc(c.cn)+'</h3><ul>'+c.items.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div>";
+}).join("");
+
+/* stages */
+var ERAS=[["all","全部 18 阶段"],["肉前","肉前 · 6"],["肉后","肉后 · 5"],["月后","月后 · 5"],["终局","终局 · 2"]];
+var eraFilter="all",viewMode="both",hideTips=false,searchTerm="";
+function storeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function storeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function renderEraBar(){
+ var bar=document.getElementById("eraBar");
+ bar.innerHTML=ERAS.map(function(e){return '<button class="btn'+(eraFilter===e[0]?" on":"")+'" data-era="'+e[0]+'">'+esc(e[1])+"</button>";}).join("");
+ Array.prototype.forEach.call(bar.querySelectorAll("button"),function(b){b.onclick=function(){eraFilter=b.dataset.era;renderEraBar();renderStages();};});
+}
+function buildHTML(b,type,idx){
+ var h='<div class="build '+type+'"><h4>'+(type==="spam"?"普攻贼":"潜伏贼")+'<span class="badge">'+(type==="spam"?"持续输出 · 吃攻速":"满条爆发 · 吃暴击")+"</span></h4>";
+ h+=row("套装",items([b.a],1));
+ h+=row("武器",items(b.w,1));
+ h+=row("饰品",items(b.c,0));
+ h+=row("法狗饰品",items((STAGE_FARGO[idx]||{})[type]||[],0));
+ h+=row("扩展装备",items((STAGE_EXPANSION[idx]||{})[type]||[],0));
+ h+=row("词缀",esc(b.r));
+ h+=row("药水",esc(b.b));
+ h+='<div class="tip"><b>打法：</b>'+esc(b.t)+"</div>";
+ h+='<button class="copybtn" data-copy="'+type+'">复制这套清单</button></div>';
+ return h;
+}
+function stageText(s,idx,type){
+ var b=s[type];
+ return ["阶段 "+(idx+1)+" "+s.title+"（"+s.trigger+"）",type==="spam"?"【普攻贼】":"【潜伏贼】","套装："+b.a,"武器："+b.w.join(" / "),"饰品："+b.c.join(" / "),"法狗/联动饰品："+((STAGE_FARGO[idx]||{})[type]||[]).join(" / "),"扩展装备："+((STAGE_EXPANSION[idx]||{})[type]||[]).join(" / "),"词缀："+b.r,"药水："+b.b,"打法："+b.t].join("\n");
+}
+
+function stageMods(i){
+ var ids={CalamityMod:1};(STAGES[i].cross||[]).forEach(function(c){ids[c[0]]=1;});
+ [].concat((STAGE_FARGO[i]||{}).spam||[],(STAGE_FARGO[i]||{}).stealth||[],
+           (STAGE_EXPANSION[i]||{}).spam||[],(STAGE_EXPANSION[i]||{}).stealth||[]).forEach(function(x){
+   var m=modOf(x);if(m!=="Terraria")ids[m]=1;});
+ return MOD_ORDER.filter(function(m){return ids[m];}).concat(Object.keys(ids).filter(function(m){return MOD_ORDER.indexOf(m)<0&&m!=="Terraria";}));
+}
+function renderStages(){
+ var wrap=document.getElementById("stageList");
+ var html="";
+ STAGES.forEach(function(s,i){
+  var text=(s.title+s.trigger+s.spam.a+s.spam.w.join("")+s.spam.c.join("")+s.stealth.a+s.stealth.w.join("")+s.stealth.c.join("")+((STAGE_FARGO[i]||{}).spam||[]).join("")+((STAGE_FARGO[i]||{}).stealth||[]).join("")+((STAGE_EXPANSION[i]||{}).spam||[]).join("")+((STAGE_EXPANSION[i]||{}).stealth||[]).join("")).toLowerCase();
+  if(eraFilter!=="all"&&s.era!==eraFilter)return;
+  if(searchTerm&&text.indexOf(searchTerm)<0)return;
+  var done=storeGet("tr-rogue-stage-"+i)==="1";
+  html+='<article class="stage" data-i="'+i+'"><div class="stage-head"><span class="stage-no">'+String(i+1).padStart(2,"0")+'</span><span class="stage-title">'+esc(s.title)+'</span><span class="era-pill">'+esc(s.era)+'</span><span class="stage-trigger">'+esc(s.trigger)+'</span><span class="stage-srcs">'+stageMods(i).slice(0,6).map(srcBadge).join("")+'</span><label class="done"><input type="checkbox" class="donecb" data-i="'+i+'" '+(done?"checked":"")+'> 已配好</label></div>';
+  html+='<div class="cols '+viewMode+'">';
+  if(viewMode!=="stealth")html+=buildHTML(s.spam,"spam",i);
+  if(viewMode!=="spam")html+=buildHTML(s.stealth,"stealth",i);
+  html+="</div>";
+  html+='<div class="cross"><span class="cross-tag">联动要点</span>'+s.cross.map(function(c){return '<div class="cross-item">'+icon(c[0])+"<span>"+esc(c[1])+"</span></div>";}).join("")+"</div></article>";
+ });
+ wrap.innerHTML=html||'<div class="hint">没有匹配的阶段，清空搜索或切换时期。</div>';
+ Array.prototype.forEach.call(wrap.querySelectorAll(".donecb"),function(cb){cb.onchange=function(){storeSet("tr-rogue-stage-"+cb.dataset.i,cb.checked?"1":"0");};});
+ Array.prototype.forEach.call(wrap.querySelectorAll(".copybtn"),function(btn){
+  btn.onclick=function(){
+   var i=parseInt(btn.closest(".stage").dataset.i,10),t=btn.dataset.copy,txt=stageText(STAGES[i],i,t);
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){btn.textContent="已复制 ✓";setTimeout(function(){btn.textContent="复制这套清单";},1500);},function(){fallbackCopy(txt,btn);});}
+   else fallbackCopy(txt,btn);
+  };
+ });
+}
+function fallbackCopy(txt,btn){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");btn.textContent="已复制 ✓";}catch(e){btn.textContent="复制失败";}document.body.removeChild(ta);setTimeout(function(){btn.textContent="复制这套清单";},1500);}
+/* ---------- 环境版本条 / 辅助 Mod / Bug 登记 ---------- */
+document.getElementById("envBar").innerHTML=[
+ '<span>游戏 <b>'+esc(AUX.env.game)+'</b></span>',
+ '<span>平台 <b>'+esc(AUX.env.platform)+'</b></span>',
+ '<span>启用清单 <b>'+esc(AUX.env.profile)+'</b></span>',
+ '<span>Mod <b>'+AUX.env.mods+' 个</b></span>',
+ '<span>生成 <b>'+esc(AUX.env.generated)+'</b></span>'
+].join("");
+function renderAux(){
+ var g=document.getElementById("auxGroups");
+ g.innerHTML=AUX.auxGroups.map(function(x){
+  return '<div class="aux-group g-'+esc(x.tone)+'"><h3>'+esc(x.title)+' <span class="small">'+x.items.length+' 件 · 全部带版本</span></h3>'+
+   '<p class="aux-desc">'+esc(x.desc)+'</p><div class="aux-list">'+x.items.map(function(it){
+    return '<div class="aux-item">'+icon(it.id)+'<div><div class="ai-n">'+esc(it.cn)+'<span class="ai-v">v'+esc(it.v)+'</span></div>'+
+     (it.why?'<div class="ai-w">'+esc(it.why)+'</div>':'')+'</div></div>';
+   }).join("")+'</div></div>';
+ }).join("");
+ var cls={"已修复":"fixed","现存":"live","旧版":"old","未验证":"unver"};
+ document.getElementById("bugTable").innerHTML='<table><thead><tr><th>编号</th><th>现象 / 版本 / 涉及 Mod</th><th>触发条件</th><th>影响</th><th>状态 / 可信度 / 出处</th><th>本机</th></tr></thead><tbody>'+
+  AUX.bugs.map(function(b){
+   var c=b.id==="B-06"?"mech":(cls[b.status.split(" ")[0]]||"old");
+   return '<tr><td class="bug-id">'+esc(b.id)+'</td>'+
+    '<td><span class="bug-name">'+esc(b.name)+'</span><br><span class="bug-v">'+esc(b.version)+'</span><br><span class="small">'+esc(b.mods.join(" · "))+'</span></td>'+
+    '<td>'+esc(b.trigger)+'</td><td><b>'+esc(b.flow)+' · '+esc(b.level)+'</b><br>'+esc(b.effect)+'</td>'+
+    '<td><span class="pill '+c+'">'+esc(b.status)+'</span><br><span class="small">'+esc(b.confidence)+'</span><br><span class="small">'+esc(b.source)+'</span></td>'+
+    '<td>'+esc(b.local)+'</td></tr>';
+  }).join("")+'</tbody></table>';
+ document.getElementById("verifyList").innerHTML='<b>怎么自己验证一条 Bug（登记新条目也按这个格式）：</b><ol>'+AUX.verify.map(function(v){return '<li>'+esc(v)+'</li>';}).join("")+'</ol>';
+}
+renderAux();
+renderEraBar();renderStages();
+Array.prototype.forEach.call(document.querySelectorAll("[data-view]"),function(b){b.onclick=function(){viewMode=b.dataset.view;Array.prototype.forEach.call(document.querySelectorAll("[data-view]"),function(x){x.classList.remove("on");});b.classList.add("on");renderStages();};});
+document.getElementById("stageSearch").oninput=function(){searchTerm=this.value.trim().toLowerCase();renderStages();};
+document.getElementById("expandAll").onclick=function(){hideTips=!hideTips;this.textContent=hideTips?"展开打法说明":"收起打法说明";this.classList.toggle("on",hideTips);document.body.classList.toggle("hide-tips",hideTips);};
+
+/* ---------- 扩展 Mod 装备图鉴 + Mod 出处索引 ---------- */
+var KIT_MOD="all",KIT_FLOW="all",KIT_Q="",KIT_Q_RAW="";
+var KIT_FLOWS=[["all","全流派"],["普攻","普攻"],["潜伏","潜伏"],["双","双核心"],["生存","生存"],["通用","通用"],["外观","外观"]];
+function kitClass(flow){return flow.indexOf("普攻")>=0?"spam":(flow.indexOf("潜伏")>=0?"stealth":"");}
+function kitMatch(k){
+ if(KIT_MOD!=="all"&&k.mod!==KIT_MOD)return false;
+ if(KIT_Q&&(k.cn+k.it+k.eff+k.why+k.group).toLowerCase().indexOf(KIT_Q)<0)return false;
+ if(KIT_FLOW==="all")return true;
+ if(KIT_FLOW==="生存")return k.flow.indexOf("生存")>=0||k.eff.indexOf("减伤")>=0||k.eff.indexOf("无敌")>=0;
+ return k.flow.indexOf(KIT_FLOW)>=0;
+}
+function kitCard(k){
+ var m=MOD_META[k.mod]||MOD_META.Terraria;
+ var spr=k.icon?'<img class="iico" src="assets/items/'+k.icon+'" alt="" loading="lazy" onerror="this.remove()">':itemIconHTML(k.cn);
+ return '<div class="kit-card '+kitClass(k.flow)+'" style="border-left-color:'+m.color+'"><div class="kit-head">'+spr+
+  '<div><b>'+esc(k.cn)+'</b><span class="kit-mod">'+srcBadge(k.mod)+' '+esc(k.it)+'</span></div></div>'+
+  '<p>'+esc(k.eff)+'</p><p class="kit-why"><b>怎么用：</b>'+esc(k.why)+'</p>'+
+  '<div class="kit-tags"><i>'+esc(k.kind)+'</i><i>'+esc(k.era)+'</i><i>'+esc(k.flow)+'</i></div></div>';
+}
+function renderKitBar(){
+ var bar=document.getElementById("kitToolbar");
+ var mods=[["all","全部 "+KIT_ALL.length+" 件"]].concat(MOD_ORDER.filter(function(m){return KIT_COUNTS[m];}).map(function(m){
+   return [m,(MOD_META[m]||{}).short+" "+KIT_COUNTS[m]];}));
+ bar.innerHTML=mods.map(function(f){return '<button class="btn'+(KIT_MOD===f[0]?" on":"")+'" data-km="'+f[0]+'">'+esc(f[1])+"</button>";}).join("")+
+  '<span class="sep"></span><input type="search" id="kitSearch" placeholder="搜装备名 / 内部名 / 效果…" style="width:220px" value="'+esc(KIT_Q_RAW)+'">';
+ Array.prototype.forEach.call(bar.querySelectorAll("button"),function(b){b.onclick=function(){KIT_MOD=b.dataset.km;renderKit();};});
+ document.getElementById("kitSearch").oninput=function(){KIT_Q_RAW=this.value;KIT_Q=KIT_Q_RAW.trim().toLowerCase();renderKitGroups();};
+ var sub=document.getElementById("kitSubBar");
+ sub.innerHTML=KIT_FLOWS.map(function(f){return '<button class="btn'+(KIT_FLOW===f[0]?" on":"")+'" data-kf="'+f[0]+'">'+esc(f[1])+"</button>";}).join("")+
+  '<span class="hint">卡片左边框颜色 = 来源 Mod；鼠标停在徽章上看全名与版本</span>';
+ Array.prototype.forEach.call(sub.querySelectorAll("button"),function(b){b.onclick=function(){KIT_FLOW=b.dataset.kf;renderKit();};});
+}
+function renderKitGroups(){
+ var out="",total=0;
+ MOD_ORDER.concat(Object.keys(KIT_COUNTS).filter(function(m){return MOD_ORDER.indexOf(m)<0;})).forEach(function(mod){
+  if(KIT_MOD!=="all"&&KIT_MOD!==mod)return;
+  var list=KIT_ALL.filter(function(k){return k.mod===mod&&kitMatch(k);});
+  if(!list.length)return;
+  var m=MOD_META[mod]||{};
+  var groups={},order=[];
+  list.forEach(function(k){if(!groups[k.group]){groups[k.group]=[];order.push(k.group);}groups[k.group].push(k);});
+  out+='<h3 class="kit-era">'+(m.icon?'<img src="'+m.icon+'" alt="" loading="lazy">':"")+esc(m.cn||mod)+
+       '<span>'+esc(mod)+(m.ver?" v"+esc(m.ver):"")+'</span><span>'+list.length+' 件</span></h3>';
+  total+=list.length;
+  order.forEach(function(g){
+   out+='<h4 class="kit-era" style="font-size:13px;margin:12px 0 8px">'+esc(g)+'<span>'+groups[g].length+' 件</span></h4>';
+   out+='<div class="kit-grid">'+groups[g].map(kitCard).join("")+'</div>';
+  });
+ });
+ document.getElementById("kitGroups").innerHTML=out||'<div class="hint">这个筛选下没有条目，清空搜索或切回「全部」。</div>';
+}
+function renderKit(){renderKitBar();renderKitGroups();}
+renderKit();
+document.getElementById("gapList").innerHTML=MISSING_ICONS.map(function(x){return "<span>"+esc(x)+"</span>";}).join("");
+
+/* ---------- Mod 出处索引 ---------- */
+var ORIGIN_FILTER="all";
+var ORIGIN_CATS=[["all","全部 34"],["核心内容","核心内容"],["扩展内容","扩展内容"],["外观","外观"],["音画","音画"],["汉化","汉化"],["辅助","辅助"],["前置库","前置库"]];
+function renderOrigin(){
+ var bar=document.getElementById("originToolbar");
+ bar.innerHTML=ORIGIN_CATS.map(function(c){return '<button class="btn'+(ORIGIN_FILTER===c[0]?" on":"")+'" data-of="'+c[0]+'">'+esc(c[1])+"</button>";}).join("")+
+   '<span class="hint">「本页引用」= 配装表 / 图鉴里实际出现的该 Mod 物品数</span>';
+ Array.prototype.forEach.call(bar.querySelectorAll("button"),function(b){b.onclick=function(){ORIGIN_FILTER=b.dataset.of;renderOrigin();};});
+ var list=MOD_META;
+ var ids=Object.keys(list).filter(function(id){return id!=="Terraria";});
+ if(ORIGIN_FILTER!=="all")ids=ids.filter(function(id){return list[id].cat===ORIGIN_FILTER;});
+ ids.sort(function(a,b){return (ORIGIN_COUNTS[b]||0)-(ORIGIN_COUNTS[a]||0)||a.localeCompare(b);});
+ document.getElementById("originGrid").innerHTML=ids.map(function(id){
+  var m=list[id],n=ORIGIN_COUNTS[id]||0;
+  return '<div class="mod" style="border-left:3px solid '+m.color+'">'+(m.icon?'<img src="'+m.icon+'" alt="" loading="lazy" onerror="this.remove()">':"")+
+   '<div><div class="n">'+esc(m.cn)+srcBadge(id)+'</div><div class="id">'+esc(id)+'</div><div class="v">v'+esc(m.ver)+' · '+esc(m.cat)+'</div>'+
+   '<div class="origin-n">'+(n?(m.gear?"本页引用 "+n+" 件盗贼装备":"本页出现 "+n+" 件（外观 / 装饰，不进配装）"):"不提供盗贼装备")+'</div>'+
+   '<div class="origin-role">'+esc(m.role)+'</div></div></div>';
+ }).join("")||'<div class="hint">没有匹配的 Mod</div>';
+}
+renderOrigin();
+
+/* ---------- 来源徽章开关 ---------- */
+var showSrc=true;
+document.getElementById("srcToggle").onclick=function(){
+ showSrc=!showSrc;document.body.classList.toggle("hide-src",!showSrc);
+ this.textContent=showSrc?"来源标注：开":"来源标注：关";this.classList.toggle("on",showSrc);
+};
+
+</script>
+</body>
+</html>

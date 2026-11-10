@@ -1,0 +1,1623 @@
+{
+ "mods": [
+  {
+   "id": "CalamityMod",
+   "cn": "灾厄",
+   "short": "灾厄",
+   "ver": "2.2.4",
+   "cat": "核心内容",
+   "role": "盗贼职业本体：全部套装、武器、饰品、潜行机制与 Boss 流程",
+   "color": "#c0392b",
+   "gear": true,
+   "icon": "assets/icons/CalamityMod.png"
+  },
+  {
+   "id": "CalamityModMusic",
+   "cn": "灾厄配乐",
+   "short": "配乐",
+   "ver": "2.0.5",
+   "cat": "音画",
+   "role": "灾厄原声音乐盒，不提供装备",
+   "color": "#8e6bb5",
+   "gear": false,
+   "icon": "assets/icons/CalamityModMusic.png"
+  },
+  {
+   "id": "Fargowiltas",
+   "cn": "法狗本体",
+   "short": "法狗",
+   "ver": "3.3.6.7",
+   "cat": "核心内容",
+   "role": "Boss 召唤物、突变体商店、永恒模式开关；不直接提供盗贼装备",
+   "color": "#d3832e",
+   "gear": false,
+   "icon": "assets/icons/Fargowiltas.png"
+  },
+  {
+   "id": "Luminance",
+   "cn": "Luminance 库",
+   "short": "Luminance",
+   "ver": "1.0.14",
+   "cat": "前置库",
+   "role": "灾厄/灾熵共用的渲染与工具库",
+   "color": "#6b7280",
+   "gear": false,
+   "icon": "assets/icons/Luminance.png"
+  },
+  {
+   "id": "FargowiltasSouls",
+   "cn": "法狗·魂",
+   "short": "魂",
+   "ver": "1.7.3.9",
+   "cat": "核心内容",
+   "role": "之魂 / 附魔体系，多件之魂在联动下整合灾厄饰品",
+   "color": "#d35400",
+   "gear": true,
+   "icon": "assets/icons/FargowiltasSouls.png"
+  },
+  {
+   "id": "Census",
+   "cn": "Census",
+   "short": "Census",
+   "ver": "0.5.2.6",
+   "cat": "辅助",
+   "role": "NPC 入住条件查询",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/Census.png"
+  },
+  {
+   "id": "AlchemistNPCLite",
+   "cn": "炼金术士 NPC",
+   "short": "炼金",
+   "ver": "1.9.8",
+   "cat": "辅助",
+   "role": "药剂商店，省去刷药水材料",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/AlchemistNPCLite.png"
+  },
+  {
+   "id": "AutoReroll",
+   "cn": "自动重铸",
+   "short": "重铸",
+   "ver": "2024.8.31",
+   "cat": "辅助",
+   "role": "自动刷词缀，配「幸运 / 寂静」前缀时省时间",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/AutoReroll.png"
+  },
+  {
+   "id": "AutoTrash",
+   "cn": "自动丢弃",
+   "short": "丢弃",
+   "ver": "0.6.1.3",
+   "cat": "辅助",
+   "role": "自动清理垃圾物品",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/AutoTrash.png"
+  },
+  {
+   "id": "BAM",
+   "cn": "BAM",
+   "short": "BAM",
+   "ver": "1.3.1",
+   "cat": "辅助",
+   "role": "Boss / 增益辅助工具",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/BAM.png"
+  },
+  {
+   "id": "BossChecklist",
+   "cn": "Boss 清单",
+   "short": "清单",
+   "ver": "2.2.4",
+   "cat": "辅助",
+   "role": "Boss 进度与掉落查询，灾劫限时 Boss 靠它对齐",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/BossChecklist.png"
+  },
+  {
+   "id": "BossesAsNPCs",
+   "cn": "Boss 变 NPC",
+   "short": "BossNPC",
+   "ver": "0.2.15",
+   "cat": "辅助",
+   "role": "Boss 战后入住卖战利品，省重复刷材料时间",
+   "color": "#5a7d9a",
+   "gear": false,
+   "icon": "assets/icons/BossesAsNPCs.png"
+  },
+  {
+   "id": "InnoVault",
+   "cn": "InnoVault 库",
+   "short": "InnoVault",
+   "ver": "1.9.102",
+   "cat": "前置库",
+   "role": "灾熵 UI / 物品框架依赖",
+   "color": "#6b7280",
+   "gear": false,
+   "icon": "assets/icons/InnoVault.png"
+  },
+  {
+   "id": "CalValEX",
+   "cn": "灾厄虚荣",
+   "short": "虚荣",
+   "ver": "11.4.2",
+   "cat": "外观",
+   "role": "宠物 / 坐骑 / 时装 / 家具为主，几乎不提供战斗配装",
+   "color": "#4a9d8e",
+   "gear": false,
+   "icon": "assets/icons/CalValEX.png"
+  },
+  {
+   "id": "CatalystMod",
+   "cn": "灾劫",
+   "short": "灾劫",
+   "ver": "1.1.8",
+   "cat": "扩展内容",
+   "role": "末世星史莱姆（月总前限时）、异宇星凝盗贼套、辉恒星锭、凝旋星刃",
+   "color": "#3f8fbf",
+   "gear": true,
+   "icon": "assets/icons/CatalystMod.png"
+  },
+  {
+   "id": "ColoredFargoRelics",
+   "cn": "彩色圣物",
+   "short": "圣物",
+   "ver": "0.21",
+   "cat": "外观",
+   "role": "法狗圣物换色，纯外观",
+   "color": "#9b6bb5",
+   "gear": false,
+   "icon": "assets/icons/ColoredFargoRelics.png"
+  },
+  {
+   "id": "DPSExtreme",
+   "cn": "DPS 计",
+   "short": "DPS",
+   "ver": "0.5",
+   "cat": "辅助",
+   "role": "普攻流 / 潜伏流实测 DPS 对比",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/DPSExtreme.png"
+  },
+  {
+   "id": "FargowiltasCrossmod",
+   "cn": "法狗×灾厄 联动 DLC",
+   "short": "联动",
+   "ver": "1.2.0.28",
+   "cat": "核心内容",
+   "role": "盗贼专属附魔、亡命之徒精粹、流浪者之魂等 36 件图鉴主体",
+   "color": "#b8342f",
+   "gear": true,
+   "icon": "assets/icons/FargowiltasCrossmod.png"
+  },
+  {
+   "id": "SilkyUIFramework",
+   "cn": "SilkyUIFramework",
+   "short": "UI 库",
+   "ver": "0.2.27.3091",
+   "cat": "前置库",
+   "role": "灾熵界面框架前置",
+   "color": "#6b7280",
+   "gear": false,
+   "icon": "assets/icons/SilkyUIFramework.png"
+  },
+  {
+   "id": "ImproveGame",
+   "cn": "游戏优化",
+   "short": "优化",
+   "ver": "1.8.2",
+   "cat": "辅助",
+   "role": "批量功能与体验优化",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/ImproveGame.png"
+  },
+  {
+   "id": "SerousCommonLib",
+   "cn": "SerousCommonLib",
+   "short": "Serous",
+   "ver": "1.0.5.1",
+   "cat": "前置库",
+   "role": "通用前置库",
+   "color": "#6b7280",
+   "gear": false,
+   "icon": "assets/icons/SerousCommonLib.png"
+  },
+  {
+   "id": "MagicStorage",
+   "cn": "魔法存储",
+   "short": "存储",
+   "ver": "0.7.0.11",
+   "cat": "辅助",
+   "role": "集中仓库与合成台，跨 mod 材料管理",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/MagicStorage.png"
+  },
+  {
+   "id": "ParticleLibrary",
+   "cn": "ParticleLibrary",
+   "short": "粒子库",
+   "ver": "1.1.5.2",
+   "cat": "前置库",
+   "role": "粒子效果前置库",
+   "color": "#6b7280",
+   "gear": false,
+   "icon": "assets/icons/ParticleLibrary.png"
+  },
+  {
+   "id": "RecipeBrowser",
+   "cn": "配方浏览器",
+   "short": "配方",
+   "ver": "0.9.9",
+   "cat": "辅助",
+   "role": "查合成链——本页所有「以游戏内配方为准」都靠它核对",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/RecipeBrowser.png"
+  },
+  {
+   "id": "SharedMap",
+   "cn": "共享地图",
+   "short": "地图",
+   "ver": "0.1.4.3",
+   "cat": "辅助",
+   "role": "联机地图共享",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/SharedMap.png"
+  },
+  {
+   "id": "ShorterRespawn",
+   "cn": "缩短复活",
+   "short": "复活",
+   "ver": "1.0.1",
+   "cat": "辅助",
+   "role": "减少 Boss 练习等待",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/ShorterRespawn.png"
+  },
+  {
+   "id": "StructureHelper",
+   "cn": "StructureHelper",
+   "short": "结构库",
+   "ver": "3.0.1",
+   "cat": "前置库",
+   "role": "模组结构生成前置",
+   "color": "#6b7280",
+   "gear": false,
+   "icon": "assets/icons/StructureHelper.png"
+  },
+  {
+   "id": "CalamityEntropyLegacy",
+   "cn": "灾厄·熵（灾熵）",
+   "short": "灾熵",
+   "ver": "3.39",
+   "cat": "扩展内容",
+   "role": "31 把盗贼武器、卡组 / 卡牌、潜行饰品、护甲词缀与独立进度线",
+   "color": "#7b52ab",
+   "gear": true,
+   "icon": "assets/icons/CalamityEntropyLegacy.png"
+  },
+  {
+   "id": "LansUnlimitedBuffSlots",
+   "cn": "无限 Buff 栏",
+   "short": "Buff",
+   "ver": "2023.8.1.1",
+   "cat": "辅助",
+   "role": "解除 Buff 栏位限制，多 mod 药剂流必备",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/LansUnlimitedBuffSlots.png"
+  },
+  {
+   "id": "MaxStackExtra",
+   "cn": "最大堆叠",
+   "short": "堆叠",
+   "ver": "1.4.0.3",
+   "cat": "辅助",
+   "role": "提高物品堆叠上限",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/MaxStackExtra.png"
+  },
+  {
+   "id": "miningcracks_take_on_luiafk",
+   "cn": "LuiAFK 附属",
+   "short": "LuiAFK",
+   "ver": "1.2.5",
+   "cat": "辅助",
+   "role": "AFK / 农场类物品，与盗贼配装无关",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/miningcracks_take_on_luiafk.png"
+  },
+  {
+   "id": "TeamSpectate",
+   "cn": "队伍观战",
+   "short": "观战",
+   "ver": "4.0",
+   "cat": "辅助",
+   "role": "联机观战",
+   "color": "#7a8699",
+   "gear": false,
+   "icon": "assets/icons/TeamSpectate.png"
+  },
+  {
+   "id": "CalamityCN",
+   "cn": "灾厄汉化",
+   "short": "灾厄汉化",
+   "ver": "4.0.3.8",
+   "cat": "汉化",
+   "role": "灾厄及附属的简体中文本地化，本页中文装备名以此为准",
+   "color": "#4c8d5a",
+   "gear": false,
+   "icon": "assets/icons/CalamityCN.png"
+  },
+  {
+   "id": "FargoChinese",
+   "cn": "法狗汉化",
+   "short": "法狗汉化",
+   "ver": "335.1707.7",
+   "cat": "汉化",
+   "role": "法狗系列简体中文；联动 DLC 暂无中文，按内部名对齐",
+   "color": "#4c8d5a",
+   "gear": false,
+   "icon": "assets/icons/FargoChinese.png"
+  }
+ ],
+ "items": [
+  {
+   "cn": "紫晶飞盘",
+   "mod": "CalamityEntropyLegacy",
+   "it": "AmethystFrisbee",
+   "kind": "盗贼武器",
+   "era": "前期",
+   "flow": "普攻",
+   "eff": "扔出一个击中会自动返回的飞盘 返回的瞬间再次投出无视重力并造成高频伤害 潜伏攻击会在命中敌人后产生冲击，对附近敌怪造成伤害",
+   "why": "飞盘类起手，肉前就能接入投掷循环",
+   "icon": "CalamityEntropyLegacy_AmethystFrisbee.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "预言飞刀",
+   "mod": "CalamityEntropyLegacy",
+   "it": "ProphecyFlyingKnife",
+   "kind": "盗贼武器",
+   "era": "前期",
+   "flow": "普攻",
+   "eff": "发射一些旋转的飞刀，在目标周围短暂停滞后高速飞向并穿刺目标 旋转时的飞刀不会造成伤害 潜伏攻击会发射一柄较大的飞刀，击中后召唤6个符文球攻击敌怪，同时发射两柄追踪的小型飞刀",
+   "why": "飞刀类高频投掷，普攻流攒连击",
+   "icon": "CalamityEntropyLegacy_ProphecyFlyingKnife.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "魔晶刺",
+   "mod": "CalamityEntropyLegacy",
+   "it": "CrystalSpike",
+   "kind": "盗贼武器",
+   "era": "前期",
+   "flow": "普攻",
+   "eff": "丢出并扎在目标身上，单个目标最多黏附N根 潜行攻击会召回所有黏附的魔晶刺并向光标位置释放水晶风暴 无视4点护甲",
+   "why": "早期投掷补伤",
+   "icon": "CalamityEntropyLegacy_CrystalSpike.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "余烬石锥",
+   "mod": "CalamityEntropyLegacy",
+   "it": "EmberSpike",
+   "kind": "盗贼武器",
+   "era": "前期",
+   "flow": "普攻",
+   "eff": "丢出会在物块上反弹最多2次的余烬石锥 命中敌怪后产生爆炸并扎在其身上，单个目标最多黏附N根 潜行攻击会召回所有黏附的余烬石锥并向光标位置释放余烬风暴，能够在物块上反弹最多5次 潜行命中会生成追踪的板块碎片 无视8点护甲",
+   "why": "早期投掷补伤",
+   "icon": "CalamityEntropyLegacy_EmberSpike.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "喵喵炸弹",
+   "mod": "CalamityEntropyLegacy",
+   "it": "MewMewBomb",
+   "kind": "盗贼武器",
+   "era": "前期",
+   "flow": "普攻",
+   "eff": "丢出一个会在物块上反弹的炸弹 击中目标后会弹到一个能尽可能命中最多目标的位置并爆炸成十字 潜伏攻击会使爆炸范围更大，并且爆炸可以命中玩家 爆炸将对你造成20点伤害并给与你2.5秒的无敌时间",
+   "why": "炸弹类，清小怪好用",
+   "icon": "CalamityEntropyLegacy_MewMewBomb.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "幻光石板",
+   "mod": "CalamityEntropyLegacy",
+   "it": "LunarPlank",
+   "kind": "盗贼武器",
+   "era": "前期",
+   "flow": "普攻",
+   "eff": "扔出并砸向你的敌人 潜伏攻击会造成范围伤害并释放几发追踪幻光矢",
+   "why": "石板类投掷",
+   "icon": "CalamityEntropyLegacy_LunarPlank.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "虚妄切裂者",
+   "mod": "CalamityEntropyLegacy",
+   "it": "TheDeadCut",
+   "kind": "盗贼武器",
+   "era": "前期",
+   "flow": "普攻",
+   "eff": "丢出一把飞镰，命中后生成虚妄斩切 潜伏攻击会使飞镰命中后进行多次斩切",
+   "why": "切割类投掷",
+   "icon": "CalamityEntropyLegacy_TheDeadCut.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "焦灼旋刃",
+   "mod": "CalamityEntropyLegacy",
+   "it": "ScorchingChakram",
+   "kind": "盗贼武器",
+   "era": "中期",
+   "flow": "潜伏",
+   "eff": "丢出一个焦灼旋刃，并在飞行一段时间后炸成追踪的板块碎片 潜行攻击会使旋刃在停止后发射一些火球，随后追逐最近的目标，并炸成更多的碎片",
+   "why": "旋刃类，潜伏攻击强化明显",
+   "icon": "CalamityEntropyLegacy_ScorchingChakram.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "蓝晶破浪",
+   "mod": "CalamityEntropyLegacy",
+   "it": "Aquashard",
+   "kind": "盗贼武器",
+   "era": "中期",
+   "flow": "双",
+   "eff": "丢出一把击中敌人会抛射水弹的标枪 潜伏攻击会获得穿透并且在标枪飞行时留下棱镜碎片，同时击中后持续以目标为中心生成追踪水弹",
+   "why": "标枪系，潜伏攻击获得穿透",
+   "icon": "CalamityEntropyLegacy_Aquashard.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "圣辉之枪",
+   "mod": "CalamityEntropyLegacy",
+   "it": "SpearOfRadiance",
+   "kind": "盗贼武器",
+   "era": "中期",
+   "flow": "双",
+   "eff": "投出一把神圣标枪 潜伏攻击会获得更多穿透并且第一次击中会迸发出十字圣光",
+   "why": "标枪系，潜伏攻击首次命中迸发十字圣光",
+   "icon": "CalamityEntropyLegacy_SpearOfRadiance.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "冥海穿刺",
+   "mod": "CalamityEntropyLegacy",
+   "it": "AbyssalPiercer",
+   "kind": "盗贼武器",
+   "era": "中期",
+   "flow": "双",
+   "eff": "丢出一把击中后迸发出追踪水流的标枪 潜伏攻击会在第一次命中后产生一个深渊漩涡并伸出裂礁刺",
+   "why": "标枪系，潜伏攻击生成深渊漩涡",
+   "icon": "CalamityEntropyLegacy_AbyssalPiercer.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "天穹之澈",
+   "mod": "CalamityEntropyLegacy",
+   "it": "AzureOfFirmament",
+   "kind": "盗贼武器",
+   "era": "中期",
+   "flow": "双",
+   "eff": "丢出一把苍穹标枪 潜伏攻击会同时散射出羽毛 标枪击中目标后羽毛会飞向目标",
+   "why": "标枪系，潜伏攻击散射羽毛",
+   "icon": "CalamityEntropyLegacy_AzureOfFirmament.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "仲裁者II",
+   "mod": "CalamityEntropyLegacy",
+   "it": "ArbitratorII",
+   "kind": "盗贼武器",
+   "era": "中期",
+   "flow": "双",
+   "eff": "丢出一把会爆炸的标枪 潜伏攻击会插在目标身上并产生电弧冲击",
+   "why": "标枪系，潜伏攻击插在目标身上放电弧",
+   "icon": "CalamityEntropyLegacy_ArbitratorII.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "苍穹坠影",
+   "mod": "CalamityEntropyLegacy",
+   "it": "ShadewindLance",
+   "kind": "盗贼武器",
+   "era": "中期",
+   "flow": "潜伏",
+   "eff": "扔出一把被虚空赋能的标枪 潜伏攻击会有更高的伤害和速度并能无限穿透",
+   "why": "标枪系，潜伏攻击无限穿透且伤害更高",
+   "icon": "CalamityEntropyLegacy_ShadewindLance.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "炙炎轮刃",
+   "mod": "CalamityEntropyLegacy",
+   "it": "FlamingSwirlblade",
+   "kind": "盗贼武器",
+   "era": "中期",
+   "flow": "普攻",
+   "eff": "飞行一段时间或触碰到敌怪时展开锯片，造成多次伤害 锯片展开时会释放一束追踪的火焰 潜伏攻击会使展开的范围更大并持续更长时间并释放8束火焰",
+   "why": "轮刃升级链：炙炎",
+   "icon": "CalamityEntropyLegacy_FlamingSwirlblade.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "霜蓝轮刃",
+   "mod": "CalamityEntropyLegacy",
+   "it": "GlacierSwirlblade",
+   "kind": "盗贼武器",
+   "era": "中期",
+   "flow": "普攻",
+   "eff": "飞行一段时间或触碰到敌怪时展开锯片，造成多次伤害 随后释放一些追踪的小型锯片并返回 潜伏攻击会在展开时持续追逐最近的目标，并在返回前释放更多更大的锯片 所有攻击都能短暂使目标减速",
+   "why": "轮刃升级链：霜蓝",
+   "icon": "CalamityEntropyLegacy_GlacierSwirlblade.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "符文轮刃",
+   "mod": "CalamityEntropyLegacy",
+   "it": "RunicSwirlblade",
+   "kind": "盗贼武器",
+   "era": "中期",
+   "flow": "普攻",
+   "eff": "飞行一段时间或触碰到敌怪时展开锯片，造成多次伤害 展开时释放一些追逐的符文导弹 潜伏攻击会大幅增加锯片尺寸，并在返回前释放更强大的符文导弹",
+   "why": "轮刃升级链：符文",
+   "icon": "CalamityEntropyLegacy_RunicSwirlblade.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "耀目轮刃",
+   "mod": "CalamityEntropyLegacy",
+   "it": "BlazingSwirlblade",
+   "kind": "盗贼武器",
+   "era": "中期",
+   "flow": "普攻",
+   "eff": "飞行一段时间或触碰到敌怪时释放强大的火焰冲击并展开能造成多次伤害的锯片 命中时会产生大范围的爆炸 潜伏攻击会使展开的范围更大并持续更长时间",
+   "why": "轮刃升级链：耀目",
+   "icon": "CalamityEntropyLegacy_BlazingSwirlblade.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "光耀轮刃",
+   "mod": "CalamityEntropyLegacy",
+   "it": "BrillianceSwirlblade",
+   "kind": "盗贼武器",
+   "era": "中期",
+   "flow": "普攻",
+   "eff": "飞行一段时间或触碰到敌怪时展开锯片，造成多次伤害 潜伏攻击会使展开的范围更大并持续更长时间",
+   "why": "轮刃升级链：光耀",
+   "icon": "CalamityEntropyLegacy_BrillianceSwirlblade.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "阿萨福勒轮刃",
+   "mod": "CalamityEntropyLegacy",
+   "it": "AzafureSwirlblade",
+   "kind": "盗贼武器",
+   "era": "后期",
+   "flow": "普攻",
+   "eff": "飞行一段时间或触碰到敌怪时展开锯片，造成多次伤害 锯片展开时会发射两枚追踪的导弹 潜伏攻击会在展开时发射8枚伤害较低的导弹并在收回时将锯片丢向最近的目标",
+   "why": "轮刃升级链：阿萨福勒",
+   "icon": "CalamityEntropyLegacy_AzafureSwirlblade.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "噬宙轮刃",
+   "mod": "CalamityEntropyLegacy",
+   "it": "SawofMacrocosm",
+   "kind": "盗贼武器",
+   "era": "后期",
+   "flow": "普攻",
+   "eff": "飞行一段时间后弹出4个较小的轮刃并展开大范围锯片 小轮刃也会弹出锯片，并在收回时发射一道追踪的[ceffect；dog:虚空破裂束] 潜伏攻击会使小锯片被弹的更远，并吸收小锯片的[ceffect；dog:虚空破裂束]，随即冲向最近的目标",
+   "why": "轮刃升级链：噬宙",
+   "icon": "CalamityEntropyLegacy_SawofMacrocosm.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "裂界轮刃",
+   "mod": "CalamityEntropyLegacy",
+   "it": "ExergySwirlblade",
+   "kind": "盗贼武器",
+   "era": "后期",
+   "flow": "普攻",
+   "eff": "飞行一段时间或触碰到敌怪时展开能造成多次伤害的锯片，锯片会随时间缩小 如果是触碰敌怪触发的锯片，则轮刃会黏附在该敌怪身上 锯片缩小时会发射较小的追踪锯片，命中一次后停止追踪 潜伏攻击会使展开的范围更大并持续更长时间，同时在最后发射一个较",
+   "why": "轮刃升级链：裂界",
+   "icon": "CalamityEntropyLegacy_ExergySwirlblade.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "特莉波卡的镰刀",
+   "mod": "CalamityEntropyLegacy",
+   "it": "TlipocasScythe",
+   "kind": "盗贼武器",
+   "era": "后期",
+   "flow": "双",
+   "eff": "镰刀系，长场地战",
+   "why": "镰刀系，长场地战",
+   "icon": "CalamityEntropyLegacy_TlipocasScythe.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "阿萨福勒电涌钎",
+   "mod": "CalamityEntropyLegacy",
+   "it": "AzafureSurgeRod",
+   "kind": "盗贼武器",
+   "era": "后期",
+   "flow": "普攻",
+   "eff": "击中后插在目标上，一段时间后朝附近的其他目标迸发出闪电 潜伏攻击会丢出更多投掷物，悬停在空中并追踪附近目标",
+   "why": "阿萨福勒科技线投掷武器",
+   "icon": "CalamityEntropyLegacy_AzafureSurgeRod.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "阿萨福勒轻机枪",
+   "mod": "CalamityEntropyLegacy",
+   "it": "AzafureLightMachineGun",
+   "kind": "盗贼武器",
+   "era": "后期",
+   "flow": "普攻",
+   "eff": "快速发射激光 激光命中后为你回复少量潜行值 潜伏攻击将发射一枚会爆炸的榴弹，造成范围伤害",
+   "why": "阿萨福勒科技线，高频投掷",
+   "icon": "CalamityEntropyLegacy_AzafureLightMachineGun.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "阿萨福勒压力统镰",
+   "mod": "CalamityEntropyLegacy",
+   "it": "AzafureAirReaper",
+   "kind": "盗贼武器",
+   "era": "后期",
+   "flow": "普攻",
+   "eff": "扔出一把镰刀，击中后黏附在目标上造成多次伤害 潜伏攻击扔出一把在击中后持续追逐目标并来回斩切的镰刀",
+   "why": "阿萨福勒科技线，压力统镰",
+   "icon": "CalamityEntropyLegacy_AzafureAirReaper.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "苍茫长镰",
+   "mod": "CalamityEntropyLegacy",
+   "it": "Voidseeker",
+   "kind": "盗贼武器",
+   "era": "后期",
+   "flow": "潜伏",
+   "eff": "从下往上挥砍的镰刀 潜伏攻击会传送到光标位置并从上往下进行一次更大的挥砍 传送后获得短暂无敌时间",
+   "why": "苍茫长镰，潜伏向",
+   "icon": "CalamityEntropyLegacy_Voidseeker.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "始与末",
+   "mod": "CalamityEntropyLegacy",
+   "it": "TheBeginingAndTheEnd",
+   "kind": "盗贼武器",
+   "era": "终局",
+   "flow": "双",
+   "eff": "使用左右键射出不同的飞刀 终会造成虚渊凝视减益 始会造成冥煌烙印减益 当另一种飞刀击中后清除该减益并根据减益的层数生成回音之魂或冥煌之魂 回音之魂会持续攻击敌怪，数秒后消失 冥煌之魂会飞向你并治疗你，同时暂时提升攻击速度、攻击伤害和暴击",
+   "why": "灾熵盗贼终局档",
+   "icon": "CalamityEntropyLegacy_TheBeginingAndTheEnd.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "沉默",
+   "mod": "CalamityEntropyLegacy",
+   "it": "Silence",
+   "kind": "盗贼武器",
+   "era": "终局",
+   "flow": "潜伏",
+   "eff": "丢出一个飞盘，击中敌人后一段时间会使用虚空锁链将自身拉向该敌人，并在与其接触时爆炸 潜伏攻击会使飞盘被固定在击中的敌人身上并展开一个大范围漩涡，持续对范围内的目标造成伤害",
+   "why": "潜伏攻击把飞盘固定在敌人身上展开漩涡",
+   "icon": "CalamityEntropyLegacy_Silence.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "启示录",
+   "mod": "CalamityEntropyLegacy",
+   "it": "Revelation",
+   "kind": "盗贼武器",
+   "era": "终局",
+   "flow": "潜伏",
+   "eff": "扔出一把旋转的镰刀，在空中会快速减速，随后爆炸并发射两发追踪的启示光束并返回玩家 返回时如果命中敌怪能再次造成一次伤害 潜伏攻击会扔出三把镰刀，并追踪向离你最近的敌怪，命中后会融合为一把巨大的镰刀，并多次砸向该敌怪 巨化的镰刀每次命中都",
+   "why": "潜伏攻击三镰合一并连续砸击，爆发极高",
+   "icon": "CalamityEntropyLegacy_Revelation.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "永渊环葬",
+   "mod": "CalamityEntropyLegacy",
+   "it": "Apeirokyklos",
+   "kind": "盗贼武器",
+   "era": "终局",
+   "flow": "双",
+   "eff": "飞行一段时间或触碰到敌怪时展开能造成多次伤害的锯片 锯片每次命中都会从下方召唤一根深渊尖刺刺穿目标 潜伏攻击将会在命中后产生高伤害冲击并弹开，随后蓄力发射大量尖刺刺穿目标 如果潜伏攻击没有命中目标，也会在飞行一段时间后展开，此时的锯片会",
+   "why": "永渊环葬，灾熵盗贼毕业档",
+   "icon": "CalamityEntropyLegacy_Apeirokyklos.png",
+   "group": "灾熵 · 盗贼武器"
+  },
+  {
+   "cn": "幽影护符",
+   "mod": "CalamityEntropyLegacy",
+   "it": "LurkersCharm",
+   "kind": "饰品",
+   "era": "全期",
+   "flow": "双",
+   "eff": "+N%盗贼伤害 +N%移动速度 +N%潜行值回复速度 与灾厄的机制不同，该潜行值恢复加速不会降低盗贼伤害 如果你的潜行值大于最大潜行值的80%，则+N%伤害减免",
+   "why": "潜行值回复加速且不降低盗贼伤害，两流派都能常驻",
+   "icon": "CalamityEntropyLegacy_LurkersCharm.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "蚀之窃贼怀表",
+   "mod": "CalamityEntropyLegacy",
+   "it": "ThiefsPocketwatchOfEclipse",
+   "kind": "饰品",
+   "era": "全期",
+   "flow": "潜伏",
+   "eff": "+N%盗贼伤害 +N%移速 +N%潜伏值回复速度 与灾厄的机制不同，该潜行值恢复加速不会降低盗贼伤害 潜伏值可以额外充能一次",
+   "why": "潜伏值可额外充能一次，等于多一次潜伏爆发",
+   "icon": "CalamityEntropyLegacy_ThiefsPocketwatchOfEclipse.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "疾风腕刺",
+   "mod": "CalamityEntropyLegacy",
+   "it": "GaleWristblades",
+   "kind": "饰品",
+   "era": "全期",
+   "flow": "普攻",
+   "eff": "盗贼武器每次命中使你获得一层风压增益，增加部分攻速和伤害 风压满5层时再次攻击会清除该增益并发射一道小型龙卷风",
+   "why": "命中叠风压，高频投掷武器收益最高",
+   "icon": "CalamityEntropyLegacy_GaleWristblades.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "暗影契约",
+   "mod": "CalamityEntropyLegacy",
+   "it": "ShadowPact",
+   "kind": "饰品",
+   "era": "全期",
+   "flow": "普攻",
+   "eff": "+N%盗贼伤害 禁用潜行条，并改为暗影条 暗影条会以恒定速度增长，充满时攻击会清空暗影条并发射一团追踪暗影球 暗影球击中后会生成一些暗影飞刀 暗影条不会为你提供伤害加成，且不会在未满时被消耗",
+   "why": "禁用潜行条改暗影条：潜伏贼绝对不要带",
+   "icon": "CalamityEntropyLegacy_ShadowPact.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "暗影斗篷",
+   "mod": "CalamityEntropyLegacy",
+   "it": "ShadowMantle",
+   "kind": "饰品",
+   "era": "全期",
+   "flow": "潜伏",
+   "eff": "根据移动速度增加潜行值恢复速度 按下N(N)键消耗所有潜行值向光标位置冲刺一段距离并斩击碰到的敌人 伤害取决于消耗的潜行值",
+   "why": "消耗全部潜行值冲刺斩击，躲大招兼爆发",
+   "icon": "CalamityEntropyLegacy_ShadowMantle.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "暗影披风",
+   "mod": "CalamityEntropyLegacy",
+   "it": "ShadeCloak",
+   "kind": "饰品",
+   "era": "全期",
+   "flow": "生存",
+   "eff": "使你冲刺时不会受到敌人的接触或弹幕伤害并增加冲刺距离 这个效果需要3秒冷却 装备在时装栏时仅提供视觉效果 一件虚空缔造的斗篷，能让使用者暂时的浸润到虚空中并穿过一切",
+   "why": "冲刺无敌帧，终灾 / 神吞躲弹幕",
+   "icon": "CalamityEntropyLegacy_ShadeCloak.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "神圣屏障",
+   "mod": "CalamityEntropyLegacy",
+   "it": "HolyMantle",
+   "kind": "饰品",
+   "era": "全期",
+   "flow": "生存",
+   "eff": "给予抵挡一次伤害的圣盾 该效果只会在玩家受到超过100点伤害时生效 该效果有150秒冷却时间 由神圣之地小怪掉落",
+   "why": "抵挡一次超过 100 点的伤害，防秒杀",
+   "icon": "CalamityEntropyLegacy_HolyMantle.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "虚寂之翼",
+   "mod": "CalamityEntropyLegacy",
+   "it": "WingsOfHush",
+   "kind": "饰品",
+   "era": "全期",
+   "flow": "机动",
+   "eff": "射出强力的虚空镭射和4发虚空矢",
+   "why": "虚寂之翼，飞行位",
+   "icon": "CalamityEntropyLegacy_WingsOfHush.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "星宙神赋",
+   "mod": "CalamityEntropyLegacy",
+   "it": "CosmicBlessing",
+   "kind": "饰品",
+   "era": "全期",
+   "flow": "生存",
+   "eff": "从背后快速射出死亡激光，造成弑神怒焰减益",
+   "why": "背后射出死亡激光，附带弑神怒焰",
+   "icon": "CalamityEntropyLegacy_CosmicBlessing.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "神谕卡组",
+   "mod": "CalamityEntropyLegacy",
+   "it": "OracleDeck",
+   "kind": "卡组",
+   "era": "全期",
+   "flow": "双",
+   "eff": "+N% 暴击率 +15% 移速 +N 最大生命值 +N 最大潜行值 -30% 魔力消耗 受到伤害降低5% +N 召唤栏 +N% 近战攻速 +100% 光照 装备后每隔五秒附近所有玩家受到20点治疗 你最多只会受到最大生命值一半的伤害",
+   "why": "神谕卡组：整合全部神谕卡，一件顶多栏",
+   "icon": "CalamityEntropyLegacy_OracleDeck.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "堕化卡组",
+   "mod": "CalamityEntropyLegacy",
+   "it": "TaintedDeck",
+   "kind": "卡组",
+   "era": "全期",
+   "flow": "普攻",
+   "eff": "盗贼弹幕获得追踪能力 攻击使敌人中蒙蔽debuff，减少其移动速度 攻击附带虚空之触减益 攻击时发射暗隐火焰 受到的伤害增加50% 每有一个召唤栏，+3%伤害 +30% 伤害 +20% 攻击速度 +16% 魔力消耗 -70% 再生速度 ",
+   "why": "盗贼弹幕获得追踪能力；代价是受伤 +50%，只给普攻流",
+   "icon": "CalamityEntropyLegacy_TaintedDeck.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "灵魂卡组",
+   "mod": "CalamityEntropyLegacy",
+   "it": "SoulDeck",
+   "kind": "卡组",
+   "era": "全期",
+   "flow": "潜伏",
+   "eff": "将大部分冷却减少N% 将所有debuff的时间减短N% 接触敌人碰撞箱时大幅增加生命再生，回复飞行时间并造成灵魂紊乱debuff 击中敌人有时候会迸发出灵魂，灵魂会飞向你并为你回血，提供临时护甲并回复魔力 增加N%飞行速度和N%飞行时间",
+   "why": "大量冷却缩减与减伤，攒条期容错最好",
+   "icon": "CalamityEntropyLegacy_SoulDeck.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "盔甲锻造站",
+   "mod": "CalamityEntropyLegacy",
+   "it": "ArmorReforgStation",
+   "kind": "系统",
+   "era": "全期",
+   "flow": "系统",
+   "eff": "用于重铸盔甲 它已被废除，虽仍能使用，但无法在正常流程内获取，转而使用一系列的词条物品以为盔甲加上词条",
+   "why": "本机 3.39 已废除：改用词条物品直接给护甲加词缀",
+   "icon": "CalamityEntropyLegacy_ArmorReforgStation.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "清刻之刃",
+   "mod": "CalamityEntropyLegacy",
+   "it": "PrefixClearKnife",
+   "kind": "系统",
+   "era": "全期",
+   "flow": "系统",
+   "eff": "用于清除护甲词条，会返还词条物品 在物品栏中右键盔甲物品",
+   "why": "清刻之刃：右键清除护甲词条并返还词条物品；刷词缀时配合自动重铸用",
+   "icon": "CalamityEntropyLegacy_PrefixClearKnife.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "虚渺矿",
+   "mod": "CalamityEntropyLegacy",
+   "it": "VoidOre",
+   "kind": "材料",
+   "era": "全期",
+   "flow": "材料",
+   "eff": "虚空渗透而产生的不稳定物质",
+   "why": "灾熵虚空线基础矿，进度材料",
+   "icon": "CalamityEntropyLegacy_VoidOre.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "虚渺锭",
+   "mod": "CalamityEntropyLegacy",
+   "it": "VoidBar",
+   "kind": "材料",
+   "era": "全期",
+   "flow": "材料",
+   "eff": "紧密的一团虚空",
+   "why": "虚渺锭，灾熵装备合成材料",
+   "icon": "CalamityEntropyLegacy_VoidBar.png",
+   "group": "灾熵 · 饰品与系统"
+  },
+  {
+   "cn": "神谕卡片『智慧』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "WisdomCard",
+   "kind": "卡牌",
+   "era": "前中期",
+   "flow": "通用",
+   "eff": "-[COST]%魔力消耗",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_WisdomCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "神谕卡片『克己』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "TemperanceCard",
+   "kind": "卡牌",
+   "era": "前中期",
+   "flow": "通用",
+   "eff": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑（本机本地化未提供有效说明）",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_TemperanceCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "神谕卡片『光芒』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "RadianceCard",
+   "kind": "卡牌",
+   "era": "前中期",
+   "flow": "通用",
+   "eff": "+N%生命恢复",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_RadianceCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "神谕卡片『都市』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "MetropolisCard",
+   "kind": "卡牌",
+   "era": "前中期",
+   "flow": "潜伏",
+   "eff": "+10 最大潜行值",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_MetropolisCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "神谕卡片『启迪』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "InspirationCard",
+   "kind": "卡牌",
+   "era": "前中期",
+   "flow": "通用",
+   "eff": "+20%移动速度",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_InspirationCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "神谕卡片『实体』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "EntityCard",
+   "kind": "卡牌",
+   "era": "前中期",
+   "flow": "通用",
+   "eff": "+10% 近战攻击速度",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_EntityCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "神谕卡片『坚忍』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "EnduranceCard",
+   "kind": "卡牌",
+   "era": "前中期",
+   "flow": "双",
+   "eff": "-5%受到的伤害",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_EnduranceCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "神谕卡片『辉煌』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "BrillianceCard",
+   "kind": "卡牌",
+   "era": "前中期",
+   "flow": "通用",
+   "eff": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑（本机本地化未提供有效说明）",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_BrillianceCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "神谕卡片『灵光』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "AuraCard",
+   "kind": "卡牌",
+   "era": "前中期",
+   "flow": "双",
+   "eff": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑（本机本地化未提供有效说明）",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_AuraCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "灵魂卡片『魂歌』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "RequiemCard",
+   "kind": "卡牌",
+   "era": "后期",
+   "flow": "生存",
+   "eff": "将大部分冷却减少N%  （冷却缩减如哀歌般流淌）",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_RequiemCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "灵魂卡片『怨念』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "GrudgeCard",
+   "kind": "卡牌",
+   "era": "后期",
+   "flow": "生存",
+   "eff": "击中敌人有时候会迸发出灵魂，灵魂会飞向你并为你回血并提供临时护甲  （怨灵缠身，反哺生机）",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_GrudgeCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "灵魂卡片『幽冥』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "ObscureCard",
+   "kind": "卡牌",
+   "era": "后期",
+   "flow": "生存",
+   "eff": "接触敌人碰撞箱时大幅增加生命再生，回复飞行时间并造成灵魂紊乱减益  （近敌愈伤，幽冥蚀敌）",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_ObscureCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "灵魂卡片『净化』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "PurificationCard",
+   "kind": "卡牌",
+   "era": "后期",
+   "flow": "生存",
+   "eff": "将所有减益的时间减短N%  （净化减益，焚尽污秽）",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_PurificationCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "灵魂卡片『低语』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "WisperCard",
+   "kind": "卡牌",
+   "era": "后期",
+   "flow": "生存",
+   "eff": "延长N%的无敌时间  （耳畔低语,遁入永恒）",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_WisperCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "灵魂卡片『悲恸』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "MourningCard",
+   "kind": "卡牌",
+   "era": "后期",
+   "flow": "双",
+   "eff": "当护甲、伤害、暴击率、伤害减免、生命恢复属性下降时，减缓属性减少的速度  （悲痛缠身，不再畏惧）",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_MourningCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "灵魂卡片『靛蓝』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "IndigoCard",
+   "kind": "卡牌",
+   "era": "后期",
+   "flow": "通用",
+   "eff": "增加N%飞行速度和N飞行时间  （靛色魂影，加速翱翔）",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_IndigoCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "灵魂卡片『幽怨』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "BitternessCard",
+   "kind": "卡牌",
+   "era": "后期",
+   "flow": "双",
+   "eff": "生命值越低，减伤越高，生命值越高，伤害越高 最多增加N%伤害和N%减伤  （血低则韧，血满则狂）",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_BitternessCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "灵魂卡片『噬魂』",
+   "mod": "CalamityEntropyLegacy",
+   "it": "DevouringCard",
+   "kind": "卡牌",
+   "era": "后期",
+   "flow": "生存",
+   "eff": "攻击无视目标N%的护甲  （恶灵啃食敌人护甲）",
+   "why": "神谕卡 / 灵魂卡：凑齐后合成对应卡组，一件顶多栏；单卡过渡期按流派挑",
+   "icon": "CalamityEntropyLegacy_DevouringCard.png",
+   "group": "灾熵 · 卡牌系统"
+  },
+  {
+   "cn": "虚影潜袭盔",
+   "mod": "CalamityEntropyLegacy",
+   "it": "VoidFaquirLurkerMask",
+   "kind": "套装",
+   "era": "后期",
+   "flow": "双",
+   "eff": "+25% 盗贼伤害 +25% 盗贼暴击率",
+   "why": "虚影潜袭盔：+25% 盗贼伤害 / +25% 盗贼暴击，灾熵盗贼头",
+   "icon": "CalamityEntropyLegacy_VoidFaquirLurkerMask.png",
+   "group": "灾熵 · 套装"
+  },
+  {
+   "cn": "虚空行者胸甲",
+   "mod": "CalamityEntropyLegacy",
+   "it": "VoidFaquirBodyArmor",
+   "kind": "套装",
+   "era": "后期",
+   "flow": "双",
+   "eff": "+10% 伤害 +5% 暴击率 +5 护甲穿透",
+   "why": "虚空行者胸甲：+10% 伤害 / +5% 暴击 / +5 护甲穿透",
+   "icon": "CalamityEntropyLegacy_VoidFaquirBodyArmor.png",
+   "group": "灾熵 · 套装"
+  },
+  {
+   "cn": "噬虚者头盔",
+   "mod": "CalamityEntropyLegacy",
+   "it": "VoidEaterHelmet",
+   "kind": "套装",
+   "era": "后期",
+   "flow": "双",
+   "eff": "增加12%伤害和暴击率",
+   "why": "噬虚者套装头：+12% 伤害与暴击",
+   "icon": "CalamityEntropyLegacy_VoidEaterHelmet.png",
+   "group": "灾熵 · 套装"
+  },
+  {
+   "cn": "噬虚者护甲",
+   "mod": "CalamityEntropyLegacy",
+   "it": "VoidEaterBodyArmor",
+   "kind": "套装",
+   "era": "后期",
+   "flow": "双",
+   "eff": "增加12%伤害",
+   "why": "噬虚者套装身：+12% 伤害",
+   "icon": "CalamityEntropyLegacy_VoidEaterBodyArmor.png",
+   "group": "灾熵 · 套装"
+  },
+  {
+   "cn": "混沌头盔",
+   "mod": "CalamityEntropyLegacy",
+   "it": "ChaoticHelmet",
+   "kind": "套装",
+   "era": "后期",
+   "flow": "双",
+   "eff": "增加8%伤害和1最大仆从栏位",
+   "why": "混沌套装头：+8% 伤害与 1 仆从栏，联机可与其他套装连接",
+   "icon": "CalamityEntropyLegacy_ChaoticHelmet.png",
+   "group": "灾熵 · 套装"
+  },
+  {
+   "cn": "混沌护甲",
+   "mod": "CalamityEntropyLegacy",
+   "it": "ChaoticBodyArmor",
+   "kind": "套装",
+   "era": "后期",
+   "flow": "生存",
+   "eff": "增加4HP；s自然生命再生 增加10%伤害减免和1最大仆从栏位",
+   "why": "混沌套装身：生命再生 / 减伤 / 仆从栏",
+   "icon": "CalamityEntropyLegacy_ChaoticBodyArmor.png",
+   "group": "灾熵 · 套装"
+  },
+  {
+   "cn": "灼烬头盔",
+   "mod": "CalamityEntropyLegacy",
+   "it": "SmolderingHelmet",
+   "kind": "套装",
+   "era": "后期",
+   "flow": "潜伏",
+   "eff": "+8%伤害 +5%暴击率",
+   "why": "灼烬套装：套装效果 +80 点潜行值，潜伏流可用",
+   "icon": "CalamityEntropyLegacy_SmolderingHelmet.png",
+   "group": "灾熵 · 套装"
+  },
+  {
+   "cn": "渊洋神迹头盔",
+   "mod": "CalamityEntropyLegacy",
+   "it": "MariviniumHelmet",
+   "kind": "套装",
+   "era": "后期",
+   "flow": "潜伏",
+   "eff": "增加20%伤害和10%暴击率 增加20%近战攻速 增加200点最大生命值和最大魔力值",
+   "why": "马里维尼姆套装：+135 点潜行值，潜伏攻击触发水爆炸",
+   "icon": "CalamityEntropyLegacy_MariviniumHelmet.png",
+   "group": "灾熵 · 套装"
+  },
+  {
+   "cn": "钨钢炸药包",
+   "mod": "CatalystMod",
+   "it": "WulfrumSatchelCharge",
+   "kind": "武器",
+   "era": "前期",
+   "flow": "潜伏",
+   "eff": "潜伏攻击命中会摧毁大量方块",
+   "why": "灾劫唯一前期盗贼武器，潜伏攻击可炸开大量方块",
+   "icon": "CatalystMod_WulfrumSatchelCharge.png",
+   "group": "灾劫 · 盗贼装备"
+  },
+  {
+   "cn": "凝旋星刃",
+   "mod": "CatalystMod",
+   "it": "InterstellarVolution",
+   "kind": "武器",
+   "era": "月总前",
+   "flow": "潜伏",
+   "eff": "爆炸出追踪的裂星史莱姆 潜伏攻击产生的史莱姆会发射激光",
+   "why": "凝旋星刃：潜伏攻击产生的史莱姆会发射激光，潜伏流优先",
+   "icon": "CatalystMod_InterstellarVolution.png",
+   "group": "灾劫 · 盗贼装备"
+  },
+  {
+   "cn": "异宇星凝头套",
+   "mod": "CatalystMod",
+   "it": "IntergelacticHeadRogue",
+   "kind": "套装",
+   "era": "月总前",
+   "flow": "双",
+   "eff": "增加22%盗贼伤害和盗贼暴击率 增加12%伤害减免",
+   "why": "异宇星凝头套：+22% 盗贼伤害 / +22% 盗贼暴击 / 12% 减伤",
+   "icon": "CatalystMod_IntergelacticHeadRogue.png",
+   "group": "灾劫 · 盗贼装备"
+  },
+  {
+   "cn": "异宇星凝胸甲",
+   "mod": "CatalystMod",
+   "it": "IntergelacticBreastplate",
+   "kind": "套装",
+   "era": "月总前",
+   "flow": "双",
+   "eff": "使你免疫星辉瘟疫和某些降低防御力的减益",
+   "why": "异宇星凝胸甲：免疫星辉瘟疫与部分降防减益",
+   "icon": "CatalystMod_IntergelacticBreastplate.png",
+   "group": "灾劫 · 盗贼装备"
+  },
+  {
+   "cn": "异宇星凝护胫",
+   "mod": "CatalystMod",
+   "it": "IntergelacticGreaves",
+   "kind": "套装",
+   "era": "月总前",
+   "flow": "双",
+   "eff": "增加20%移动速度 提高跳跃速度，提高摔落伤害抗性",
+   "why": "异宇星凝护胫：+20% 移速与跳跃，跑道战好用",
+   "icon": "CatalystMod_IntergelacticGreaves.png",
+   "group": "灾劫 · 盗贼装备"
+  },
+  {
+   "cn": "凝涌星核",
+   "mod": "CatalystMod",
+   "it": "InfluxCluster",
+   "kind": "饰品",
+   "era": "月总前",
+   "flow": "双",
+   "eff": "凝涌星核：灾劫唯一的独立饰品位（本机本地化未提供有效说明）",
+   "why": "凝涌星核：灾劫唯一的独立饰品位",
+   "icon": "CatalystMod_InfluxCluster.png",
+   "group": "灾劫 · 盗贼装备"
+  },
+  {
+   "cn": "辉恒星矿",
+   "mod": "CatalystMod",
+   "it": "MetanovaOre",
+   "kind": "材料",
+   "era": "月总前",
+   "flow": "材料",
+   "eff": "辉恒星矿：末世星史莱姆后地下生成",
+   "why": "辉恒星矿：末世星史莱姆后地下生成",
+   "icon": "CatalystMod_MetanovaOre.png",
+   "group": "灾劫 · 盗贼装备"
+  },
+  {
+   "cn": "辉恒星锭",
+   "mod": "CatalystMod",
+   "it": "MetanovaBar",
+   "kind": "材料",
+   "era": "月总前",
+   "flow": "材料",
+   "eff": "它的内部有一整个压缩的宇宙",
+   "why": "辉恒星锭：越阶套装与武器的核心材料，月总后召唤物失效",
+   "icon": "CatalystMod_MetanovaBar.png",
+   "group": "灾劫 · 盗贼装备"
+  },
+  {
+   "cn": "星辉发讯器",
+   "mod": "CatalystMod",
+   "it": "AstralCommunicator",
+   "kind": "系统",
+   "era": "月总前",
+   "flow": "系统",
+   "eff": "在星辉瘟疫使用，召唤末世星史莱姆 若你在尚未击败末世星史莱姆时就杀死了月球领主，本物品将失效",
+   "why": "末世星史莱姆召唤物，月总前限时",
+   "icon": "CatalystMod_AstralCommunicator.png",
+   "group": "灾劫 · 盗贼装备"
+  },
+  {
+   "cn": "旧神星镰",
+   "mod": "CatalystMod",
+   "it": "ScytheoftheAbandonedGod",
+   "kind": "武器",
+   "era": "月总前",
+   "flow": "通用",
+   "eff": "旋转，同时召唤出几个追踪凝胶球；凝胶球会逐渐停下，最终释放出异界惊雷 右键攻击以向光标位置冲刺",
+   "why": "旧神星镰：本机本地化标为 Typeless（无职业），非盗贼专属，仅作收藏",
+   "icon": "CatalystMod_ScytheoftheAbandonedGod.png",
+   "group": "灾劫 · 盗贼装备"
+  },
+  {
+   "cn": "盗贼萃取器（虚荣装饰）",
+   "mod": "CalValEX",
+   "it": "TheRogueExtractor",
+   "kind": "外观",
+   "era": "全期",
+   "flow": "外观",
+   "eff": "盗贼主题装饰物，不提供任何战斗属性（本机汉化未收录，按内部名直译）",
+   "why": "盗贼主题装饰物，不提供任何战斗属性（本机汉化未收录，按内部名直译）",
+   "icon": "CalValEX_TheRogueExtractor.png",
+   "group": "虚荣 · 外观件"
+  },
+  {
+   "cn": "军械库士兵头盔",
+   "mod": "CalValEX",
+   "it": "DraedonHelmet",
+   "kind": "外观",
+   "era": "全期",
+   "flow": "外观",
+   "eff": "根据所持有物品的伤害类型而改变外观 目前很不稳定……",
+   "why": "外观随所持武器伤害类型变化，纯时装不进配装",
+   "icon": "CalValEX_DraedonHelmet.png",
+   "group": "虚荣 · 外观件"
+  },
+  {
+   "cn": "颠茄之灵斗篷",
+   "mod": "CalValEX",
+   "it": "BelladonnaCloak",
+   "kind": "外观",
+   "era": "全期",
+   "flow": "外观",
+   "eff": "这件斗篷是最新款，即时尚又纯天然",
+   "why": "时装斗篷，纯外观",
+   "icon": "CalValEX_BelladonnaCloak.png",
+   "group": "虚荣 · 外观件"
+  },
+  {
+   "cn": "天蓝羽翼",
+   "mod": "CalValEX",
+   "it": "AeroWings",
+   "kind": "外观",
+   "era": "全期",
+   "flow": "外观",
+   "eff": "水平飞行速度: 1 加速倍率: 1 飞行时间: 32",
+   "why": "虚荣羽翼，外观 / 飞行位，不提供盗贼属性",
+   "icon": "CalValEX_AeroWings.png",
+   "group": "虚荣 · 外观件"
+  },
+  {
+   "cn": "圣金源车钥匙",
+   "mod": "CalValEX",
+   "it": "AuricCarKey",
+   "kind": "外观",
+   "era": "全期",
+   "flow": "外观",
+   "eff": "召唤可骑乘的圣金源小汽车 当附近有BOSS存活时，大幅度降低玩家的伤害与生命回复速度",
+   "why": "坐骑钥匙；注意 Boss 战会降低伤害与回复，别带着打 Boss",
+   "icon": "CalValEX_AuricCarKey.png",
+   "group": "虚荣 · 外观件"
+  }
+ ],
+ "stage": [
+  {
+   "spam": [
+    "紫晶飞盘",
+    "钨钢炸药包",
+    "疾风腕刺"
+   ],
+   "stealth": [
+    "钨钢炸药包",
+    "幽影护符",
+    "神谕卡片『都市』"
+   ]
+  },
+  {
+   "spam": [
+    "预言飞刀",
+    "疾风腕刺"
+   ],
+   "stealth": [
+    "幽影护符",
+    "神谕卡片『都市』"
+   ]
+  },
+  {
+   "spam": [
+    "魔晶刺",
+    "余烬石锥"
+   ],
+   "stealth": [
+    "蚀之窃贼怀表",
+    "暗影斗篷"
+   ]
+  },
+  {
+   "spam": [
+    "幻光石板",
+    "虚妄切裂者",
+    "暗影契约"
+   ],
+   "stealth": [
+    "蚀之窃贼怀表",
+    "暗影斗篷"
+   ]
+  },
+  {
+   "spam": [
+    "喵喵炸弹",
+    "焦灼旋刃"
+   ],
+   "stealth": [
+    "暗影斗篷",
+    "神谕卡片『灵光』"
+   ]
+  },
+  {
+   "spam": [
+    "焦灼旋刃",
+    "疾风腕刺"
+   ],
+   "stealth": [
+    "幽影护符",
+    "神谕卡片『都市』"
+   ]
+  },
+  {
+   "spam": [
+    "蓝晶破浪",
+    "炙炎轮刃"
+   ],
+   "stealth": [
+    "圣辉之枪",
+    "神谕卡片『都市』"
+   ]
+  },
+  {
+   "spam": [
+    "霜蓝轮刃",
+    "符文轮刃"
+   ],
+   "stealth": [
+    "冥海穿刺",
+    "神谕卡片『灵光』"
+   ]
+  },
+  {
+   "spam": [
+    "耀目轮刃",
+    "光耀轮刃"
+   ],
+   "stealth": [
+    "天穹之澈",
+    "神谕卡组"
+   ]
+  },
+  {
+   "spam": [
+    "阿萨福勒轮刃",
+    "噬宙轮刃"
+   ],
+   "stealth": [
+    "苍穹坠影",
+    "神谕卡组"
+   ]
+  },
+  {
+   "spam": [
+    "异宇星凝头套",
+    "凝旋星刃",
+    "辉恒星锭"
+   ],
+   "stealth": [
+    "异宇星凝头套",
+    "凝旋星刃",
+    "辉恒星锭"
+   ]
+  },
+  {
+   "spam": [
+    "裂界轮刃",
+    "堕化卡组"
+   ],
+   "stealth": [
+    "沉默",
+    "灵魂卡组"
+   ]
+  },
+  {
+   "spam": [
+    "阿萨福勒轻机枪",
+    "堕化卡组"
+   ],
+   "stealth": [
+    "苍茫长镰",
+    "灵魂卡组"
+   ]
+  },
+  {
+   "spam": [
+    "虚影潜袭盔",
+    "疾风腕刺"
+   ],
+   "stealth": [
+    "虚影潜袭盔",
+    "虚寂之翼"
+   ]
+  },
+  {
+   "spam": [
+    "始与末",
+    "噬虚者头盔"
+   ],
+   "stealth": [
+    "启示录",
+    "虚影潜袭盔"
+   ]
+  },
+  {
+   "spam": [
+    "永渊环葬",
+    "堕化卡组"
+   ],
+   "stealth": [
+    "启示录",
+    "灵魂卡组"
+   ]
+  },
+  {
+   "spam": [
+    "永渊环葬",
+    "噬宙轮刃"
+   ],
+   "stealth": [
+    "启示录",
+    "灵魂卡组"
+   ]
+  },
+  {
+   "spam": [
+    "永渊环葬",
+    "阿萨福勒压力统镰"
+   ],
+   "stealth": [
+    "启示录",
+    "永渊环葬"
+   ]
+  }
+ ]
+}

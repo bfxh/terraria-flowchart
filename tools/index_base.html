@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灾厄盗贼 · 双流派全流程配装</title>
+<style>
+:root{
+  --bg:#f5f6fa; --card:#ffffff; --line:#e3e6ef; --text:#1b2130; --muted:#69728a;
+  --spam:#c9452f; --spam-bg:#fff2ef; --stealth:#5b46c8; --stealth-bg:#f2efff;
+  --accent:#1d6f8b; --accent-bg:#eaf5f8; --gold:#b47a12; --shadow:0 2px 10px rgba(28,36,60,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "Microsoft YaHei","PingFang SC",-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.topin{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:16px;letter-spacing:.5px;white-space:nowrap}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:11px;letter-spacing:0}
+nav.links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+nav.links a{color:var(--muted)}
+nav.links a:hover{color:var(--accent)}
+.hero{background:linear-gradient(120deg,#eef3f8,#f6f1fb 60%,#fdf4ec);border-bottom:1px solid var(--line);padding:34px 0 26px}
+.hero-grid{display:grid;grid-template-columns:1fr 240px;gap:28px;align-items:center}
+h1{margin:0 0 8px;font-size:31px;line-height:1.25}
+.sub{color:var(--muted);margin:0 0 16px;max-width:820px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:12px;color:#3c455c}
+.chip b{color:var(--accent)}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:104px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:22px;line-height:1.2}
+.kpi span{font-size:11px;color:var(--muted)}
+.hero-art{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.hero-art img{width:68px;height:68px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid var(--line);padding:4px;image-rendering:pixelated}
+section{padding:30px 0 8px}
+h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2 .no{font-size:12px;color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px;font-weight:700}
+.desc{color:var(--muted);margin:0 0 16px;font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.btn{border:1px solid var(--line);background:#fff;color:#414a60;border-radius:8px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.spam.on{background:var(--spam);border-color:var(--spam)}
+.btn.stealth.on{background:var(--stealth);border-color:var(--stealth)}
+input[type=search],input[type=text]{border:1px solid var(--line);border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;outline:none;background:#fff;color:var(--text)}
+input:focus{border-color:var(--accent)}
+.sep{flex:1}
+.hint{font-size:12px;color:var(--muted)}
+/* mods */
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;gap:10px;align-items:flex-start;box-shadow:var(--shadow)}
+.mod img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated;background:#f0f2f7;border-radius:9px;padding:3px;flex:none}
+.mod .n{font-weight:700;font-size:13px;line-height:1.3}
+.mod .id{font-size:10px;color:#98a0b3;font-family:Consolas,monospace;word-break:break-all;line-height:1.3}
+.mod .v{font-size:10px;color:var(--accent);margin-top:2px}
+.mod .d{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.45}
+.tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
+.t-core{background:#fdecec;color:#b5342a}.t-ext{background:#eaf5f8;color:#1d6f8b}.t-link{background:#fff2d9;color:#9a6600}
+.t-cn{background:#eef0ff;color:#4b46a8}.t-lib{background:#f0f0f4;color:#616780}.t-tool{background:#eaf7ee;color:#2a7c46}
+/* table */
+.tablebox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:#eef1f8;color:#37405a;font-size:13px}
+thead th.c1{color:var(--spam)}thead th.c2{color:var(--stealth)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#fafbfe}
+td.attr{font-weight:600;width:22%}
+.hot{color:#c0392b;font-weight:700}
+.good{color:#1c7a45}.meh{color:#9a6b12}.bad{color:#9aa1b0}
+.orig{margin-top:12px}
+.orig img{width:100%;max-width:900px;border:1px solid var(--line);border-radius:10px;display:block}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:10px}
+summary{cursor:pointer;font-size:13px;color:var(--accent);font-weight:600}
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rule{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px;box-shadow:var(--shadow)}
+.rule h3{margin:0 0 6px;font-size:15px}
+.rule p{margin:0;font-size:12.5px;color:#4a5368}
+.rule.s{border-left-color:var(--spam)}.rule.t{border-left-color:var(--stealth)}
+/* stages */
+.erabar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.stage{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
+.stage-head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(90deg,#f8fafd,#fff);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stage-no{font:700 12px Consolas,monospace;color:#fff;background:var(--accent);border-radius:7px;padding:3px 8px}
+.stage-title{font-weight:800;font-size:16px}
+.stage-trigger{font-size:12px;color:var(--muted)}
+.era-pill{font-size:11px;padding:2px 8px;border-radius:99px;background:#eef1f8;color:#4c5670}
+.stage-head .done{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none}
+.cols{display:grid;grid-template-columns:1fr 1fr}
+.cols.spam,.cols.stealth{grid-template-columns:1fr}
+.hide-tips .tip{display:none}
+.build{padding:15px 17px;border-right:1px solid var(--line)}
+.build:last-child{border-right:0}
+.build.spam{background:linear-gradient(180deg,var(--spam-bg),#fff 130px)}
+.build.stealth{background:linear-gradient(180deg,var(--stealth-bg),#fff 130px)}
+.build h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.build.spam h4{color:var(--spam)}.build.stealth h4{color:var(--stealth)}
+.badge{font-size:10px;background:#fff;border:1px solid currentColor;border-radius:99px;padding:1px 7px;font-weight:600}
+.row{display:flex;gap:9px;margin-bottom:9px;font-size:13px;align-items:flex-start}
+.row .k{flex:none;width:52px;color:var(--muted);font-size:12px;padding-top:2px}
+.row .v{flex:1;line-height:1.7}
+.item{display:inline-block;background:#fff;border:1px solid #e1e5ef;border-radius:6px;padding:1px 7px;margin:0 4px 4px 0;font-size:12px;color:#2b3346}
+.item.main{font-weight:700;border-color:currentColor}
+.build.spam .item.main{color:var(--spam);border-color:#e9b4aa}
+.build.stealth .item.main{color:var(--stealth);border-color:#c3b9ef}
+.tip{margin-top:9px;padding:8px 10px;background:rgba(255,255,255,.8);border:1px dashed var(--line);border-radius:8px;font-size:12px;color:#4a5368}
+.cross{padding:10px 16px;border-top:1px solid var(--line);background:#fbfcfe;display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap}
+.cross-tag{font-size:11px;font-weight:700;color:var(--accent);white-space:nowrap;padding-top:2px}
+.cross-item{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:#4a5368;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 9px;max-width:100%}
+.cross-item img{width:19px;height:19px;image-rendering:pixelated;flex:none}
+.copybtn{border:0;background:transparent;color:var(--accent);font-size:11px;cursor:pointer;padding:0}
+/* cross mod cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:15px;display:flex;gap:8px;align-items:center}
+.card img{width:34px;height:34px;image-rendering:pixelated;border-radius:7px;background:#f0f2f7;padding:2px}
+.card ul{margin:0;padding-left:18px;font-size:12.5px;color:#4a5368}
+.card li{margin-bottom:5px}
+.note{background:#fff8e8;border:1px solid #f0dfb6;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#6a5320;margin-top:14px}
+footer{padding:24px 0 40px;color:var(--muted);font-size:12px}
+footer a{word-break:break-all}
+.small{font-size:12px;color:var(--muted)}
+.hide{display:none!important}
+/* 环境版本 + 流程图双线 */
+.envbar{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}
+.envbar span{background:#eef2ff;border:1px solid #dbe3ff;color:#3b4a86;border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:600}
+.envbar b{color:#1e3a8a}
+.line-note{background:#f6f8fc;border:1px solid var(--line);border-left:3px solid #6b7fd7;border-radius:8px;padding:9px 13px;font-size:12.5px;color:#3c455c;margin:0 0 14px;line-height:1.6}
+/* 辅助 Mod / Bug 登记 */
+.aux-group{margin:18px 0 22px;border-left:3px solid #cbd5e1;padding-left:12px}
+.aux-group.g-warn{border-left-color:#d97706}.aux-group.g-info{border-left-color:#2563eb}.aux-group.g-mute{border-left-color:#94a3b8}
+.aux-group h3{font-size:15px;margin:0 0 5px}
+.aux-group .aux-desc{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.aux-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:9px}
+.aux-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;gap:9px;align-items:flex-start;box-shadow:var(--shadow)}
+.aux-item img{width:26px;height:26px;object-fit:contain;image-rendering:pixelated;flex:none}
+.aux-item .ai-n{font-size:13px;font-weight:700;color:#20293d}
+.aux-item .ai-v{font-size:10.5px;color:#b45309;font-weight:700;background:#fff7ed;border:1px solid #fed7aa;border-radius:5px;padding:1px 6px;margin-left:5px;white-space:nowrap}
+.aux-item .ai-w{font-size:11.5px;color:#5b6579;margin-top:4px;line-height:1.55}
+.bugbox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.bugbox table{border-collapse:collapse;width:100%;min-width:960px;font-size:12px}
+.bugbox th{background:#f3f5fa;text-align:left;padding:9px 10px;font-size:11.5px;color:#414b60;border-bottom:1px solid var(--line);white-space:nowrap}
+.bugbox td{padding:9px 10px;border-bottom:1px solid #eef0f5;vertical-align:top;line-height:1.6;color:#3c455c}
+.bugbox tr:last-child td{border-bottom:0}
+.bug-id{font-weight:800;color:#1e3a8a;white-space:nowrap}
+.bug-v{font-weight:700;color:#b45309;white-space:nowrap}
+.pill{display:inline-block;border-radius:99px;padding:2px 8px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.pill.fixed{background:#e8f5ee;color:#1b7a4b}.pill.live{background:#fdeaea;color:#b42318}.pill.old{background:#eef1f6;color:#5b6579}.pill.unver{background:#fff5e6;color:#a15c00}.pill.mech{background:#eaf0ff;color:#2c4bb5}
+.bug-name{font-weight:700;color:#20293d}
+.verify{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:14px}
+.verify ol{margin:6px 0 0;padding-left:20px;font-size:12.5px;color:#4a5368}.verify li{margin-bottom:5px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-art{justify-content:flex-start}.cols{grid-template-columns:1fr}.build{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:700px){.aux-list{grid-template-columns:1fr}}
+@media print{header.top,.toolbar,.erabar,.copybtn{display:none}.stage{break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="topin">
+  <div class="brand">泰拉瑞亚流程图 · 灾厄盗贼双流派配装<small>Mod 线 / 原版线 · 基于本机已启用 Mod 清单生成 · 2026-11-10</small></div>
+  <nav class="links">
+   <a href="#mods">启用 Mod</a><a href="#stats">属性对照</a><a href="#rules">核心规则</a><a href="#flow">流程配装</a><a href="#cross">联动怎么吃</a><a href="#prefix">词缀速查</a><a href="#src">来源</a><a href="#aux">辅助 / Bug</a>
+  </nav>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <h1>盗贼全流程 · 普攻贼 / 潜伏贼 双套配装</h1>
+   <p class="sub">按你截图里的两列属性加成逻辑，把「普攻贼」和「潜伏贼」从开荒一路拆到 Boss Rush。每阶段给出套装、武器、饰品、词缀、药水与打法，并标注法狗联动、灾劫、灾熵在你这套 Mod 组合里的介入时点。</p>
+   <div class="envbar" id="envBar"></div>
+   <div class="line-note"><b>流程图分两条线，互不混用：</b><b>Mod 线</b>（本页 · 已实现）以灾厄 2.2.4 为基准，34 个已启用 Mod 全程参与，18 阶段 × 普攻贼 / 潜伏贼双套配装；<b>原版线</b>（规划中）只按 Terraria 1.4.4.9 本体进度走，不含任何 Mod 装备，沿用同一套卡片布局单独出图。两条线各自锁自己的版本号。</div>
+   <div class="chips" id="versionChips"></div>
+   <div class="kpis">
+    <div class="kpi"><b>34</b><span>已启用 Mod</span></div>
+    <div class="kpi"><b>18</b><span>配装阶段</span></div>
+    <div class="kpi"><b>2</b><span>完整流派</span></div>
+    <div class="kpi"><b>4</b><span>大型内容 Mod</span></div>
+   </div>
+  </div>
+  <div class="hero-art" id="heroArt"></div>
+ </div>
+</div>
+
+<div class="wrap">
+
+<section id="mods">
+ <h2><span class="no">01</span>你当前启用的 Mod 与版本</h2>
+ <p class="desc">读取自 <code>Documents/My Games/Terraria/tModLoader/Mods/enabled.json</code>；图标全部从本地 .tmod 包内提取，网页离线可用。点击分类筛选。</p>
+ <div class="toolbar" id="modToolbar"></div>
+ <div class="modgrid" id="modGrid"></div>
+</section>
+
+<section id="stats">
+ <h2><span class="no">02</span>盗贼各属性加成影响（你的图 → 可执行结论）</h2>
+ <p class="desc">原表格重排为可复制文字版；结论按图照抄，再补上配装时该怎么做。</p>
+ <div class="tablebox"><table>
+  <thead><tr><th>属性</th><th class="c1">普攻贼</th><th class="c2">潜伏贼</th><th>配装动作</th></tr></thead>
+  <tbody>
+   <tr><td class="attr">加算伤害加成</td><td class="good">有用</td><td class="bad">几乎没用</td><td>潜伏流别为 +X% 伤害去占饰品栏；普攻流可吃满（盗贼徽章、毁灭者徽章、猎魂鲨齿项链）。</td></tr>
+   <tr><td class="attr">暴击率加成</td><td class="hot">很有用</td><td class="hot">很有用</td><td>两流派都优先幸运前缀，暴击 100% 前不换。</td></tr>
+   <tr><td class="attr">乘算伤害加成</td><td class="hot">很有用</td><td class="hot">很有用</td><td>怒气 / 肾上腺素 / 双条增伤这类乘区永远优先。</td></tr>
+   <tr><td class="attr">盔甲穿透</td><td class="meh">低面板武器有用</td><td class="bad">几乎没用</td><td>鲨牙项链、卢克索的礼物给前期低面板普攻武器；潜伏流不用堆。</td></tr>
+   <tr><td class="attr">潜伏值</td><td class="bad">完全没用</td><td class="hot">很有用</td><td>潜伏流只带一件加潜伏值的饰品（寂静刀鞘 → 虚空掠夺者），叠多件负收益。</td></tr>
+   <tr><td class="attr">潜行值恢复速度</td><td class="bad">完全没用</td><td class="meh">有用但不要叠太多</td><td>寂静前缀只作幸运之后的次选；回复越快单次潜伏伤害越低。</td></tr>
+   <tr><td class="attr">盗贼攻速</td><td class="hot">很有用</td><td class="bad">几乎没用</td><td>普攻流用化境 / 鲁莽手套；潜伏流攻速反而降低潜伏伤害，用神级 / 无情。</td></tr>
+   <tr><td class="attr">盗贼弹幕速度</td><td>取决于武器</td><td>取决于武器</td><td>回旋镖、飞盘、投矛类吃弹速；追踪类不吃。</td></tr>
+   <tr><td class="attr hot">饰品前缀</td><td class="hot">幸运 &gt; 险恶</td><td class="hot">幸运 &gt; 寂静 &gt;&gt; 险恶</td><td>暴击满后：普攻换险恶 / 护佑；潜伏换寂静 / 护佑。</td></tr>
+  </tbody>
+ </table></div>
+ <details class="orig"><summary>查看你发来的原图（本地副本）</summary><img src="assets/rogue-stat-table.jpg" alt="盗贼各属性加成影响 原图"></details>
+</section>
+
+<section id="rules">
+ <h2><span class="no">03</span>开打前必须知道的核心规则</h2>
+ <p class="desc">这些规则决定两套配装为什么不一样。</p>
+ <div class="rules">
+  <div class="rule"><h3>潜行条机制</h3><p>穿盗贼套才有潜行条。静止约 2 秒、移动约 4 秒回满；满条攻击＝潜伏攻击，伤害与武器特殊效果大幅提升，攻击后清空。潜伏上限 50–130，随套装与饰品变化。</p></div>
+  <div class="rule s"><h3>普攻贼输出逻辑</h3><p>无视潜行条持续投掷，吃攻速、加算伤害、暴击。饰品走「直接增伤 + 攻速」，武器前缀走化境（+15% 伤 / +10% 速 / +5% 暴）。</p></div>
+  <div class="rule t"><h3>潜伏贼输出逻辑</h3><p>攒条 → 一发潜伏爆发。吃暴击、潜伏值、乘区；不吃加算伤害与攻速。武器使用时间越短潜伏伤害越低，所以别堆攻速，前缀选神级 / 无情。</p></div>
+  <div class="rule"><h3>降低潜伏消耗的三件套</h3><p>欺诈硬币（90%）、毁灭勋章（75%）、暗物质剑鞘 / 日蚀魔镜（50%）。只消耗半条，是后期连续潜伏的核心。</p></div>
+  <div class="rule"><h3>二连潜伏（进阶）</h3><p>武器 usetime 为 17 或 17 的倍数 + 盗贼攻速 −15%（精准手套 / 泰坦之心套），配合暗神之剑鞘或日蚀魔镜，可在满条时连续打出两次潜伏攻击。</p></div>
+  <div class="rule"><h3>切装（进阶）</h3><p>配装 1 只堆潜伏值上限与恢复（右键切换），配装 2 只堆输出（左键攻击）。攻击后立刻切回配装 1，约 0.1 秒即可再切回输出，不必等条满。中文维基《指南/盗贼切装》有完整步骤。</p></div>
+  <div class="rule"><h3>套装与流派绑定</h3><p>泰坦之心套减攻速，适合潜伏、千万别给普攻；魔影 / 古圣金源属毕业多职业套；普攻流后期可考虑魔影或 Demonshade，代价是放弃潜行机制。</p></div>
+  <div class="rule"><h3>弹药与道具</h3><p>现版本多数盗贼武器已不消耗弹药。尖钉球、飞盘、投矛、回旋镖的潜伏特效差别极大，先按阶段表里的「主武器」用，再按 Boss 换。</p></div>
+ </div>
+</section>
+
+<section id="flow">
+ <h2><span class="no">04</span>18 阶段 · 双流派配装表</h2>
+ <p class="desc">每一阶段左右两列分别是普攻贼 / 潜伏贼，均给套装、武器、饰品、词缀、药水、打法；底部一栏是这套 Mod 组合在该阶段的联动要点。可切「只看某一流派」、按时期筛选、搜索装备名、勾选完成度（本地保存）。</p>
+ <div class="toolbar">
+  <button class="btn on" data-view="both">双列对照</button>
+  <button class="btn spam" data-view="spam">只看普攻贼</button>
+  <button class="btn stealth" data-view="stealth">只看潜伏贼</button>
+  <span class="sep"></span>
+  <input type="search" id="stageSearch" placeholder="搜索阶段 / Boss / 装备名…" style="width:230px">
+  <button class="btn" id="expandAll">收起打法说明</button>
+ </div>
+ <div class="erabar" id="eraBar"></div>
+ <div id="stageList"></div>
+</section>
+
+<section id="cross">
+ <h2><span class="no">05</span>灾厄 × 法狗 × 灾劫 × 灾熵：具体怎么搭</h2>
+ <p class="desc">不是「装了就行」，而是各 Mod 在哪一步给你东西、你现在这套组合要注意什么。</p>
+ <div class="cards" id="crossCards"></div>
+ <div class="note"><b>组合风险提示：</b>Fargo 的 Souls DLC 会加入「永恒-复仇 / 受虐-死亡」合并难度并改写灾厄 Boss 的 AI；官方说明与 Infernum、Calamity Overhaul 这类改 AI 的 Mod 不兼容——你没装它们，这点是对的。永恒难度下 Boss 出招窗口与常规攻略不同，配装照抄、走位要按实际弹幕重练。灾劫的末世星史莱姆必须在<b>月亮领主之前</b>打完，否则召唤物永久失效。</div>
+</section>
+
+<section id="prefix">
+ <h2><span class="no">06</span>词缀 / 前缀速查</h2>
+ <p class="desc">灾厄修改过的修饰语数值（中文维基），按流派选用。</p>
+ <div class="tablebox"><table>
+  <thead><tr><th>位置</th><th>前缀</th><th>效果</th><th>用在</th></tr></thead>
+  <tbody>
+   <tr><td class="attr">饰品</td><td><span class="item main">幸运</span></td><td>+3% 暴击率（灾厄把原版 +4% 下调为 +3%）</td><td class="hot">两流派第一优先，暴击满 100% 前不改</td></tr>
+   <tr><td class="attr">饰品</td><td><span class="item">险恶</span></td><td>+4% 伤害</td><td>普攻贼次选；潜伏贼收益极低</td></tr>
+   <tr><td class="attr">饰品</td><td><span class="item">寂静</span></td><td>+8% 潜行值恢复速度</td><td>潜伏贼次选（实际约 +2.6% 终伤）；别叠太多</td></tr>
+   <tr><td class="attr">饰品</td><td><span class="item">护佑</span></td><td>+4~8 防御（随进度提升）</td><td>暴击满后 / 生存压力大时</td></tr>
+   <tr><td class="attr">饰品</td><td><span class="item">宁静 / 隐蔽 / 伪装</span></td><td>+2% / +4% / +6% 潜行恢复</td><td>过渡用，最终换寂静或幸运</td></tr>
+   <tr><td class="attr">武器</td><td><span class="item main">化境</span></td><td>+15% 伤 / +10% 速 / +5% 暴 / +10% 射速 / +15% 潜伏伤害</td><td>普攻贼毕业前缀</td></tr>
+   <tr><td class="attr">武器</td><td><span class="item main">神级 / 无情</span></td><td>不加攻速</td><td>潜伏贼：加攻速会拉低潜伏伤害，化境的潜伏增伤条目存在 bug 不生效</td></tr>
+   <tr><td class="attr">武器</td><td><span class="item">致命 / 恶毒 / 锯齿</span></td><td>伤 / 速 / 暴 / 射速组合</td><td>特定武器卡连发、卡 usetime 时用</td></tr>
+   <tr><td class="attr">武器</td><td><span class="item">钝化 / 易碎 / 失衡 / 糟糕</span></td><td>负面修饰语</td><td>立刻重铸掉（可用已装的 AutoReroll）</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<section id="src">
+ <h2><span class="no">07</span>数据来源与版本校准</h2>
+ <p class="desc">诚实标注：流程骨架来自社区攻略，你本机是较新的灾厄 2.2.4 + 法狗魂 1.7.3.9，个别物品中文名 / 合成配方可能已调整。</p>
+ <div class="card">
+  <ul>
+   <li>启用清单与全部图标、版本号：本机 <code>enabled.json</code> + Steam 创意工坊 .tmod 包（离线提取，34/34 成功）。</li>
+   <li>属性加成对照：你发来的《盗贼各属性加成影响》截图（本地副本已内嵌）。</li>
+   <li>配装流程：泰拉酒馆《灾厄盗贼毕业流程》、B 站《灾厄盗贼攻略（肉前）》《灾厄盗贼攻略（月后）》、逗游网《灾厄盗贼全流程装备选择推荐》、灾厄中文维基《指南/盗贼切装》、Fargo's Mods Wiki（Fargo's Souls DLC / Outlaw's Essence / Vagabond's Soul / Snow Ruffian Enchantment）、灾厄中文维基《修饰语》《末世星史莱姆》、Calamity Rogue Guide (fdaytalk)。</li>
+   <li>名称差异：旧攻略里的「斯塔罗斯套＝斯塔提斯套」「龙篙套＝龙蒿套」「血石套＝血炎套」「皇天套≈Empyrean」「古圣金源套≈Auric Tesla」；以游戏内 <b>CalamityCN / FargoChinese</b> 汉化文本为准。</li>
+   <li>合成材料变动较大：游戏内按 <b>RecipeBrowser</b> 查；Boss 顺序按 <b>BossChecklist</b> 核对；饰品重铸用 <b>AutoReroll</b>；词缀与 DPS 验证用 <b>DPSExtreme</b>。</li>
+   <li>本页无法验证项：未进入游戏实测各阶段 DPS、未逐一核对 2.2.4 全部配方。所有数值型效果（如 Outlaw's Essence 18% / Vagabond's Soul 30%）来自官方 Wiki 当前版本描述。</li>
+  </ul>
+ </div>
+</section>
+
+<section id="aux">
+ <h2><span class="no">00</span>辅助 Mod 与高伤害 Bug（每条都锁版本）</h2>
+ <p class="desc">辅助 Mod 不等于「不影响数值」：改词缀、改使用时间、解除 buff 栏上限的几件，会直接把伤害基线抬高；再叠上本体或联动的旧 bug，输出能离谱到不像同一个职业。下面每条都写明 <b>涉及 Mod + 精确版本 + 状态 + 可信度 + 本机是否复现</b>；没标版本号的一律不进任何阶段配装。</p>
+ <div id="auxGroups"></div>
+ <h3 style="font-size:15px;margin:22px 0 8px">高伤害 / 机制利用登记表</h3>
+ <div class="bugbox" id="bugTable"></div>
+ <div class="verify" id="verifyList"></div>
+ <div class="note"><b>诚实标注：</b>B-01 / B-02 是灾厄 1.5 时代已修复的洞，列出来是为了说明「辅助 Mod 会额外引入 bug」；B-03 有可复现的数值条件但本机 2.2.4 未实测；B-05 是没给版本号的社区文章，可信度低，明确不采信。本页不做游戏内 DPS 实测，登记结论以你自己的 DPSExtreme 复现为准。</div>
+</section>
+
+<footer class="wrap">
+ <div>单文件离线网页 · 所有图片位于 <code>assets/</code> · 生成于 2026-11-10 · 数据源链接见上节</div>
+</footer>
+</div>
+
+<script>
+"use strict";
+var ICON = "assets/icons/";
+/* ---------- 已启用 Mod ---------- */
+var MODS = [
+ {id:"CalamityMod",cn:"灾厄 Mod",cat:"core",v:"2.2.4",d:"盗贼职业本体、全流程 Boss 与装备。所有配装的基准线。"},
+ {id:"CalamityModMusic",cn:"灾厄配乐",cat:"core",v:"2.0.5",d:"灾厄 Boss 战音乐，不影响数值。"},
+ {id:"Fargowiltas",cn:"法狗（杂项 / Boss）",cat:"core",v:"3.3.6.7",d:"永恒模式前置、额外 Boss 与大量便利道具。"},
+ {id:"FargowiltasSouls",cn:"法狗：魂（永恒模式）",cat:"core",v:"1.7.3.9",d:"改写原版 Boss AI，附魔 / 精粹 / 之魂饰品体系。"},
+ {id:"FargowiltasCrossmod",cn:"法狗 × 灾厄 联动 DLC",cat:"link",v:"1.2.0.28",d:"关键：永恒-复仇合并难度 + 盗贼专属附魔、亡命之徒精粹、流浪者之魂。"},
+ {id:"CatalystMod",cn:"灾劫",cat:"ext",v:"1.1.8",d:"月前超级 Boss 末世星史莱姆、辉恒星锭系列装备（龙蒿同级）。"},
+ {id:"CalamityEntropyLegacy",cn:"灾熵（遗产版）",cat:"ext",v:"3.39",d:"全期全职业武器、卡牌饰品 / 卡组、虚空与始源妖龙套装、护甲重铸、额外 Boss。"},
+ {id:"CalValEX",cn:"灾厄虚荣",cat:"ext",v:"11.4.2",d:"宠物 / 时装为主；额外提供枯萎彗星瘟疫生物群落，可召唤末世星史莱姆。"},
+ {id:"BossesAsNPCs",cn:"Boss 变 NPC",cat:"ext",v:"0.2.15",d:"Boss 入住卖掉落物，减少重复刷取，不影响强度顺序。"},
+ {id:"ColoredFargoRelics",cn:"彩色法狗圣物",cat:"ext",v:"0.21",d:"外观类，无数值。"},
+ {id:"CalamityCN",cn:"灾厄中文汉化",cat:"cn",v:"4.0.3.8",d:"本页装备中文名的对齐基准。"},
+ {id:"FargoChinese",cn:"法狗中文汉化",cat:"cn",v:"335.1707.7",d:"附魔 / 精粹 / 之魂名称对齐基准。"},
+ {id:"Luminance",cn:"Luminance 库",cat:"lib",v:"1.0.14",d:"法狗系前置库。"},
+ {id:"InnoVault",cn:"InnoVault 库",cat:"lib",v:"1.9.102",d:"通用前置库。"},
+ {id:"SilkyUIFramework",cn:"Silky UI 框架",cat:"lib",v:"0.2.27.3091",d:"UI 前置库。"},
+ {id:"SerousCommonLib",cn:"Serous 通用库",cat:"lib",v:"1.0.5.1",d:"通用前置库。"},
+ {id:"ParticleLibrary",cn:"粒子库",cat:"lib",v:"1.1.5.2",d:"特效前置库。"},
+ {id:"StructureHelper",cn:"StructureHelper",cat:"lib",v:"3.0.1",d:"结构生成前置库。"},
+ {id:"BossChecklist",cn:"Boss 清单",cat:"tool",v:"2.2.4",d:"核对 18 阶段 Boss 顺序，避免跨期漏打。"},
+ {id:"RecipeBrowser",cn:"配方浏览器",cat:"tool",v:"0.9.9",d:"2.2.4 配方变动时查合成，本页配装的兜底工具。"},
+ {id:"MagicStorage",cn:"魔法存储",cat:"tool",v:"0.7.0.11",d:"集中材料，方便大量切装与合成附魔。"},
+ {id:"AutoReroll",cn:"自动重铸",cat:"tool",v:"2024.8.31",d:"批量刷幸运 / 寂静前缀与化境 / 神级武器修饰语。"},
+ {id:"DPSExtreme",cn:"DPS 计量",cat:"tool",v:"0.5",d:"同一武器实测普攻流 / 潜伏流伤害，验证配装。"},
+ {id:"ImproveGame",cn:"更好的游戏体验",cat:"tool",v:"1.8.2",d:"显示攻速 / 使用时间，卡二连潜伏时必备。"},
+ {id:"LansUnlimitedBuffSlots",cn:"无限 Buff 栏",cat:"tool",v:"2023.8.1.1",d:"药水全开不顶掉增益。"},
+ {id:"AlchemistNPCLite",cn:"炼金术士 NPC",cat:"tool",v:"1.9.8",d:"直接买全阶段药水，省去刷材料。"},
+ {id:"Census",cn:"NPC 普查",cat:"tool",v:"0.5.2.6",d:"查 NPC 入住条件（巫医、强盗、盗贼 NPC 等）。"},
+ {id:"AutoTrash",cn:"自动丢弃",cat:"tool",v:"0.6.1.3",d:"刷材料时不占背包。"},
+ {id:"MaxStackExtra",cn:"堆叠上限扩展",cat:"tool",v:"1.4.0.3",d:"投掷物 / 材料堆叠。"},
+ {id:"BAM",cn:"BAM",cat:"tool",v:"1.3.1",d:"Boss 相关辅助显示。"},
+ {id:"SharedMap",cn:"共享地图",cat:"tool",v:"0.1.4.3",d:"联机地图共享。"},
+ {id:"ShorterRespawn",cn:"缩短复活",cat:"tool",v:"1.0.1",d:"高难度下少等复活。"},
+ {id:"TeamSpectate",cn:"团队观战",cat:"tool",v:"4.0",d:"联机辅助。"},
+ {id:"miningcracks_take_on_luiafk",cn:"LUIAFK 重制版",cat:"tool",v:"1.2.5",d:"大量便利物品，降低开荒刷取成本。"}
+];
+var CAT = {core:["核心内容","t-core"],ext:["附属扩展","t-ext"],link:["联动 DLC","t-link"],cn:["汉化","t-cn"],lib:["前置库","t-lib"],tool:["工具 / 便利","t-tool"]};
+
+/* ---------- 联动要点 ---------- */
+var CROSS_CARDS = [
+ {id:"FargowiltasCrossmod",cn:"法狗 × 灾厄 联动 DLC（最该吃的一块）",items:[
+  "按套装阶段做「附魔」：钨钢 / 雪境暴徒 / 胜潮 / 硫磺 / 天蓝 / 斯塔提斯 / 泰坦之心 / 代达罗斯 / 掠夺者 / 渊泉 / 沙漠巡游者 / 云母建筑师，共 12 件；集齐可合成元素之力、疾风之力。",
+  "雪境暴徒附魔：没翅膀时直接给飞行 + 缓降加速，前期机动性神器，开荒优先做。",
+  "亡命之徒精粹（肉后可做）：+18% 盗贼伤害 / +5% 弹幕速度 / +5% 暴击。用镀金或闪亮匕首、弹跳眼球、真菌回旋爪、陨星拳套、孢子刀、硬化蜂巢、地狱之锋、盗贼徽章 + 5 神圣锭在工匠作坊合成。",
+  "流浪者之魂（月后毕业）：+30% 盗贼伤害 / +15% 弹速 / +15% 暴击，并附带纳米技术、日蚀魔镜等效果，一件顶多件饰品栏；材料含亡命之徒精粹、日蚀魔镜、纳米技术、众神之妄想等，宇宙坩埚合成。",
+  "难度：永恒-复仇 / 受虐-死亡，灾厄 Boss 获新增永恒 AI，Boss 出招窗口与常规模组攻略不同。"
+ ]},
+ {id:"CatalystMod",cn:"灾劫：月前限时超级 Boss",items:[
+  "末世星史莱姆由星辉发讯器在星辉瘟疫召唤，必须在月亮领主前打完；月总后召唤物失效。",
+  "击败后地下生成辉恒星矿，辉恒星锭可造与「亵渎天神后 / 龙蒿锭」同级的武器与套装，可提前拿到越阶装备。",
+  "该 Boss 对潜伏攻击只有 65% 伤害，半影裂片的潜伏攻击更只剩 15% —— 潜伏贼此时务必换追踪 / 多段武器，别硬用半影裂片。",
+  "打法建议：堆容错（双闪避、神圣套），在大风车阶段用双条增伤；场地别用混沌传送杖（群星之蚀）。",
+  "无伤奖励旧神星镰：不吃任何饰品 / 修饰语 / 增益加成，盗贼不必强求。"
+ ]},
+ {id:"CalamityEntropyLegacy",cn:"灾熵：卡牌饰品 + 越阶套装",items:[
+  "全期全职业武器，盗贼也有专属新增；饰品以「卡牌」为主，各职业卡牌加成不同，最终可合成两个卡组当毕业饰品。",
+  "两套新盔甲：五职业分开的虚空系列（攒能量召唤虚空守卫）与始源妖龙系列（强度可超越魔影套）。",
+  "护甲重铸：盔甲可放锻造站随机附魔词缀，普攻贼刷伤害 / 攻速向，潜伏贼刷暴击 / 生存向。",
+  "新增巡游者、先知、虚无双子等 Boss，属主线之外的额外挑战；终局配装不必推倒重来，用毕业套直接打。"
+ ]},
+ {id:"CalValEX",cn:"灾厄虚荣 + 工具链",items:[
+  "虚荣主要是外观 / 宠物；额外给的枯萎彗星瘟疫生物群落也能召唤末世星史莱姆。",
+  "BossChecklist 核对阶段顺序，RecipeBrowser 查 2.2.4 配方，AutoReroll 刷词缀，DPSExtreme 实测两流派，ImproveGame 看 usetime 卡二连潜伏，MagicStorage 支撑切装材料。",
+  "BossesAsNPCs / 炼金术士 NPC 减少重复刷取，LansUnlimitedBuffSlots 让全套药水同时生效。"
+ ]}
+];
+
+/* ---------- 阶段数据 ---------- */
+/* a=套装 w=武器 c=饰品 r=词缀 b=药水 t=打法 */
+function B(a,w,c,r,b,t){return {a:a,w:w,c:c,r:r,b:b,t:t};}
+function S(era,title,trigger,spam,stealth,cross){return {era:era,title:title,trigger:trigger,spam:spam,stealth:stealth,cross:cross};}
+var STAGES = [
+S("肉前","开荒 · 首个 Boss 前","史莱姆王 / 荒漠灾虫之前，下矿找水晶、打钨钢机器人",
+ B("雪境暴徒套（有潜行条）或铂金套（无潜行条，纯普攻）",
+   ["晶体飞刀（不耗弹）","钨钢飞刀","灰烬石钟乳","弹跳眼球","海泡石手雷"],
+   ["欺诈硬币","鲨牙项链","绿马蹄气球","蛙鞋","赫尔墨斯靴","活力凝胶"],
+   "幸运 > 险恶；武器化境","铁皮 / 再生 / 迅捷 / 怒气",
+   "低面板武器吃穿透收益，鲨牙项链 + 卢克索的礼物这类加算穿透此时最划算。保持距离连投，别等潜行。"),
+ B("雪境暴徒套；勇士盔甲（BOSS 前潜伏伤害最高）",
+   ["粘性尖钉球（前期超模）","剧毒尖钉球","闪亮匕首 / 镀金匕首（潜伏可追踪）","晶体飞刀"],
+   ["潜遁者宝石","欺诈硬币","掠夺者护符","雏翼","绿马蹄气球","蛙鞋"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","铁皮 / 再生 / 迅捷 / 怒气",
+   "静止 2 秒回满条（移动要 4 秒）→ 一发潜伏攻击 → 走位躲技能再站定。别连投，连投会把条清空换低伤。"),
+ [["FargowiltasCrossmod","雪境暴徒附魔：肉前直接给飞行 + 缓降加速，开荒机动性首选；钨钢附魔同步可做。"],
+  ["RecipeBrowser","钨钢飞刀 / 晶体飞刀配方在此查，版本变动以游戏内为准。"],
+  ["CalamityEntropyLegacy","灾熵前期即有盗贼武器与卡牌饰品，捡到就替换同阶段白板。"]]),
+
+S("肉前","克眼 / 荒漠灾虫 / 史莱姆王后","酸雨一阶段解锁，硫磺套成型",
+ B("硫磺套（当期无解强，后续多套的合成材料）",
+   ["沙漠之灾","灰烬石钟乳","真菌回旋爪","狂菌根系","晶体飞刀"],
+   ["欺诈硬币","掠夺者护符","卢克索的礼物","鲨牙项链","克苏鲁护盾","天蓝石","沙尘披风"],
+   "幸运 > 险恶；武器化境","特斯拉药水 / 蘑菇根质（复仇怒气）/ 铁皮 / 怒气",
+   "狂菌根系 + 鲨牙项链 + 卢克索的礼物是这一期普攻流的固定组合；蘑菇根质别忘吃，否则怒气少一截伤害。"),
+ B("硫磺套",
+   ["粘性尖钉球","海泡石手雷","镀金匕首","陨星拳套（若已拿到材料）"],
+   ["寂静刀鞘","潜遁者宝石","欺诈硬币","深渊护身符","天蓝石","克苏鲁护盾"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","特斯拉药水 / 蘑菇根质 / 禅定药水",
+   "酸雨波次间隙站着不动攒条，一波一发潜伏；潜伏值类饰品只带一件，别叠。"),
+ [["FargowiltasCrossmod","胜潮附魔 / 硫磺附魔：把当期套装效果做成饰品，等于免费多一条套装奖励。"],
+  ["BossChecklist","确认克眼 → 一阶段酸雨 → 硫磺套的顺序，别漏酸雨事件。"],
+  ["AlchemistNPCLite","特斯拉药水、禅定药水直接买，省刷材料时间。"]]),
+
+S("肉前","世吞 / 克脑 → 腐巢意志 / 血肉宿主前","菌生蟹、世界邪恶 Boss",
+ B("硫磺套；胜潮套只作过渡（不如硫磺）",
+   ["真菌回旋爪","狂菌根系","灰烬石钟乳","沙漠之灾"],
+   ["鲨牙项链","卢克索的礼物","克苏鲁护盾","深渊护身符","天蓝石","欺诈硬币"],
+   "幸运 > 险恶；武器化境","虫潮药水 / 特斯拉药水 / 铁皮 / 再生",
+   "多节 Boss（世吞）用穿透 / 弹跳类武器打多段；单体 Boss 换高面板飞刀。"),
+ B("硫磺套",
+   ["陨星拳套（潜伏流神器）","地狱飞剑","粘性尖钉球","剧毒尖钉球"],
+   ["寂静刀鞘","欺诈硬币","潜遁者宝石","深渊护身符","污秽手套（拿到就带）"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","禅定药水 / 虫潮药水 / 铁皮",
+   "陨星拳套的潜伏特效对大体积目标极强，攒满条贴脸一发；腐化之地给污秽手套、血腥之地给血污手套，按世界邪恶选。"),
+ [["FargowiltasCrossmod","硫磺附魔继续带；此时开始留意附魔的「之力」合成树所需材料。"],
+  ["Census","查盗贼 NPC / 巫医入住条件，提前准备后续饰品购买渠道。"]]),
+
+S("肉前","腐巢 / 宿主后 → 蜂后 · 骷髅王前","天蓝矿解锁、沉沦海嘉登加密图",
+ B("天蓝套（高机动）或硫磺套",
+   ["乱流","羽刃","天蓝系列飞刀","附魔飞斧"],
+   ["欺诈硬币","腐化 / 血腥手套","天蓝石","克苏鲁护盾","绿气球束","蛙腿"],
+   "幸运 > 险恶；武器化境","铁皮 / 迅捷 / 再生 / 怒气",
+   "天蓝套给的机动性用来打骷髅王转头阶段；普攻流不需要潜行条，可散搭高防部件。"),
+ B("硫磺套（潜伏值上限更高，别为天蓝套牺牲潜行）",
+   ["逐影飞盘（沉沦海加密图，肉前最强之一）","天羽尖钉球","陨星拳套"],
+   ["污秽手套（潜伏流必带）","天羽头冠","寂静刀鞘","潜遁者宝石","欺诈硬币","气球束"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","禅定药水 / 铁皮 / 迅捷",
+   "逐影飞盘潜伏可回弹多段命中，是这一期到肉山前的主力；天羽头冠给潜伏攻击额外收益，别给普攻流。"),
+ [["FargowiltasCrossmod","天蓝（Aerospec）附魔对应本期套装，可与硫磺附魔二选一。"],
+  ["MagicStorage","加密图 / 天蓝锭 / 狱石锭入库，后面切装与合成不用翻箱子。"]]),
+
+S("肉前","骷髅王后 → 史莱姆之神前","地牢、地狱准备、翅膀升级",
+ B("硫磺套 / 天蓝套",
+   ["回飞棒","易碎金属球","附魔飞斧","凝胶飞镖","逐影飞盘"],
+   ["泰拉闪耀靴","克苏鲁护盾","天羽之翼","绿气球束","欺诈硬币","腐化 / 血腥手套"],
+   "幸运 > 险恶；武器化境","铁皮 / 迅捷 / 再生 / 怒气",
+   "开始练长跑道走位；普攻流靠持续投掷压血，别停下来等条。"),
+ B("硫磺套",
+   ["逐影飞盘","天羽尖钉球","陨星拳套"],
+   ["污秽手套","寂静刀鞘","潜遁者宝石","欺诈硬币","天羽头冠","气球束","泰拉闪耀靴"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","禅定药水 / 铁皮 / 迅捷",
+   "Boss 转阶段 / 大范围弹幕时是最好的回条窗口；小范围移动维持潜行，等破绽一发。"),
+ [["AutoReroll","此时开始批量把饰品刷成幸运，武器刷化境（普攻）/ 神级（潜伏）。"],
+  ["BossChecklist","史莱姆之神是肉前最后一个关键节点，掉落纯净凝胶直接决定肉山套。"]]),
+
+S("肉前","史莱姆之神后 → 血肉墙","纯净凝胶 → 斯塔提斯套，肉前毕业",
+ B("斯塔提斯套（纯净凝胶 + 狱石锭）",
+   ["附魔飞斧","回飞棒","凝胶飞镖","烈火之心（叠层后一发）","冰灵旋刃（若已能挑战极地之灵）"],
+   ["泰拉闪耀靴","任意翅膀","克苏鲁护盾","气球束","欺诈硬币","腐化 / 血腥手套"],
+   "幸运 > 险恶；武器化境","铁皮 / 再生 / 迅捷 / 怒气 / 禅定",
+   "斯塔提斯套的单次高伤免疫窗口能替掉一件保命饰品，肉山战把栏位全换成输出与机动；盗贼徽章要等肉山宝藏袋，此期别预留空位。"),
+ B("斯塔提斯套",
+   ["逐影飞盘","天羽尖钉球","烈火之心（叠 5 层再潜伏）"],
+   ["污秽手套","寂静刀鞘","潜遁者宝石","欺诈硬币","泰拉闪耀靴","气球束"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","铁皮 / 再生 / 迅捷 / 禅定",
+   "肉山长跑道上只能移动回条（4 秒），提前用平台做出可站立的安全窗口；潜伏攻击优先打在肉山吐怪 / 激光间隙。"),
+ [["FargowiltasCrossmod","斯塔提斯附魔：本期套装对应附魔，也是疾风之力的材料之一。"],
+  ["CatalystMod","星辉瘟疫已可去刷星辉发讯器，为月总前的末世星史莱姆做准备（限时）。"],
+  ["AutoTrash","长跑道刷材料时开自动丢弃，避免背包爆掉。"]]),
+
+S("肉后","肉山后 · 新三矿 → 机械三王前","盗贼徽章到手，流派正式分家",
+ B("泰坦之心套（史莱姆皇后，偏普攻）/ 钴·钯金矿套；也可用斯塔提斯头 + 硫磺甲 + 软壳腿散搭",
+   ["钴蓝苦无","钯金投矛","棱晶飞刀","南星十字蜗","流光飞刀","灵液投刀 / 诅咒焰匕首"],
+   ["盗贼徽章（肉山宝藏袋，核心）","电击手套","欺诈硬币","任意翅膀","霜花靴","掠夺者护符"],
+   "幸运 > 险恶；武器化境","铁皮 / 再生 / 怒气 / 暴怒 / 迅捷",
+   "盗贼徽章是本阶段质变点。普攻流吃拐率高，直接增伤饰品收益远高于潜伏流，优先堆满。"),
+ B("泰坦之心套（减攻速，只给潜伏）/ 斯塔提斯套",
+   ["幽影掠墓者（机械骷髅王后，潜伏流礼物）","烈火之心","棱晶飞刀"],
+   ["毁灭勋章（潜伏消耗降到 75%）","寂静刀鞘","污秽手套","幻影魔镜","盗贼徽章","任意翅膀"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","暗影药水（盗贼伤害 + 潜行）/ 铁皮 / 禅定",
+   "泰坦之心套 −15% 盗贼攻速恰好是卡「二连潜伏」的条件之一，配合精准手套与 usetime 17 倍数武器。"),
+ [["FargowiltasCrossmod","立刻做亡命之徒精粹：+18% 盗贼伤害 / +5% 弹速 / +5% 暴击，肉后第一件联动核心，材料全是肉前盗贼武器 + 盗贼徽章 + 神圣锭。"],
+  ["FargowiltasCrossmod","泰坦之心附魔同步可做；普攻流别吃减攻速，潜伏流才吃。"],
+  ["LansUnlimitedBuffSlots","永恒难度下药水数量多，无限 Buff 栏保证暗影 / 半影类增益不被顶掉。"]]),
+
+S("肉后","机械三王前 → 极地之灵 / 渊海灾虫","寒元矿、二级酸雨、代达罗斯套",
+ B("代达罗斯套（伤害 / 暴击 / 弹速全面提升）",
+   ["冰灵旋刃","破冰者 / 冰花","山铜宝石钉","宁静回旋镖","敬神圣水 / 渎神邪水"],
+   ["盗贼徽章","电击手套","毁灭勋章","霜花靴","闪避围巾","任意翅膀","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","铁皮 / 再生 / 怒气 / 暴怒 / 暗影",
+   "毁灭者用穿透 / 多段（山铜宝石钉、冰灵旋刃）打多节；双子魔眼优先集火绿眼，靠高机动绕圈。"),
+ B("代达罗斯套 / 泰坦之心头散搭",
+   ["幽影掠墓者","烈火之心","冰灵旋刃","辐毒废水"],
+   ["变频器","毁灭勋章","寂静刀鞘","幻影魔镜","污秽手套","盗贼徽章","精准手套"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","半影药水（移动回潜行）/ 暗影 / 禅定",
+   "极地之灵减速阶段是固定潜伏窗口；不要在需要长时间走位的弹幕里强等满条，宁可切普攻保节奏。"),
+ [["FargowiltasCrossmod","代达罗斯附魔；亡命之徒精粹常驻。"],
+  ["CatalystMod","末世星史莱姆可在此时挑战（月总前限定）：推荐追踪武器 + 双闪避堆容错，潜伏攻击被削到 65%，别用半影裂片潜伏。"],
+  ["DPSExtreme","同一把武器分别测普攻 / 潜伏 DPS，决定本期主玩哪套。"]]),
+
+S("肉后","机械三王后 · 灾厄之影 / 世纪之花前","二级酸雨、日影面纱、命运之矛",
+ B("日影套（日影面纱 + 神圣锭）/ 掠夺者套（配掠夺者面罩，无减速）",
+   ["命运之矛（普灾）","天鳍毁灭者","幻想符札","硫火飞爪","辐毒废水"],
+   ["吸血鬼徽章（盗贼徽章 + 日影面纱）","电击手套","毁灭勋章","天使之靴","闪避围巾","任意翅膀","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","铁皮 / 再生 / 怒气 / 暴怒 / 暗影 / 血橙",
+   "普攻流在这一期吃拐率最高，直接增伤饰品全部拉满；日影套本身偏潜伏，普攻可用掠夺者套替代。"),
+ B("日影套（提升潜伏速度）",
+   ["集束燃烧瓶","渊毒子母雷","硫火飞爪","幽影掠墓者"],
+   ["精准手套（潜伏向）","吸血鬼护符","幻影魔镜","寂静刀鞘 / 污秽手套","毁灭勋章","盗贼徽章"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","暗影 / 半影 / 禅定 / 血橙",
+   "精准手套给潜伏的加成明显高于鲁莽手套给普攻的加成；潜伏流此期优先做精准手套。"),
+ [["FargowiltasCrossmod","掠夺者（Reaver）附魔对应掠夺者套；元素之力 / 疾风之力的材料此时开始齐。"],
+  ["CalamityEntropyLegacy","灾熵卡牌饰品在此期开始提供额外乘区，可替换一件低收益加算饰品。"],
+  ["CatalystMod","辉恒星锭装备与龙蒿同级，若已打完星史，可在此期提前拿到越阶武器。"]]),
+
+S("肉后","世纪之花 / 石巨人 → 白金星舰","渊泉套、狮源流星、堕天星盘",
+ B("渊泉套（Hydrothermic）",
+   ["狮源流星","堕天星盘","泰拉飞盘","板块斩切","敬神圣水"],
+   ["深渊魔镜","吸血鬼徽章","毁灭勋章","天使之靴","闪避围巾","任意翅膀","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","铁皮 / 再生 / 怒气 / 暴怒 / 暗影 / 血橙",
+   "石巨人后饰品栏开始紧张：普攻流保留深渊魔镜（降潜伏消耗兼增伤），把纯保命饰品换掉。"),
+ B("渊泉套",
+   ["板块斩切（潜伏特效）","堕天星盘","幽影掠墓者","狮源流星"],
+   ["精准手套","深渊魔镜","寂静刀鞘 / 虚空掠夺者（石巨人后换）","吸血鬼徽章","惧魂神物（若已可造）","盗贼徽章"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","暗影 / 半影 / 禅定 / 血橙",
+   "中文维基切装指南：石巨人前统一用寂静刀鞘（+10 潜伏值），石巨人后换虚空掠夺者（+5 潜伏值但 +8% 伤害与额外弹幕），且加潜伏值的饰品只带一件。"),
+ [["FargowiltasCrossmod","渊泉（Hydrothermic）附魔；亡命之徒精粹 → 流浪者之魂的材料开始积累。"],
+  ["ImproveGame","看武器 usetime，挑 17 或 17 倍数的武器练二连潜伏。"],
+  ["MagicStorage","切装两套饰品集中存放，配装 1 / 配装 2 一键切换。"]]),
+
+S("肉后","拜月教邪教徒 / 星神游龙 → 月亮领主","月前最后窗口",
+ B("星幻套（星神游龙 + 拜月教后最佳）/ 渊泉套",
+   ["板块斩切者","星体苦无","光辉飞剑（月总后可做）","堕天星盘"],
+   ["阿斯加德之英勇","天使之靴","极乐之翼","鲁莽手套（仅星体苦无 / 终结者之刃值得）","盗贼徽章","毁灭勋章","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","全套常规 + 暗影 / 半影（视武器）",
+   "鲁莽手套对大多数武器收益一般，只对星体苦无、终结者之刃这类攻速特化武器显著；别默认常驻。"),
+ B("星幻套 / 渊泉套",
+   ["月明苦无","地底太阳（开打前攒弹幕）","半影裂片","元素飞盘（月总后可做）"],
+   ["暗物质剑鞘（拜月教后换掉毁灭勋章 / 欺诈硬币，只占 1 栏）","虚空掠夺者","电击手套","月长石头冠","悖论增幅器","天界星盘"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","暗影 / 半影 / 禅定 / 阴阳吸星石（保守向）",
+   "暗物质剑鞘：每次攻击只消耗 5 点潜伏值、+6% 伤害 +6% 暴击，是潜伏流后期连发的关键；潜伏值饰品仍只留一件。"),
+ [["CatalystMod","最后提醒：末世星史莱姆必须在月总前打完，月总后星辉发讯器失效。潜伏攻击对该 Boss 只有 65% 伤害，半影裂片潜伏仅 15%。"],
+  ["CalamityEntropyLegacy","灾熵巡游者等额外 Boss 可在月前挑战，掉落可用于越阶配装。"],
+  ["BossChecklist","核对「星神游龙 → 拜月教 → 月亮领主」顺序，别把限时 Boss 拖过期。"]]),
+
+S("月后","月亮领主后 · 亵渎天神前","夜明锭、皇天套、元素飞盘",
+ B("皇天套（Empyrean，玻璃大炮）/ 星幻套",
+   ["元素飞盘","百变餐叉","光辉飞剑","月明苦无"],
+   ["六翼天使之靴","斯塔提斯忍者腰带","吸血鬼徽章","深渊魔镜","惧魂神物","盗贼徽章","鲁莽手套","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","全套药水 + 暗影 / 半影 / 怒气 / 暴怒",
+   "月后开始准备两套饰品，只换「潜伏 / 攻速」几件即可，不必整套重做；皇天套输出最高但很脆。"),
+ B("皇天套",
+   ["元素飞盘（潜伏流）","半影裂片","月明苦无","地底太阳（预热弹幕）"],
+   ["暗神之剑鞘（潜伏流必备）","虚空掠夺者（潜伏流必备）","电击手套","月长石头冠","悖论增幅器","天界星盘","惧魂神物","逸界之翼","阴阳吸星石"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","全套药水 + 暗影 / 半影 / 禅定",
+   "亵渎守卫用元素飞盘潜伏开局；Boss 转阶段时切回条，别在密集弹幕里强站。"),
+ [["FargowiltasCrossmod","开始凑流浪者之魂：日蚀魔镜、纳米技术、众神之妄想、撕裂维度之盘、怒翼、炽天使、憎恶能量 ×10。"],
+  ["CalamityEntropyLegacy","虚空系列套装（攒能量召唤虚空守卫）在此期可替代皇天套，容错更高。"],
+  ["DPSExtreme","月后 Boss 血厚，用 DPS 计量确认潜伏流是否还需要切普攻武器补伤害。"]]),
+
+S("月后","亵渎天神后 → 噬魂幽花前","龙蒿锭、裂阳、龙蒿套",
+ B("龙蒿套（容错高）",
+   ["裂阳（同期手感最好）","熔岩切碎者","渎神投矛","龙蒿投镖"],
+   ["六翼天使之靴","斯塔提斯忍者腰带","吸血鬼徽章","深渊魔镜","惧魂神物","暗神之剑鞘","极乐之庇护","龙蒿叶之翼","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","全套药水 + 暗影 / 半影",
+   "裂阳追踪手感好，普攻流也能稳定输出；极乐之庇护替代阿斯加德之英勇使用。"),
+ B("龙蒿套",
+   ["渎神投矛","裂阳","龙蒿投镖（亵渎天神 / 风暴编织者特攻）","震波炸弹（无尽虚空 / 风暴编织者特攻）","血沫重斧（对单极高）"],
+   ["暗神之剑鞘","虚空掠夺者","电击手套","月长石头冠","悖论增幅器","惧魂神物","深渊魔镜"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","全套药水 + 暗影 / 半影 / 禅定",
+   "按 Boss 换武器：龙蒿投镖打亵渎天神 / 风暴编织者，震波炸弹打无尽虚空 / 风暴编织者，血沫重斧打单体。"),
+ [["FargowiltasCrossmod","12 件附魔大多已齐，可合成元素之力 / 疾风之力，把多件附魔压成 1 栏。"],
+  ["CatalystMod","若已通关灾劫，辉恒星锭装备在此期与龙蒿同级，可按手感替换。"],
+  ["CalamityEntropyLegacy","卡牌饰品升级为卡组路线，优先换掉加算伤害类饰品。"]]),
+
+S("月后","噬魂幽花后 → 神明吞噬者前","血炎套 / 蓝色欧米茄套、渊海哑铃",
+ B("血炎套（保命更强）/ 蓝色欧米茄套（幽花后选择，伤害极高但脆）",
+   ["幻魂归墟（攻速流）","狱卒死镰","渊海哑铃","死神飞镰"],
+   ["星辉秘术（神吞 / 丛林龙 / 终灾极佳）","猎魂鲨齿项链","六翼天使之靴","惧魂神物","暗神之剑鞘","吸血鬼徽章","血神核心","亡命之徒精粹"],
+   "幸运 > 险恶；武器化境","全套药水 + 暗影 / 半影 / 怒气 / 暴怒",
+   "猎魂鲨齿项链是属性全面的万能增伤饰品；血神核心降低接触伤害，适合神吞贴身阶段。"),
+ B("血炎套 / 蓝色欧米茄套",
+   ["渊海哑铃（超模，攒多次潜伏可秒阶段）","震波炸弹（对神吞）","幻魂归墟","死神飞镰"],
+   ["星辉秘术","暗神之剑鞘 → 日蚀魔镜（神吞后）","虚空掠夺者","电击手套","惧魂神物","深渊魔镜","化绵流香石（保命）"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","全套药水 + 暗影 / 半影 / 禅定",
+   "渊海哑铃要攒多次潜伏一起放，别一满条就交；神吞用震波炸弹 + 渊海哑铃交替。"),
+ [["CalamityEntropyLegacy","灾劫之尖啸（若已获得）可作为此期可选饰品；熵的卡牌 / 卡组继续成型。"],
+  ["FargowiltasCrossmod","暗神之剑鞘是日蚀魔镜的合成材料，别提前卖掉。"],
+  ["CalamityCN","「血炎 / 血石」「龙蒿 / 龙篙」属不同版本译名，以游戏内汉化文本为准。"]]),
+
+S("月后","神明吞噬者后 → 丛林龙前","弑神者套、纳米技术 / 日蚀魔镜分家",
+ B("弑神者套",
+   ["终结者之刃（当前版本攻速流高伤）","日蚀之陨（一次潜伏后普攻 10 秒）","等离子手雷","渊海哑铃"],
+   ["纳米技术（攻速流必备）","悖论增幅器","敬天神盗盒","阿斯加德之庇护","极乐之靴 / 始源林海之翼","血神核心","猎魂鲨齿项链","星辉秘术","化绵流香石"],
+   "幸运 > 险恶；武器化境","全套药水 + 暗影 / 半影 / 怒气 / 暴怒",
+   "纳米技术对平 a 加成极大，是普攻流这一期的核心；日蚀魔镜普攻流也能带，但优先级低于潜伏流。"),
+ B("弑神者套",
+   ["渊海哑铃（多次潜伏）","日蚀之陨","神明妄论","焦锅（弱追踪，瞄准简单）"],
+   ["日蚀魔镜（潜伏流必备）","电击手套","虚空掠夺者","阿斯加德之庇护","极乐之靴","惧魂神物","维魂神物","化绵流香石","灾劫之尖啸（可选）"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","全套药水 + 暗影 / 半影 / 禅定",
+   "日蚀之陨：放一次潜伏后进入约 10 秒普攻强化，是潜伏流转持续输出的桥；日蚀魔镜 + 暗神之剑鞘让潜伏只耗半条。"),
+ [["FargowiltasCrossmod","流浪者之魂材料（日蚀魔镜 + 纳米技术 + 众神之妄想 + 撕裂维度之盘 + 怒翼 + 炽天使 + 憎恶能量）此时基本齐，可合成，直接 +30% 盗贼伤害 / +15% 弹速 / +15% 暴击。"],
+  ["CalamityEntropyLegacy","始源妖龙系列套装强度可超越魔影套，可作为终局替代。"],
+  ["AutoReroll","两套饰品都要重铸，普攻那套敲险恶 / 幸运，潜伏那套敲幸运 / 寂静。"]]),
+
+S("月后","丛林龙 犽戎后 → 终灾前","古圣金源套、天神之靴、终局武器",
+ B("古圣金源套（Auric Tesla，整合龙蒿 / 血炎 / 弑神者效果 +100 生命）",
+   ["炽天使之匕","狂龙翼火","超新星","星神之杀","终结者之刃"],
+   ["天神之靴","纳米技术","日蚀魔镜","惧魂神物","维魂神物","阿斯加德之庇护","敬天神盗盒","斯塔提斯的虚空饰带（可替阿斯加德）","嘉登之心（容错）","流浪者之魂"],
+   "幸运 > 险恶；武器化境","全套药水 + 暗影 / 半影 / 怒气 / 暴怒",
+   "嘉登之心适合攒不出肾上腺素的人：固定回 360 血，用伤害换容错；输出够就别带。"),
+ B("古圣金源套",
+   ["焦锅（弱追踪）","终曲黎明（应对塔纳托斯 / 阿瑞斯并躲终灾弹幕）","狂龙翼火","动能寻迹镖","绯红恶魔（潜伏毕业）"],
+   ["天神之靴","日蚀魔镜","暗神之剑鞘","虚空掠夺者","电击手套","惧魂神物","维魂神物","魔君的礼物","流浪者之魂"],
+   "幸运 > 寂静 >> 险恶；武器神级 / 无情","全套药水 + 暗影 / 半影 / 禅定",
+   "终曲黎明兼顾输出与位移；潜伏流此时可开始练「配装 1 回条 / 配装 2 爆发」的切装节奏。"),
+ [["FargowiltasCrossmod","流浪者之魂一件同时给纳米技术 + 日蚀魔镜等效果，可腾出 1–2 个饰品栏给生存 / 机动。"],
+  ["CalamityEntropyLegacy","护甲重铸开始有价值：普攻贼刷伤害 / 攻速词缀，潜伏贼刷暴击 / 防御词缀。"],
+  ["CalamityEntropyLegacy","虚无双子等熵系 Boss 属额外挑战，用毕业套直接打即可。"]]),
+
+S("终局","至尊灾厄 / 嘉登 / 星流巨械","毕业校验",
+ B("魔影套（毕业多职业套）/ 古圣金源套",
+   ["超新星","星神之杀","纳米黑死神","终结者之刃","绯红恶魔"],
+   ["天神之靴","纳米技术","日蚀魔镜","惧魂神物","维魂神物","阿斯加德之庇护","敬天神盗盒","Drew 之翼","嘉登之心","流浪者之魂"],
+   "暴击未满：幸运 > 险恶；满暴后换险恶 / 护佑","全套药水 + 暗影 / 半影 / 怒气 / 暴怒 / 血橙",
+   "星流巨械分体（阿瑞斯 / 塔纳托斯等）用 AoE 与多段武器；绯红恶魔对单爆发极强，普攻流也可拿。"),
+ B("魔影套",
+   ["绯红恶魔（潜伏流，一发一个阶段）","终曲黎明","纳米黑死神（配精准手套）","星体苦无 / 终结者之刃（配鲁莽手套）"],
+   ["日蚀魔镜","虚空掠夺者","电击手套","暗神之剑鞘","魔君的礼物","幻灭心元石","精准手套（纳米黑死神）或鲁莽手套（星体苦无 / 终结者之刃）","流浪者之魂"],
+   "幸运 > 寂静 >> 险恶；满暴后寂静 / 护佑","全套药水 + 暗影 / 半影 / 禅定",
+   "中文维基切装指南的顺序：噬宇之傲 → 猎魂鲨齿项链 → 毁灭者徽章 → 纳米技术 → 寻神者之礼 → 盗贼徽章；亚玻伦在暴击满后不要带。"),
+ [["FargowiltasCrossmod","流浪者之魂 + 元素之力 / 疾风之力，法狗联动饰品全部到位。"],
+  ["CalamityEntropyLegacy","始源妖龙套 / 双卡组作为另一套毕业解，与魔影套按 Boss 切换。"],
+  ["CatalystMod","旧神星镰不吃任何饰品 / 修饰语加成，盗贼毕业不需要它。"]]),
+
+S("终局","Boss Rush / 毕业 · 切装与二连潜伏","全流程收尾",
+ B("魔影套 / 古圣金源套（也可 Demonshade 纯普攻，代价是放弃潜行机制）",
+   ["绯红恶魔","纳米黑死神","星神之杀","超新星"],
+   ["天神之靴","纳米技术","日蚀魔镜","惧魂神物","维魂神物","阿斯加德之庇护","敬天神盗盒","流浪者之魂","熵系卡组"],
+   "幸运 > 险恶（暴击满后险恶 / 护佑）","全套药水常开（无限 Buff 栏）",
+   "Boss Rush 里按 Boss 换武器比换整套饰品更快；多阶段 / 召唤小怪的 Boss 用普攻流稳定压血。"),
+ B("魔影套",
+   ["绯红恶魔（潜伏）","终曲黎明","纳米黑死神"],
+   ["日蚀魔镜","暗神之剑鞘","虚空掠夺者","电击手套","魔君的礼物","幻灭心元石","精准手套或鲁莽手套（按武器）","流浪者之魂","熵系卡组"],
+   "幸运 > 寂静 >> 险恶（暴击满后寂静 / 护佑）","全套药水常开（无限 Buff 栏）",
+   "切装：配装 1 只堆潜伏上限 / 恢复并绑右键，配装 2 只堆输出并绑左键；攻击后约 0.1 秒切回输出，不必等条满。二连潜伏需 usetime 17 倍数 + 盗贼攻速 −15% + 暗神之剑鞘 / 日蚀魔镜。"),
+ [["FargowiltasCrossmod","流浪者之魂 + 12 附魔 → 元素之力 / 疾风之力，法狗线全毕业。"],
+  ["CalamityEntropyLegacy","护甲重铸把最终套刷到目标词缀；卡组与虚空守卫处理 Boss Rush 召唤阶段。"],
+  ["DPSExtreme","用 DPS 计量回测：18 个阶段两套配装的最终差异，选自己顺手的一条线。"]])
+];
+
+/* ---------- 渲染 ---------- */
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function icon(id,cls){return '<img src="'+ICON+id+'.png" alt="" class="'+(cls||"")+'" loading="lazy">';}
+function items(arr,mainCount){return arr.map(function(x,i){return '<span class="item'+(i<(mainCount||1)?" main":"")+'">'+esc(x)+"</span>";}).join("");}
+function row(k,v){return '<div class="row"><div class="k">'+k+'</div><div class="v">'+v+"</div></div>";}
+
+/* hero */
+var CORE_HERO=["CalamityMod","FargowiltasSouls","CatalystMod","CalamityEntropyLegacy","FargowiltasCrossmod","CalValEX"];
+document.getElementById("heroArt").innerHTML=CORE_HERO.map(function(id){return icon(id);}).join("");
+var VERSIONS={"CalamityMod":"2.2.4","FargowiltasSouls":"1.7.3.9","CatalystMod":"1.1.8","CalamityEntropyLegacy":"3.39","FargowiltasCrossmod":"1.2.0.28"};
+var VLABEL={"CalamityMod":"灾厄","FargowiltasSouls":"法狗·魂","CatalystMod":"灾劫","CalamityEntropyLegacy":"灾熵·遗产","FargowiltasCrossmod":"法狗×灾厄 DLC"};
+document.getElementById("versionChips").innerHTML='<span class="chip">Terraria <b>'+esc(AUX.env.game.replace("Terraria ",""))+'</b></span><span class="chip">tModLoader <b>'+esc(AUX.env.platform.split(" ")[1])+'</b></span><span class="chip">启用 Mod <b>'+AUX.env.mods+' 个 · 全表带版本</b></span>'+Object.keys(VERSIONS).map(function(k){return '<span class="chip">'+esc(VLABEL[k])+" <b>"+VERSIONS[k]+"</b></span>";}).join("")+'<span class="chip">职业 <b>盗贼 Rogue</b></span><span class="chip">流派 <b>普攻 / 潜伏</b></span>';
+
+/* mod wall */
+var modFilter="all";
+var MODCATS=[["all","全部 34"],["core","核心内容"],["link","联动 DLC"],["ext","附属扩展"],["cn","汉化"],["lib","前置库"],["tool","工具 / 便利"]];
+function renderModToolbar(){
+ var box=document.getElementById("modToolbar");
+ box.innerHTML='<input type="search" id="modSearch" placeholder="搜 Mod 名称 / 内部名…" style="width:230px"><span class="hint">'+MODS.length+' 个已启用 · 图标来自本地 tmod 包</span>';
+ MODCATS.forEach(function(c){var b=el("button","btn"+(modFilter===c[0]?" on":""),esc(c[1]));b.dataset.cat=c[0];b.onclick=function(){modFilter=c[0];renderModToolbar();renderMods();};box.appendChild(b);});
+ document.getElementById("modSearch").oninput=renderMods;
+}
+function renderMods(){
+ var q=(document.getElementById("modSearch")&&document.getElementById("modSearch").value||"").trim().toLowerCase();
+ var list=MODS.filter(function(m){return (modFilter==="all"||m.cat===modFilter)&&(!q||(m.cn+m.id+m.d).toLowerCase().indexOf(q)>=0);});
+ var grid=document.getElementById("modGrid");
+ grid.innerHTML=list.map(function(m){
+  return '<div class="mod">'+icon(m.id)+'<div><div class="n">'+esc(m.cn)+'<span class="tag '+CAT[m.cat][1]+'">'+CAT[m.cat][0]+'</span></div><div class="id">'+esc(m.id)+'</div><div class="v">v'+esc(m.v)+'</div><div class="d">'+esc(m.d)+"</div></div></div>";
+ }).join("")||'<div class="hint">没有匹配的 Mod</div>';
+}
+renderModToolbar();renderMods();
+
+/* cross cards */
+document.getElementById("crossCards").innerHTML=CROSS_CARDS.map(function(c){
+ return '<div class="card"><h3>'+icon(c.id)+esc(c.cn)+'</h3><ul>'+c.items.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div>";
+}).join("");
+
+/* stages */
+var ERAS=[["all","全部 18 阶段"],["肉前","肉前 · 6"],["肉后","肉后 · 5"],["月后","月后 · 5"],["终局","终局 · 2"]];
+var eraFilter="all",viewMode="both",hideTips=false,searchTerm="";
+function storeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function storeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function renderEraBar(){
+ var bar=document.getElementById("eraBar");
+ bar.innerHTML=ERAS.map(function(e){return '<button class="btn'+(eraFilter===e[0]?" on":"")+'" data-era="'+e[0]+'">'+esc(e[1])+"</button>";}).join("");
+ Array.prototype.forEach.call(bar.querySelectorAll("button"),function(b){b.onclick=function(){eraFilter=b.dataset.era;renderEraBar();renderStages();};});
+}
+function buildHTML(b,type){
+ var h='<div class="build '+type+'"><h4>'+(type==="spam"?"普攻贼":"潜伏贼")+'<span class="badge">'+(type==="spam"?"持续输出 · 吃攻速":"满条爆发 · 吃暴击")+"</span></h4>";
+ h+=row("套装",'<span class="item main">'+esc(b.a)+"</span>");
+ h+=row("武器",items(b.w,1));
+ h+=row("饰品",items(b.c,0));
+ h+=row("词缀",esc(b.r));
+ h+=row("药水",esc(b.b));
+ h+='<div class="tip"><b>打法：</b>'+esc(b.t)+"</div>";
+ h+='<button class="copybtn" data-copy="'+type+'">复制这套清单</button></div>';
+ return h;
+}
+function stageText(s,idx,type){
+ var b=s[type];
+ return ["阶段 "+(idx+1)+" "+s.title+"（"+s.trigger+"）",type==="spam"?"【普攻贼】":"【潜伏贼】","套装："+b.a,"武器："+b.w.join(" / "),"饰品："+b.c.join(" / "),"词缀："+b.r,"药水："+b.b,"打法："+b.t].join("\n");
+}
+function renderStages(){
+ var wrap=document.getElementById("stageList");
+ var html="";
+ STAGES.forEach(function(s,i){
+  var text=(s.title+s.trigger+s.spam.a+s.spam.w.join("")+s.spam.c.join("")+s.stealth.a+s.stealth.w.join("")+s.stealth.c.join("")).toLowerCase();
+  if(eraFilter!=="all"&&s.era!==eraFilter)return;
+  if(searchTerm&&text.indexOf(searchTerm)<0)return;
+  var done=storeGet("tr-rogue-stage-"+i)==="1";
+  html+='<article class="stage" data-i="'+i+'"><div class="stage-head"><span class="stage-no">'+String(i+1).padStart(2,"0")+'</span><span class="stage-title">'+esc(s.title)+'</span><span class="era-pill">'+esc(s.era)+'</span><span class="stage-trigger">'+esc(s.trigger)+'</span><label class="done"><input type="checkbox" class="donecb" data-i="'+i+'" '+(done?"checked":"")+'> 已配好</label></div>';
+  html+='<div class="cols '+viewMode+'">';
+  if(viewMode!=="stealth")html+=buildHTML(s.spam,"spam");
+  if(viewMode!=="spam")html+=buildHTML(s.stealth,"stealth");
+  html+="</div>";
+  html+='<div class="cross"><span class="cross-tag">联动要点</span>'+s.cross.map(function(c){return '<div class="cross-item">'+icon(c[0])+"<span>"+esc(c[1])+"</span></div>";}).join("")+"</div></article>";
+ });
+ wrap.innerHTML=html||'<div class="hint">没有匹配的阶段，清空搜索或切换时期。</div>';
+ Array.prototype.forEach.call(wrap.querySelectorAll(".donecb"),function(cb){cb.onchange=function(){storeSet("tr-rogue-stage-"+cb.dataset.i,cb.checked?"1":"0");};});
+ Array.prototype.forEach.call(wrap.querySelectorAll(".copybtn"),function(btn){
+  btn.onclick=function(){
+   var i=parseInt(btn.closest(".stage").dataset.i,10),t=btn.dataset.copy,txt=stageText(STAGES[i],i,t);
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){btn.textContent="已复制 ✓";setTimeout(function(){btn.textContent="复制这套清单";},1500);},function(){fallbackCopy(txt,btn);});}
+   else fallbackCopy(txt,btn);
+  };
+ });
+}
+function fallbackCopy(txt,btn){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");btn.textContent="已复制 ✓";}catch(e){btn.textContent="复制失败";}document.body.removeChild(ta);setTimeout(function(){btn.textContent="复制这套清单";},1500);}
+/* ---------- 环境版本条 / 辅助 Mod / Bug 登记 ---------- */
+document.getElementById("envBar").innerHTML=[
+ '<span>游戏 <b>'+esc(AUX.env.game)+'</b></span>',
+ '<span>平台 <b>'+esc(AUX.env.platform)+'</b></span>',
+ '<span>启用清单 <b>'+esc(AUX.env.profile)+'</b></span>',
+ '<span>Mod <b>'+AUX.env.mods+' 个</b></span>',
+ '<span>生成 <b>'+esc(AUX.env.generated)+'</b></span>'
+].join("");
+function renderAux(){
+ var g=document.getElementById("auxGroups");
+ g.innerHTML=AUX.auxGroups.map(function(x){
+  return '<div class="aux-group g-'+esc(x.tone)+'"><h3>'+esc(x.title)+' <span class="small">'+x.items.length+' 件 · 全部带版本</span></h3>'+
+   '<p class="aux-desc">'+esc(x.desc)+'</p><div class="aux-list">'+x.items.map(function(it){
+    return '<div class="aux-item">'+icon(it.id)+'<div><div class="ai-n">'+esc(it.cn)+'<span class="ai-v">v'+esc(it.v)+'</span></div>'+
+     (it.why?'<div class="ai-w">'+esc(it.why)+'</div>':'')+'</div></div>';
+   }).join("")+'</div></div>';
+ }).join("");
+ var cls={"已修复":"fixed","现存":"live","旧版":"old","未验证":"unver"};
+ document.getElementById("bugTable").innerHTML='<table><thead><tr><th>编号</th><th>现象 / 版本 / 涉及 Mod</th><th>触发条件</th><th>影响</th><th>状态 / 可信度 / 出处</th><th>本机</th></tr></thead><tbody>'+
+  AUX.bugs.map(function(b){
+   var c=b.id==="B-06"?"mech":(cls[b.status.split(" ")[0]]||"old");
+   return '<tr><td class="bug-id">'+esc(b.id)+'</td>'+
+    '<td><span class="bug-name">'+esc(b.name)+'</span><br><span class="bug-v">'+esc(b.version)+'</span><br><span class="small">'+esc(b.mods.join(" · "))+'</span></td>'+
+    '<td>'+esc(b.trigger)+'</td><td><b>'+esc(b.flow)+' · '+esc(b.level)+'</b><br>'+esc(b.effect)+'</td>'+
+    '<td><span class="pill '+c+'">'+esc(b.status)+'</span><br><span class="small">'+esc(b.confidence)+'</span><br><span class="small">'+esc(b.source)+'</span></td>'+
+    '<td>'+esc(b.local)+'</td></tr>';
+  }).join("")+'</tbody></table>';
+ document.getElementById("verifyList").innerHTML='<b>怎么自己验证一条 Bug（登记新条目也按这个格式）：</b><ol>'+AUX.verify.map(function(v){return '<li>'+esc(v)+'</li>';}).join("")+'</ol>';
+}
+renderAux();
+renderEraBar();renderStages();
+Array.prototype.forEach.call(document.querySelectorAll("[data-view]"),function(b){b.onclick=function(){viewMode=b.dataset.view;Array.prototype.forEach.call(document.querySelectorAll("[data-view]"),function(x){x.classList.remove("on");});b.classList.add("on");renderStages();};});
+document.getElementById("stageSearch").oninput=function(){searchTerm=this.value.trim().toLowerCase();renderStages();};
+document.getElementById("expandAll").onclick=function(){hideTips=!hideTips;this.textContent=hideTips?"展开打法说明":"收起打法说明";this.classList.toggle("on",hideTips);document.body.classList.toggle("hide-tips",hideTips);};
+</script>
+</body>
+</html>

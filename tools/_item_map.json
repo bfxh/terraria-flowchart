@@ -1,0 +1,683 @@
+{
+ "晶体飞刀（不耗弹）": [
+  "CalamityMod_Crystalline.png"
+ ],
+ "钨钢飞刀": [
+  "CalamityMod_WulfrumKnife.png"
+ ],
+ "灰烬石钟乳": [
+  "CalamityMod_AshenStalactite.png"
+ ],
+ "弹跳眼球": [
+  "CalamityMod_BouncingEyeball.png"
+ ],
+ "海泡石手雷": [
+  "CalamityMod_SeafoamBomb.png"
+ ],
+ "欺诈硬币": [
+  "CalamityMod_CoinofDeceit.png"
+ ],
+ "雪境暴徒套（有潜行条）或铂金套（无潜行条，纯普攻）": [
+  "CalamityMod_SnowRuffianMask.png",
+  "FargowiltasSouls_PlatinumEnchant.png"
+ ],
+ "闪亮匕首 / 镀金匕首（潜伏可追踪）": [
+  "CalamityMod_GleamingDagger.png",
+  "CalamityMod_GildedDagger.png"
+ ],
+ "晶体飞刀": [
+  "CalamityMod_Crystalline.png"
+ ],
+ "潜遁者宝石": [
+  "CalamityMod_ScuttlersJewel.png"
+ ],
+ "掠夺者护符": [
+  "CalamityMod_RaidersTalisman.png"
+ ],
+ "雪境暴徒套；勇士盔甲（BOSS 前潜伏伤害最高）": [
+  "CalamityMod_SnowRuffianMask.png"
+ ],
+ "沙漠之灾": [
+  "CalamityMod_ScourgeoftheDesert.png"
+ ],
+ "真菌回旋爪": [
+  "CalamityMod_InfestedClawmerang.png"
+ ],
+ "狂菌根系": [
+  "CalamityMod_Mycoroot.png"
+ ],
+ "卢克索的礼物": [
+  "CalamityMod_LuxorsGift.png"
+ ],
+ "天蓝石": [
+  "CalamityMod_AeroStone.png"
+ ],
+ "沙尘披风": [
+  "CalamityMod_SandCloak.png"
+ ],
+ "硫磺套（当期无解强，后续多套的合成材料）": [
+  "CalamityMod_SulphurousHelmet.png"
+ ],
+ "镀金匕首": [
+  "CalamityMod_GildedDagger.png"
+ ],
+ "陨星拳套（若已拿到材料）": [
+  "CalamityMod_MeteorFist.png"
+ ],
+ "寂静刀鞘": [
+  "CalamityMod_SilencingSheath.png"
+ ],
+ "硫磺套": [
+  "CalamityMod_SulphurousHelmet.png"
+ ],
+ "硫磺套；胜潮套只作过渡（不如硫磺）": [
+  "CalamityMod_SulphurousHelmet.png"
+ ],
+ "陨星拳套（潜伏流神器）": [
+  "CalamityMod_MeteorFist.png"
+ ],
+ "地狱飞剑": [
+  "CalamityMod_InfernalKris.png"
+ ],
+ "污秽手套（拿到就带）": [
+  "CalamityMod_FilthyGlove.png"
+ ],
+ "乱流": [
+  "CalamityMod_Turbulance.png"
+ ],
+ "羽刃": [
+  "CalamityMod_FeatherKnife.png"
+ ],
+ "附魔飞斧": [
+  "CalamityMod_EnchantedAxe.png"
+ ],
+ "天蓝套（高机动）或硫磺套": [
+  "CalamityMod_AerospecHeadMagic.png",
+  "CalamityMod_SulphurousHelmet.png"
+ ],
+ "陨星拳套": [
+  "CalamityMod_MeteorFist.png"
+ ],
+ "污秽手套（潜伏流必带）": [
+  "CalamityMod_FilthyGlove.png"
+ ],
+ "天羽头冠": [
+  "CalamityMod_FeatherCrown.png"
+ ],
+ "硫磺套（潜伏值上限更高，别为天蓝套牺牲潜行）": [
+  "CalamityMod_SulphurousHelmet.png"
+ ],
+ "回飞棒": [
+  "CalamityMod_Kylie.png"
+ ],
+ "易碎金属球": [
+  "CalamityMod_MetalMonstrosity.png"
+ ],
+ "凝胶飞镖": [
+  "CalamityMod_GelDart.png"
+ ],
+ "天羽之翼": [
+  "CalamityMod_SkylineWings.png"
+ ],
+ "硫磺套 / 天蓝套": [
+  "CalamityMod_SulphurousHelmet.png",
+  "CalamityMod_AerospecHeadMagic.png"
+ ],
+ "污秽手套": [
+  "CalamityMod_FilthyGlove.png"
+ ],
+ "烈火之心（叠层后一发）": [
+  "CalamityMod_BlazingStar.png"
+ ],
+ "冰灵旋刃（若已能挑战极地之灵）": [
+  "CalamityMod_KelvinCatalyst.png"
+ ],
+ "斯塔提斯套（纯净凝胶 + 狱石锭）": [
+  "CalamityMod_StatigelArmor.png"
+ ],
+ "烈火之心（叠 5 层再潜伏）": [
+  "CalamityMod_BlazingStar.png"
+ ],
+ "斯塔提斯套": [
+  "CalamityMod_StatigelArmor.png"
+ ],
+ "钴蓝苦无": [
+  "CalamityMod_CobaltKunai.png"
+ ],
+ "钯金投矛": [
+  "CalamityMod_PalladiumJavelin.png"
+ ],
+ "棱晶飞刀": [
+  "CalamityMod_Prismalline.png"
+ ],
+ "南星十字蜗": [
+  "CalamityMod_GacruxianMollusk.png"
+ ],
+ "灵液投刀 / 诅咒焰匕首": [
+  "CalamityMod_CursedDagger.png"
+ ],
+ "盗贼徽章（肉山宝藏袋，核心）": [
+  "CalamityMod_RogueEmblem.png"
+ ],
+ "电击手套": [
+  "CalamityMod_ElectriciansGlove.png"
+ ],
+ "泰坦之心套（史莱姆皇后，偏普攻）/ 钴·钯金矿套；也可用斯塔提斯头 + 硫磺甲 + 软壳腿散搭": [
+  "CalamityMod_TitanHeart.png"
+ ],
+ "幽影掠墓者（机械骷髅王后，潜伏流礼物）": [
+  "CalamityMod_GraveGrimreaver.png"
+ ],
+ "烈火之心": [
+  "CalamityMod_BlazingStar.png"
+ ],
+ "毁灭勋章（潜伏消耗降到 75%）": [
+  "CalamityMod_RuinMedallion.png"
+ ],
+ "幻影魔镜": [
+  "CalamityMod_MirageMirror.png"
+ ],
+ "盗贼徽章": [
+  "CalamityMod_RogueEmblem.png"
+ ],
+ "泰坦之心套（减攻速，只给潜伏）/ 斯塔提斯套": [
+  "CalamityMod_TitanHeart.png",
+  "CalamityMod_StatigelArmor.png"
+ ],
+ "冰灵旋刃": [
+  "CalamityMod_KelvinCatalyst.png"
+ ],
+ "破冰者 / 冰花": [
+  "CalamityMod_Icebreaker.png",
+  "CalamityMod_IceStar.png"
+ ],
+ "山铜宝石钉": [
+  "CalamityMod_OrichalcumSpikedGemstone.png"
+ ],
+ "宁静回旋镖": [
+  "CalamityMod_Equanimity.png"
+ ],
+ "敬神圣水 / 渎神邪水": [
+  "CalamityMod_ConsecratedWater.png",
+  "CalamityMod_DesecratedWater.png"
+ ],
+ "毁灭勋章": [
+  "CalamityMod_RuinMedallion.png"
+ ],
+ "闪避围巾": [
+  "CalamityMod_EvasionScarf.png"
+ ],
+ "亡命之徒精粹": [
+  "FargowiltasCrossmod_OutlawsEssence.png"
+ ],
+ "代达罗斯套（伤害 / 暴击 / 弹速全面提升）": [
+  "CalamityMod_DaedalusHeadMagic.png"
+ ],
+ "幽影掠墓者": [
+  "CalamityMod_GraveGrimreaver.png"
+ ],
+ "辐毒废水": [
+  "CalamityMod_SpentFuelContainer.png"
+ ],
+ "精准手套": [
+  "CalamityMod_GloveOfPrecision.png"
+ ],
+ "代达罗斯套 / 泰坦之心头散搭": [
+  "CalamityMod_DaedalusHeadMagic.png"
+ ],
+ "命运之矛（普灾）": [
+  "CalamityMod_SpearofDestiny.png"
+ ],
+ "天鳍毁灭者": [
+  "CalamityMod_SkyfinBombers.png"
+ ],
+ "幻想符札": [
+  "CalamityMod_FantasyTalisman.png"
+ ],
+ "硫火飞爪": [
+  "CalamityMod_CrushsawCrasher.png"
+ ],
+ "吸血鬼徽章（盗贼徽章 + 日影面纱）": [
+  "CalamityMod_VampiricTalisman.png"
+ ],
+ "天使之靴": [
+  "CalamityMod_AngelTreads.png"
+ ],
+ "日影套（日影面纱 + 神圣锭）/ 掠夺者套（配掠夺者面罩，无减速）": [
+  "CalamityMod_UmbraphileHood.png",
+  "CalamityMod_ReaverHeadExplore.png"
+ ],
+ "集束燃烧瓶": [
+  "CalamityMod_TotalityBreakers.png"
+ ],
+ "渊毒子母雷": [
+  "CalamityMod_BallisticPoisonBomb.png"
+ ],
+ "精准手套（潜伏向）": [
+  "CalamityMod_GloveOfPrecision.png"
+ ],
+ "吸血鬼护符": [
+  "CalamityMod_VampiricTalisman.png"
+ ],
+ "寂静刀鞘 / 污秽手套": [
+  "CalamityMod_SilencingSheath.png",
+  "CalamityMod_FilthyGlove.png"
+ ],
+ "日影套（提升潜伏速度）": [
+  "CalamityMod_UmbraphileHood.png"
+ ],
+ "狮源流星": [
+  "CalamityMod_LeonidProgenitor.png"
+ ],
+ "堕天星盘": [
+  "CalamityMod_HeavenfallenStardisk.png"
+ ],
+ "板块斩切": [
+  "CalamityMod_SubductionSlicer.png"
+ ],
+ "敬神圣水": [
+  "CalamityMod_ConsecratedWater.png"
+ ],
+ "深渊魔镜": [
+  "CalamityMod_AbyssalMirror.png"
+ ],
+ "吸血鬼徽章": [
+  "CalamityMod_VampiricTalisman.png"
+ ],
+ "渊泉套（Hydrothermic）": [
+  "CalamityMod_HydrothermicArmor.png"
+ ],
+ "板块斩切（潜伏特效）": [
+  "CalamityMod_SubductionSlicer.png"
+ ],
+ "寂静刀鞘 / 虚空掠夺者（石巨人后换）": [
+  "CalamityMod_SilencingSheath.png",
+  "CalamityMod_EtherealExtorter.png"
+ ],
+ "渊泉套": [
+  "CalamityMod_HydrothermicArmor.png"
+ ],
+ "板块斩切者": [
+  "CalamityMod_SubductionSlicer.png"
+ ],
+ "星体苦无": [
+  "CalamityMod_CosmicKunai.png"
+ ],
+ "阿斯加德之英勇": [
+  "CalamityMod_AsgardsValor.png"
+ ],
+ "极乐之翼": [
+  "CalamityMod_ElysianWings.png"
+ ],
+ "鲁莽手套（仅星体苦无 / 终结者之刃值得）": [
+  "CalamityMod_GloveOfRecklessness.png"
+ ],
+ "星幻套（星神游龙 + 拜月教后最佳）/ 渊泉套": [
+  "CalamityMod_AstralHelm.png",
+  "CalamityMod_HydrothermicArmor.png"
+ ],
+ "月明苦无": [
+  "CalamityMod_LunarKunai.png"
+ ],
+ "地底太阳（开打前攒弹幕）": [
+  "CalamityEntropyLegacy_BuriedSun.png"
+ ],
+ "半影裂片": [
+  "CalamityMod_ShardofAntumbra.png"
+ ],
+ "暗物质剑鞘（拜月教后换掉毁灭勋章 / 欺诈硬币，只占 1 栏）": [
+  "CalamityMod_DarkMatterSheath.png"
+ ],
+ "虚空掠夺者": [
+  "CalamityMod_EtherealExtorter.png"
+ ],
+ "月长石头冠": [
+  "CalamityMod_MoonstoneCrown.png"
+ ],
+ "悖论增幅器": [
+  "CalamityMod_BlunderBooster.png"
+ ],
+ "星幻套 / 渊泉套": [
+  "CalamityMod_AstralHelm.png",
+  "CalamityMod_HydrothermicArmor.png"
+ ],
+ "百变餐叉": [
+  "CalamityMod_UtensilPoker.png"
+ ],
+ "斯塔提斯忍者腰带": [
+  "CalamityMod_StatisNinjaBelt.png"
+ ],
+ "鲁莽手套": [
+  "CalamityMod_GloveOfRecklessness.png"
+ ],
+ "皇天套（Empyrean，玻璃大炮）/ 星幻套": [
+  "CalamityMod_EmpyreanMask.png",
+  "CalamityMod_AstralHelm.png"
+ ],
+ "地底太阳（预热弹幕）": [
+  "CalamityEntropyLegacy_BuriedSun.png"
+ ],
+ "暗神之剑鞘（潜伏流必备）": [
+  "CalamityMod_DarkMatterSheath.png"
+ ],
+ "虚空掠夺者（潜伏流必备）": [
+  "CalamityMod_EtherealExtorter.png"
+ ],
+ "逸界之翼": [
+  "CalamityMod_ExodusWings.png"
+ ],
+ "阴阳吸星石": [
+  "CalamityMod_TheAbsorber.png"
+ ],
+ "皇天套": [
+  "CalamityMod_EmpyreanMask.png"
+ ],
+ "熔岩切碎者": [
+  "CalamityMod_MoltenAmputator.png"
+ ],
+ "渎神投矛": [
+  "CalamityMod_ProfanedPartisan.png"
+ ],
+ "龙蒿投镖": [
+  "CalamityMod_TarragonThrowingDart.png"
+ ],
+ "暗神之剑鞘": [
+  "CalamityMod_DarkMatterSheath.png"
+ ],
+ "极乐之庇护": [
+  "CalamityMod_ElysianAegis.png"
+ ],
+ "龙蒿叶之翼": [
+  "CalamityMod_TarragonWings.png"
+ ],
+ "龙蒿套（容错高）": [
+  "CalamityMod_TarragonHeadMagic.png"
+ ],
+ "龙蒿投镖（亵渎天神 / 风暴编织者特攻）": [
+  "CalamityMod_TarragonThrowingDart.png"
+ ],
+ "震波炸弹（无尽虚空 / 风暴编织者特攻）": [
+  "CalamityMod_WavePounder.png"
+ ],
+ "血沫重斧（对单极高）": [
+  "CalamityMod_BloodsoakedCrasher.png"
+ ],
+ "龙蒿套": [
+  "CalamityMod_TarragonHeadMagic.png"
+ ],
+ "幻魂归墟（攻速流）": [
+  "CalamityMod_PhantasmalRuin.png"
+ ],
+ "狱卒死镰": [
+  "CalamityMod_GhoulishGouger.png"
+ ],
+ "渊海哑铃": [
+  "CalamityMod_DeepSeaDumbbell.png"
+ ],
+ "猎魂鲨齿项链": [
+  "CalamityMod_ReaperToothNecklace.png"
+ ],
+ "血炎套（保命更强）/ 蓝色欧米茄套（幽花后选择，伤害极高但脆）": [
+  "CalamityMod_BloodflareBodyArmor.png",
+  "CalamityMod_OmegaBlueHelmet.png"
+ ],
+ "渊海哑铃（超模，攒多次潜伏可秒阶段）": [
+  "CalamityMod_DeepSeaDumbbell.png"
+ ],
+ "震波炸弹（对神吞）": [
+  "CalamityMod_WavePounder.png"
+ ],
+ "幻魂归墟": [
+  "CalamityMod_PhantasmalRuin.png"
+ ],
+ "暗神之剑鞘 → 日蚀魔镜（神吞后）": [
+  "CalamityMod_DarkMatterSheath.png",
+  "CalamityMod_EclipseMirror.png"
+ ],
+ "化绵流香石（保命）": [
+  "CalamityMod_TheSponge.png"
+ ],
+ "血炎套 / 蓝色欧米茄套": [
+  "CalamityMod_BloodflareBodyArmor.png",
+  "CalamityMod_OmegaBlueHelmet.png"
+ ],
+ "终结者之刃（当前版本攻速流高伤）": [
+  "CalamityMod_ExecutionersBlade.png"
+ ],
+ "日蚀之陨（一次潜伏后普攻 10 秒）": [
+  "CalamityMod_EclipsesFall.png"
+ ],
+ "等离子手雷": [
+  "CalamityMod_PlasmaGrenade.png"
+ ],
+ "纳米技术（攻速流必备）": [
+  "CalamityMod_Nanotech.png"
+ ],
+ "敬天神盗盒": [
+  "CalamityMod_VeneratedLocket.png"
+ ],
+ "阿斯加德之庇护": [
+  "CalamityMod_AsgardianAegis.png"
+ ],
+ "极乐之靴 / 始源林海之翼": [
+  "CalamityMod_SilvaWings.png"
+ ],
+ "化绵流香石": [
+  "CalamityMod_TheSponge.png"
+ ],
+ "弑神者套": [
+  "CalamityMod_GodSlayerHeadMelee.png"
+ ],
+ "渊海哑铃（多次潜伏）": [
+  "CalamityMod_DeepSeaDumbbell.png"
+ ],
+ "日蚀之陨": [
+  "CalamityMod_EclipsesFall.png"
+ ],
+ "神明妄论": [
+  "CalamityMod_GodsParanoia.png"
+ ],
+ "日蚀魔镜（潜伏流必备）": [
+  "CalamityMod_EclipseMirror.png"
+ ],
+ "灾劫之尖啸（可选）": [
+  "CalamityMod_Affliction.png"
+ ],
+ "狂龙翼火": [
+  "CalamityMod_Wrathwing.png"
+ ],
+ "超新星": [
+  "CalamityMod_Supernova.png"
+ ],
+ "星神之杀": [
+  "CalamityMod_Celestus.png"
+ ],
+ "终结者之刃": [
+  "CalamityMod_ExecutionersBlade.png"
+ ],
+ "纳米技术": [
+  "CalamityMod_Nanotech.png"
+ ],
+ "日蚀魔镜": [
+  "CalamityMod_EclipseMirror.png"
+ ],
+ "斯塔提斯的虚空饰带（可替阿斯加德）": [
+  "CalamityMod_StatisVoidSash.png"
+ ],
+ "嘉登之心（容错）": [
+  "CalamityMod_DraedonsHeart.png"
+ ],
+ "流浪者之魂": [
+  "FargowiltasCrossmod_VagabondsSoul.png"
+ ],
+ "古圣金源套（Auric Tesla，整合龙蒿 / 血炎 / 弑神者效果 +100 生命）": [
+  "CalamityMod_AuricTeslaHeadRogue.png"
+ ],
+ "终曲黎明（应对塔纳托斯 / 阿瑞斯并躲终灾弹幕）": [
+  "CalamityMod_TheFinalDawn.png"
+ ],
+ "动能寻迹镖": [
+  "CalamityMod_DynamicPursuer.png"
+ ],
+ "绯红恶魔（潜伏毕业）": [
+  "CalamityMod_ScarletDevil.png"
+ ],
+ "魔君的礼物": [
+  "CalamityMod_YharimsGift.png"
+ ],
+ "古圣金源套": [
+  "CalamityMod_AuricTeslaHeadRogue.png"
+ ],
+ "纳米黑死神": [
+  "CalamityMod_NanoblackReaper.png"
+ ],
+ "绯红恶魔": [
+  "CalamityMod_ScarletDevil.png"
+ ],
+ "嘉登之心": [
+  "CalamityMod_DraedonsHeart.png"
+ ],
+ "魔影套（毕业多职业套）/ 古圣金源套": [
+  "CalamityMod_DemonshadeHelm.png",
+  "CalamityMod_AuricTeslaHeadRogue.png"
+ ],
+ "绯红恶魔（潜伏流，一发一个阶段）": [
+  "CalamityMod_ScarletDevil.png"
+ ],
+ "终曲黎明": [
+  "CalamityMod_TheFinalDawn.png"
+ ],
+ "纳米黑死神（配精准手套）": [
+  "CalamityMod_NanoblackReaper.png"
+ ],
+ "星体苦无 / 终结者之刃（配鲁莽手套）": [
+  "CalamityMod_CosmicKunai.png",
+  "CalamityMod_ExecutionersBlade.png"
+ ],
+ "幻灭心元石": [
+  "CalamityMod_ShatteredCommunity.png"
+ ],
+ "精准手套（纳米黑死神）或鲁莽手套（星体苦无 / 终结者之刃）": [
+  "CalamityMod_GloveOfPrecision.png",
+  "CalamityMod_GloveOfRecklessness.png"
+ ],
+ "魔影套": [
+  "CalamityMod_DemonshadeHelm.png"
+ ],
+ "熵系卡组": [
+  "CalamityEntropyLegacy_OracleDeck.png"
+ ],
+ "魔影套 / 古圣金源套（也可 Demonshade 纯普攻，代价是放弃潜行机制）": [
+  "CalamityMod_DemonshadeHelm.png",
+  "CalamityMod_AuricTeslaHeadRogue.png"
+ ],
+ "绯红恶魔（潜伏）": [
+  "CalamityMod_ScarletDevil.png"
+ ],
+ "精准手套或鲁莽手套（按武器）": [
+  "CalamityMod_GloveOfPrecision.png",
+  "CalamityMod_GloveOfRecklessness.png"
+ ],
+ "钨钢附魔": [
+  "FargowiltasCrossmod_WulfrumEnchant.png"
+ ],
+ "雪境暴徒附魔": [
+  "FargowiltasCrossmod_SnowRuffianEnchant.png"
+ ],
+ "胜潮附魔": [
+  "FargowiltasCrossmod_VictideEnchant.png"
+ ],
+ "硫磺附魔": [
+  "FargowiltasCrossmod_SulphurEnchant.png"
+ ],
+ "天蓝附魔": [
+  "FargowiltasCrossmod_AerospecEnchant.png"
+ ],
+ "沙漠巡游者附魔": [
+  "FargowiltasCrossmod_DesertProwlerEnchant.png"
+ ],
+ "疾风之力": [
+  "FargowiltasCrossmod_GaleForce.png"
+ ],
+ "斯塔提斯附魔": [
+  "FargowiltasCrossmod_StatigelEnchant.png"
+ ],
+ "代达罗斯附魔": [
+  "FargowiltasCrossmod_DaedalusEnchant.png"
+ ],
+ "泰坦之心附魔": [
+  "FargowiltasCrossmod_TitanHeartEnchant.png"
+ ],
+ "幻渊鱼群附魔": [
+  "FargowiltasCrossmod_FathomSwarmerEnchant.png"
+ ],
+ "星幻附魔": [
+  "FargowiltasCrossmod_AstralEnchant.png"
+ ],
+ "渊泉附魔": [
+  "FargowiltasCrossmod_HydrothermicEnchant.png"
+ ],
+ "掠夺者附魔": [
+  "FargowiltasCrossmod_ReaverEnchant.png"
+ ],
+ "元素之力": [
+  "FargowiltasCrossmod_ElementsForce.png"
+ ],
+ "超音速之魂": [
+  "FargowiltasSouls_SupersonicSoul.png"
+ ],
+ "飞行大师之魂": [
+  "FargowiltasSouls_FlightMasterySoul.png"
+ ],
+ "风神之靴": [
+  "FargowiltasSouls_AeolusBoots.png"
+ ],
+ "皇天附魔": [
+  "FargowiltasCrossmod_EmpyreanEnchant.png"
+ ],
+ "硫火附魔": [
+  "FargowiltasCrossmod_BrimflameEnchant.png"
+ ],
+ "软体动物附魔": [
+  "FargowiltasCrossmod_MolluskEnchant.png"
+ ],
+ "瘟疫使者附魔": [
+  "FargowiltasCrossmod_PlaguebringerEnchant.png"
+ ],
+ "瘟疫死神附魔": [
+  "FargowiltasCrossmod_PlagueReaperEnchant.png"
+ ],
+ "硫磺女巫烙印": [
+  "FargowiltasCrossmod_BrandoftheBrimstoneWitch.png"
+ ],
+ "巨像之魂": [
+  "FargowiltasSouls_ColossusSoul.png"
+ ],
+ "狂战士之魂": [
+  "FargowiltasSouls_BerserkerSoul.png"
+ ],
+ "铸世者之魂": [
+  "FargowiltasSouls_WorldShaperSoul.png"
+ ],
+ "寰宇之魂": [
+  "FargowiltasSouls_UniverseSoul.png"
+ ],
+ "永恒之魂": [
+  "FargowiltasSouls_EternitySoul.png"
+ ],
+ "暴君之魂": [
+  "FargowiltasCrossmod_TyrantSoul.png"
+ ],
+ "异宇星凝头套": [
+  "CatalystMod_IntergelacticHeadRogue.png"
+ ],
+ "辉恒星锭": [
+  "CatalystMod_MetanovaBar.png"
+ ],
+ "神谕卡组": [
+  "CalamityEntropyLegacy_OracleDeck.png"
+ ],
+ "埋葬之阳": [
+  "CalamityEntropyLegacy_BuriedSun.png"
+ ]
+}
